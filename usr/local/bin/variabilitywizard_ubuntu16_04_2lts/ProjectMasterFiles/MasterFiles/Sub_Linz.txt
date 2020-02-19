@@ -1,7 +1,0 @@
-aa Normal 1. .05  
-bb Normal 1.  .05  
-cc Normal 1. .05  
-
-
-cccccc subprogram in sum.f
-z=sum(aa,bb) + cc

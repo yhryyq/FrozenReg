@@ -1,3 +1,0 @@
-      z=zmean
-      return
-      end

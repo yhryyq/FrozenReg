@@ -1,8 +1,0 @@
- xhi Normal 3.3 0.01
- ylen Normal 3.4 0.01
- zweig Normal 3.5 0.01
- pr Normal 4.6 0.01
- v Normal 1.0 0.01
-
-cccccc For the 5 normal variables
-z=(xhi-1.25)**2*(ylen-1.55)**2*(zweig-1.75)**2*(pr-2.0)**3*v**3

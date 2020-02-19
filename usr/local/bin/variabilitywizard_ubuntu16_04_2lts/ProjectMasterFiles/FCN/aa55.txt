@@ -1,2 +1,0 @@
-f(Z)=(0.39894/sigma)*exp(-0.5*((Z-Zmean)/sigma)**2)
-sigma=0.207E+01

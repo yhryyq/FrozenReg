@@ -1,6 +1,0 @@
- x Normal 1. 0.1
- alpha Uniform  0.0000    6.2832
- 
-cccccc For the no  cross terms problem
-z=x + sin(alpha)
-
