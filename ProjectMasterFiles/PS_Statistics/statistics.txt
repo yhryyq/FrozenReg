@@ -1,0 +1,6 @@
+mean = 0.02
+sigma = 0.007
+skewness = 1.4
+kurtosis = 7.
+zmin = 0.0
+zmax = 0.08

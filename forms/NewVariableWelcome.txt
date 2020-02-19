@@ -1,0 +1,3 @@
+Enter the variable name.  Select the distribution type. Once selected, the appropriate parameters for the distribution can be entered.
+When finished, select the Create button to add the new random variable or Cancel to return to the list of
+random variables.

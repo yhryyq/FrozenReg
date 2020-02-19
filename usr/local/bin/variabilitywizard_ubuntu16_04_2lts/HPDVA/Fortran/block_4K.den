@@ -1,0 +1,33 @@
+      spread=6.
+      nout1=3993
+      nout=nout1-1
+      dx=(xmax-xmin)/nout
+      open(8,file=denfile)
+      write(8,*) spread,xmin,xmax,nout1
+      x=xmin
+      if (fden(x) .lt. 0.) then
+       open(9,file='R000.exit')
+       rewind(9)
+       write(9,*) ' x, fden = ',x,fden(x)
+       write(9,*) ' Warning! Warning! Warning! '
+       write(9,*) ' Negative density value :    ILLEGAL! '
+       write(9,*) ' The density file created is not valid! '
+       close(9)
+      stop
+      endif
+      write(8,*) x, fden(x)
+      do 10 i=1,nout
+      x=x+dx
+      if (x .gt. xmax) x=xmax
+      if (fden(x) .lt. 0.) then
+      write(6,*) ' x, fden = ',x,fden(x)
+      write(6,*) ' Warning! Warning! Warning! '
+      write(6,*) ' Negative density value :    ILLEGAL! '
+      write(6,*) ' The density file created is not valid! '
+c     call exit(9)
+      stop
+      endif
+      write(8,*) x, fden(x)
+  10  continue
+      close(8)
+      end

@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=false
+Icon[en_US]=/home/sabina/VariabilityWizard050118/hpd.png
+Name[en_US]=New-hpd
+Exec=bash -l "/home/sabina/VariabilityWizard050118/runHPD3.sh"
+Comment[en_US]=HPD program to execute tools for variability analysis
+Icon=/home/sabina/VariabilityWizard050118/hpd.png
+

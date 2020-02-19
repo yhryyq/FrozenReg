@@ -1,0 +1,15 @@
+ x Normal 10. .5
+ y Normal 10. .5
+ w Normal 10.  1.
+ v Normal 9.5  1.
+
+cccccc The zData project zD_Sensit1
+
+Select the option for the z datafile:
+
+Specify the data file:  zsens.file
+
+This is for the Full Sensit Analysis option
+
+The data file must be in the zDataFiles directory
+

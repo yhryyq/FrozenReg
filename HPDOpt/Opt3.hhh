@@ -1,0 +1,42 @@
+
+    
+    QList <int> v2; // total number of variables and fixed variable indices 
+    int vs; // plot order
+    int lvv; // sigma run?
+    QString thePlotParameters;
+    QString OptToolsName;
+
+    QString fullName;
+
+    QString projectName;
+    QString TAVAProjectName;
+    QString zNumber;
+    QString typeNumber;
+    QStringList designVariables;
+
+    bool    analytical;
+    bool    usingTava;
+    bool    withTarget;
+    bool    withSpread;
+
+    QString plotParmsName;
+    QString plotFileName;
+    QString titleNameOne;
+    QString titleNameTwo;
+
+    QString myplotdat; 
+    QString myplotprnt;
+    QString myplotjpeg;
+
+    QString OptToolsName;
+
+    QString date;
+    QString time;
+
+    QString v2DataFile;
+    QString vsDataFile;
+    QString levelDataFile;
+    QString variableNamesFile;
+    QString designNamesFile;
+
+

@@ -1,0 +1,28 @@
+Changes
+Sept 2019
+  FrozenReg
+	HPDVAPrinterDialog
+	1.  MMT print font on cover page (missing line for densityNote)
+        line 2134 p13 = p13 + "<p align=\"left\" style=\" font-size:8pt; font-family:'Sans'; \">" ;
+        line 2135 p13 = p13 +  densityNote( fittedNote ) + "</p>";
+
+        HPDVAPrinterDialog
+        1.  For TAVA with High Contributors
+            Remove line on cover page with "Your density distribution..." and the next
+            line as well 
+            line 1929, comment out QString note          = tr("NOTE: Your density distribution with High Contributors is stored in");
+            line 1942, comment out p13 = p13 + "<p align=\"left\" style=\" font-size:8pt;\">" + note ;
+            line 1945, comment out //    p13 = p13 + "<br>           " + homeString + "DEN/" + savedDenFile + ".den.run1</p>";
+            Add lines to copy the .DENA file to a .den file
+    savedDenFile = nameOfSavedFile(projectName);
+    // copy the .DENA file to .den, removing the .den file
+    QFile savedDen(savedDenFile);
+    if (savedDen.exists()){
+        savedDen.remove();
+    }
+    QFile::copy(savedDenFile,adjustDenLocation);
+
+FrozenReg left as for icon
+Made new project DevelReg because need to freeze Fortran code for the Icon HPD_Reg
+Will copy FrozenReg contents to other PC's.  Changes to sensit.f, linz.f 
+Some debug output removed from moment_15.f and pearsonfit_15

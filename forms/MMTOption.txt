@@ -1,0 +1,3 @@
+For this MMT project, select the type of representation for z.  It is either that z has continuous dependency or that it is given by simulation logic.
+Select the appropriate representation.
+When done, click the button labeled "OK".  If aborting the definition, click the button labeled "Cancel".

@@ -1,0 +1,8 @@
+ xhi Normal 2.0 0.1
+ ylen Normal 2.0 0.1
+ zweig Normal 3.0 0.1
+ pr Normal 2.0 0.1
+ v Normal 1.0 0.02
+
+cccccc For the 5 normal variables
+z=(xhi-1)**2*(ylen-1)+(zweig-1.7)**2+(pr-1)**2*v

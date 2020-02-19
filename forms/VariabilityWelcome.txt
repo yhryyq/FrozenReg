@@ -1,0 +1,2 @@
+Select a Project to Analyze, Print, Edit or Delete by clicking on the Project Name and then clicking on the labeled button.
+To Add a new project, click on the Add button.

@@ -1,0 +1,11 @@
+@with string
+@    string on
+@    string loctype view
+@    string 1.00000, 0.525
+@    string linewidth 1
+@    string color 1
+@    string rot 0
+@    string font 4
+@    string just 0
+@    string char size 0.6
+@    string def "Fixed RV :"

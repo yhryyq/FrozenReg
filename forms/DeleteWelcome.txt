@@ -1,0 +1,1 @@
+Select a run to delete or use the Delete All checkbox to delete all runs.

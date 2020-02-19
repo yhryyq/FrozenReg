@@ -1,0 +1,135 @@
+    subtitle font 4
+    subtitle size 0.600000
+    subtitle color 1
+    subtitle linewidth 1
+    s0 type xy
+    s0 symbol 0
+    s0 symbol size 1.000000
+    s0 symbol fill 0
+    s0 symbol center false
+    s0 symbol char 0
+    s0 skip 0
+    s0 linestyle 1
+    s0 linewidth 1
+    s0 color 1
+    s0 fill 0
+    s0 fill with color
+    s0 fill color 0
+    s0 fill pattern 0
+    s0 errorbar type BOTH
+    s0 errorbar length 1.000000
+    s0 errorbar linewidth 1
+    s0 errorbar linestyle 1
+    s0 errorbar riser on
+    s0 errorbar riser linewidth 1
+    s0 errorbar riser linestyle 1
+    s0 xyz 0.000000, 0.000000
+    s0 comment "out.cum"
+    xaxis  tick on
+    xaxis  tick major 0.2
+    xaxis  tick minor 0.1
+    xaxis  tick offsetx 0.000000
+    xaxis  tick offsety 0.000000
+    xaxis  tick alt off
+    xaxis  tick min 0
+    xaxis  tick max 1
+    xaxis  label "z"
+    xaxis  label layout para
+    xaxis  label place auto
+    xaxis  label char size 0.800000
+    xaxis  label font 4
+    xaxis  label color 1
+    xaxis  label linewidth 1
+    xaxis  ticklabel on
+    xaxis  ticklabel type auto
+    xaxis  ticklabel prec 3
+    xaxis  ticklabel format decimal
+    xaxis  ticklabel layout horizontal
+    xaxis  ticklabel skip 0
+    xaxis  ticklabel stagger 0
+    xaxis  ticklabel op bottom
+    xaxis  ticklabel sign normal
+    xaxis  ticklabel start type auto
+    xaxis  ticklabel start 0.000000
+    xaxis  ticklabel stop type auto
+    xaxis  ticklabel stop 0.000000
+    xaxis  ticklabel char size 0.600000
+    xaxis  ticklabel font 4
+    xaxis  ticklabel color 1
+    xaxis  ticklabel linewidth 1
+    xaxis  tick major on
+    xaxis  tick minor on
+    xaxis  tick default 6
+    xaxis  tick in
+    xaxis  tick major color 1
+    xaxis  tick major linewidth 1
+    xaxis  tick major linestyle 1
+    xaxis  tick minor color 1
+    xaxis  tick minor linewidth 1
+    xaxis  tick minor linestyle 1
+    xaxis  tick log off
+    xaxis  tick size 0.800000
+    xaxis  tick minor size 0.500000
+    xaxis  bar off
+    xaxis  bar color 1
+    xaxis  bar linestyle 1
+    xaxis  bar linewidth 1
+    xaxis  tick major grid off
+    xaxis  tick minor grid off
+    xaxis  tick op both
+    xaxis  tick type auto
+    xaxis  tick spec 0
+    yaxis  tick on
+    yaxis  tick major 0.1
+    yaxis  tick minor 0.01
+    yaxis  tick offsetx 0.000000
+    yaxis  tick offsety 0.000000
+    yaxis  tick alt off
+    yaxis  tick min 0
+    yaxis  tick max 1
+    yaxis  label "F(z)"
+    yaxis  label layout para
+    yaxis  label place auto
+    yaxis  label char size 0.600000
+    yaxis  label font 4
+    yaxis  label color 1
+    yaxis  label linewidth 1
+    yaxis  ticklabel on
+    yaxis  ticklabel type auto
+    yaxis  ticklabel prec 3
+    yaxis  ticklabel format decimal
+    yaxis  ticklabel layout horizontal
+    yaxis  ticklabel skip 0
+    yaxis  ticklabel stagger 0
+    yaxis  ticklabel op left
+    yaxis  ticklabel sign normal
+    yaxis  ticklabel start type auto
+    yaxis  ticklabel start 0.000000
+    yaxis  ticklabel stop type auto
+    yaxis  ticklabel stop 0.000000
+    yaxis  ticklabel char size 0.600000
+    yaxis  ticklabel font 4
+    yaxis  ticklabel color 1
+    yaxis  ticklabel linewidth 1
+    yaxis  tick major on
+    yaxis  tick minor on
+    yaxis  tick default 6
+    yaxis  tick in
+    yaxis  tick major color 1
+    yaxis  tick major linewidth 1
+    yaxis  tick major linestyle 1
+    yaxis  tick minor color 1
+    yaxis  tick minor linewidth 1
+    yaxis  tick minor linestyle 1
+    yaxis  tick log off
+    yaxis  tick size 0.800000
+    yaxis  tick minor size 0.500000
+    yaxis  bar off
+    yaxis  bar color 1
+    yaxis  bar linestyle 1
+    yaxis  bar linewidth 1
+    yaxis  tick major grid off
+    yaxis  tick minor grid off
+    yaxis  tick op both
+    yaxis  tick type auto
+    yaxis  tick spec 0

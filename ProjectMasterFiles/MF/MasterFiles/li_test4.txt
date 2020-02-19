@@ -1,0 +1,7 @@
+ xhi Normal 1.2 0.1
+ ylen Normal 1.2 0.1
+ zweig Normal 3.0 0.1
+ pr Normal 1.2 0.1
+
+cccccc For the 4 normal variables
+z=(xhi-1)*(ylen-1)**2+zweig+pr-2

@@ -1,0 +1,43 @@
+ ******************************************************************************
+  
+ For spread EQUIVALENT to 6 sigma ( i.e., F(zmin)= 0.00135   F(zmax)= 0.99865 ),
+  
+ THE LOWER & UPPER z VALUES ARE:  zmin =      8.747208,  zmax =     15.976734
+  
+  THE TOTAL SPREAD OF z IS:   7.229527    
+  
+ ******************************************************************************
+  
+      Mean            Sigma        3rd C. Moment     4th C. Moment
+  -----------------------------------------------------------------
+  0.1208E+02       0.1198E+01       0.2698E+00       0.5868E+01
+  
+ ******************************************************************************
+  
+   RV    %Contrb*   Sensitivity**    Mean        Delta-         Xmin   Distrib
+                                                 Delta+         Xmax      Type
+ ------------------------------------------------------------------------------
+ x         44.4          0.800      2.0000      0.600000       1.400000   Norm
+                                                0.600000       2.600000
+ y         44.4          0.800      2.0000      0.600000       1.400000   Norm
+                                                0.600000       2.600000
+ w         11.1          0.400      4.0000      1.200000       2.800000   Norm
+                                                1.200000       5.200000
+ ------------------------------------------------------------------------------
+  
+  
+            ---------------------------------------------
+  
+              Spreads due to CROSSED TERMS of Factors:
+  
+                     None that are significant
+  
+            ---------------------------------------------
+  
+ ------------------------------------------------------------------------------
+  
+ * "%Contrb" as calculated here is a more accurate reflection of the contri-
+   bution from each input random variable to the variance of z than by the 
+   usual linearization method ( when z is linear, they MAY BE the same).
+  
+ ** Sensitivity IS the sensitivity coef. at mean(Xn) x (Spread of Xn)/6.

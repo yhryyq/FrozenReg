@@ -1,0 +1,1 @@
+usr/local/bin/variabilitywizard_ubuntu16_04_2lts/lib/libQt5WebEngineCore.so* filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,54 @@
+ ******************************************************************************
+  
+ For spread EQUIVALENT to 6 sigma ( i.e., F(zmin)= 0.00135   F(zmax)= 0.99865 ),
+  
+ THE LOWER & UPPER z VALUES ARE:  zmin =      2.613274,  zmax =      5.020068
+  
+  THE TOTAL SPREAD OF z IS:   2.406794    
+  
+ ******************************************************************************
+  
+      Mean            Sigma        3rd C. Moment     4th C. Moment
+  -----------------------------------------------------------------
+  0.3720E+01       0.3995E+00       0.1014E-01       0.7252E-01
+  
+ ******************************************************************************
+  
+   RV    %Contrb*   Sensitivity**    Mean        Delta-         Xmin   Distrib
+                                                 Delta+         Xmax      Type
+ ------------------------------------------------------------------------------
+ xhi       25.3          0.200      2.0000      0.300000       1.700000   Norm
+                                                0.300000       2.300000
+ ylen       6.3          0.100      2.0000      0.300000       1.700000   Norm
+                                                0.300000       2.300000
+ zweig     42.8          0.260      3.0000      0.300000       2.700000   Norm
+                                                0.300000       3.300000
+ pr        25.3          0.200      2.0000      0.300000       1.700000   Norm
+                                                0.300000       2.300000
+ v          0.3          0.020      1.0000      0.060000       0.940000   Norm
+                                                0.060000       1.060000
+ ------------------------------------------------------------------------------
+  
+  
+                    Spreads due to SINGLE Factors
+            ------------------------------------------
+                  xhi                     0.120E+01
+                  ylen                    0.599E+00
+                  zweig                   0.156E+01
+                  pr                      0.120E+01
+                  v                       0.120E+00
+  
+               Spreads due to CROSSED TERMS of Factors
+                  (showing only significant terms)
+            ------------------------------------------
+                    Factors            Spread
+             ---------------------------------------- 
+                  ( 1, 2 )           0.193E+00
+  
+ ------------------------------------------------------------------------------
+  
+ * "%Contrb" as calculated here is a more accurate reflection of the contri-
+   bution from each input random variable to the variance of z than by the 
+   usual linearization method ( when z is linear, they MAY BE the same).
+  
+ ** Sensitivity IS the sensitivity coef. at mean(Xn) x (Spread of Xn)/6.

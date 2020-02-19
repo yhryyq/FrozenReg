@@ -1,0 +1,12 @@
+Source: HPD
+Section: devel
+Priority: optional
+Maintainer: Variability Institute Developers <info@Variability.Institute>
+XSBC-Original-Maintainer: Jean Parks <jparks@Variability.Institute>
+Standards-Version: 1.0
+Homepage: http://www.Variability.Institute
+Package: hpd
+Architecture: amd64
+Description: The HPD program 
+Version: 1.0
+Installed-Size: 3210

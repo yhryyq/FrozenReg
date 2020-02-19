@@ -1,0 +1,3 @@
+Select a run to print or preview.
+Then click on print to print the information from the run.
+Click on preview to preview the information before printing.

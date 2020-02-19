@@ -1,0 +1,38 @@
+ a Normal 1.0  0.1
+ b Normal 1.0  0.1
+ c Normal 1.0  0.1
+ d Normal 1.0  0.1
+ e Normal 1.0  0.1
+ f Normal 1.0  0.1
+ g Normal 1.0  0.1
+ h Normal 1.0  0.1
+ aa Normal 1.0  0.1
+ bb Normal 1.0  0.1
+ cc Normal 1.0  0.1
+ dd Normal  1.0  0.1
+ ee Normal 1.0  0.1
+ ff Normal 1.0  0.1
+ gg Normal 1.0  0.1
+ hh Normal 1.0  0.1
+ aaa Normal 1.0 0.1
+ bbb Normal 1.0 0.1
+ ccc Normal 1.0  0.1
+ ddd Normal 1.0  0.1
+ eee Normal 1.0  0.1
+ fff Normal 1.0  0.1
+ ggg Normal 1.0  0.1
+ hhh Normal  1.0  0.1
+ aaaa Normal 1.0   0.1
+ bbbb Normal  1.0   0.1
+ cccc Normal 1.0   0.1
+ eeee Normal  1.0   0.1
+ ffff Normal  1.0   0.1
+ gggg Normal  1.0   0.1
+
+cccccc test Sensit for 30 variables
+v1=aa+2*bb+3*cc+4*dd+5*ee+6*ff+7*gg+8*hh
+v2=9*aaa+10*bbb+11*ccc+12*ddd+13*eee+14*fff
+v3=15*ggg+16*hhh+17*aaaa+18*bbbb+19*cccc
+v4=20*gggg+21*eeee+22*ffff+23*a+24*b
+v5=25*c+26*d+27*e+28*f+29*g+30*h
+z=v1+v2+v3+v4+v5

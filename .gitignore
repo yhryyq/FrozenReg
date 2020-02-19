@@ -1,0 +1,16 @@
+# Lines starting with '#' are considered comments.
+# Ignore (generated) mod files,
+moc*.o
+moc*.cpp
+moc*.h
+*.mod
+# Ignore (generated) exe files,
+*.exe
+# Ignore objects 
+*.o
+#ignore HPDVA Fortran object directory
+HPDVA/Fortran/CompiledTools/Objects
+#ignore HPDM Fortran object directory
+HPDM/Fortran/CompiledTools/Objects
+#ignore HPDOpt Fortran object directories
+HPDOpt/Fortran/CompiledTools/Objects

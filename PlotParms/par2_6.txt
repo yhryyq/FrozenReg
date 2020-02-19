@@ -1,0 +1,22 @@
+@with string
+@    string on
+@    string loctype view
+@    string 1.05, 0.3
+@    string linewidth 1
+@    string color 1
+@    string rot 0
+@    string font 4
+@    string just 0
+@    string char size 0.6
+@    string def "Constraint met :"
+@with string
+@    string on
+@    string loctype view
+@    string 1.10, 0.27
+@    string linewidth 1
+@    string color 1
+@    string rot 0
+@    string font 4
+@    string just 0
+@    string char size 0.6
+@    string def "  none"

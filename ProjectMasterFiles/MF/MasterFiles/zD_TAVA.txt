@@ -1,0 +1,11 @@
+ L Normal 25. 1.667
+ B Normal  2.  .333
+ H Normal  4.  .333
+
+ccccc The zData project zD_TAVA
+
+Select the option for the z datafile:
+
+Specify the data file:  cantbeam.file
+
+The data file must be in the zDataFiles directory

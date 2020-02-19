@@ -1,0 +1,12 @@
+ d Normal 1. 0.1
+ beta Normal 0.0 0.1
+ a Normal 0.02 0.005
+ c  Normal 0.02 0.1
+ alpha Uniform  0.0000    6.2832
+ gamma Uniform  0.0000    6.2832
+ phi   Uniform  0.0000    6.2832
+ 
+cccccc For the inkjet deposition error problem
+cccccc with 3 angular variables
+z=d*tan(beta)*sin(alpha) + a*cos(gamma) + c*sin(phi)
+

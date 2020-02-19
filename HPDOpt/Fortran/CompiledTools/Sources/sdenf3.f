@@ -1,0 +1,16 @@
+	real function sdenfn(z1,zval)
+        dimension zval(1)
+        common/yarg/w,idd,itt
+	external zpp2
+        itt=0
+	sdenfn = sminx(3,zpp2,z1,zval)
+	return
+	end
+c  *********
+	real function zpp2(z1,zval)
+        dimension zval(1)
+        external zpp
+	    zpp2 = sminx(2,zpp,z1,zval)
+	return
+	end
+

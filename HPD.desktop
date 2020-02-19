@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=false
+Icon[en_US]=/opt/Variability/variabilitywizard_ubuntu16_04_3lts/hpd.png
+Name[en_US]=HPD
+Exec=bash -l "/opt/Variability/variabilitywizard_ubuntu16_04_3lts/runHPD.sh"
+Comment[en_US]=HPD program to execute tools for variability analysis
+Icon=/opt/Variability/variabilitywizard_ubuntu16_04_3lts/hpd.png
+

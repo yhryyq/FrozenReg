@@ -1,0 +1,21 @@
+ aa Normal  1. .05
+ bb Normal 1. .05
+ cc Normal 1. .05
+ dd Normal 1. .05
+
+ za < 4.
+ zb < 3.
+
+
+cccccc The zData project zD_FRate
+
+Select the option for z datafiles:
+
+For za, specify data file:  
+			zdata4.file
+
+For zb, specify data file:  
+			zdata3.file
+
+
+These data files must be in the zDataFiles directory

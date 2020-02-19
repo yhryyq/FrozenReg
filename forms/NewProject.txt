@@ -1,0 +1,3 @@
+Create a new Variablity Analysis Project by Entering the Project Name in the Window Labeled "New Project Name" and by Selecting the Project Type by clicking on one of the Project Type Buttons such as "TAVA".
+If there are options for the tool's output variable, z, select one.
+When done, click the button labeled "Create".  If aborting the project creation, click the button labeled "Cancel".

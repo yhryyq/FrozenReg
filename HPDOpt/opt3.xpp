@@ -1,0 +1,327 @@
+void  HPDOptsomeplot::initializePage() {
+
+    thePlotParameters = QCoreApplication::applicationDirPath() + "/PlotParms/";
+    OptToolsName = HPDOptToolsPagePtr->getOptToolsName();
+
+    if (HPDOptToolsPagePtr->getProjectState() ==  HPDOptToolsPagePtr->newProject ){
+       projectName = HPDOptToolsPagePtr->getOptProjectName();
+       TAVAProjectName = HPDOptOptionsPagePtr->getTAVAProjectName();
+       zNumber = HPDOptToolsPagePtr->getZTargetNumber() ;
+       typeNumber = HPDOptToolsPagePtr->getTypeNumber();
+       analytical = HPDOptToolsPagePtr->getTypeNumber() == "1";
+       usingTava  = HPDOptToolsPagePtr->getComputationMethod() == "1";
+       withTarget = HPDOptToolsPagePtr->getZTargetNumber() == "2";
+       withSpread = HPDOptToolsPagePtr->getComputationMethod() == "1";
+
+
+    } else {
+        // an old project
+       projectName = HPDOptOldProjectPtr->getOptProjectName();
+       TAVAProjectName = HPDOptOldProjectPtr->getTAVAProjectName();
+       zNumber = HPDOptOldProjectPtr->getZTargetNumber() ;
+       typeNumber = HPDOptOldProjectPtr->getTypeNumber();
+       analytical = HPDOptOldProjectPtr->getTypeNumber() == "1";
+       usingTava  = HPDOptOldProjectPtr->getComputationMethod() == "1";
+       withTarget = HPDOptOldProjectPtr->getZTargetNumber() == "2";
+       withSpread = HPDOptOldProjectPtr->->getComputationMethod() == "1";
+
+
+    }
+
+    fullName = homePath() + projectName();
+
+    if (withSpread) {
+       plotParmsName = thePlotParameters +  "PlotParms/PlotSpread.g");
+       plotFileName  = "myoptspread";
+       titleNameOne  = "spread";
+       titleNameTwo  = "sp";
+    } else {
+       plotParmsName = thePlotParameters +  "PlotParms/Plot.g");
+       plotFileName  = "myoptplot";
+       titleNameOne  = "sigma";
+       titleNameTwo  = "s";
+    }
+
+    myplotdat  = plotFileName + ".dat"; 
+    myplotprnt = plotFileName +  ".ps");
+    myplotjpeg = plotFileName +  ".jpeg";
+
+    variableNamesFile = "R000.var";
+    designNamesFile   = "xv.dat";   
+
+    v2DataFile = "v2.dat";
+ 
+    vsDataFile = "vs.dat";
+
+    levelDataFile = "level.dat";
+
+    fillProjectInfoTable();
+
+    getVariableInfo();    // Design Variables
+    importVariableInfo(); // Random Variables
+    fillVariablesTable();
+
+    setButtonText(QWizard::CancelButton, "Cancel");
+}
+
+//int Opt2(char *hm, char *name, int mc, char* runno, int spread, char* exeloc)
+// Program for OW (Operating Windows & Robust Point)
+int Opt3(){
+
+    QDir dir(homeDir.absoluteFilePath(projectName)); 
+    // dir replaces  fullname.  homeDir replaces hm.  projectName replaces name.
+
+    // OptToolsName replaces mc, has "FF" or "CC"
+    // theRunNumber replaces runno
+    // 
+    // withSpread replaces spread
+
+    // plotParameters replaces exeloc
+
+    // obtain date and time 
+    date = QDate::currentDate().toString("mmmm d yyyy");
+    time = QTime::currentTime().toString("H:m:s a");
+
+    // change to the project directory
+
+    QDir::cd(fullName);
+
+    // read and store the information from v2.dat, vs.dat. level.dat
+    readIntList(v2DataFile, v2);
+    vs  = readInt(vsDataFile);
+    lvv = readInt(levelDataFile);
+    
+    designVariables = readNames(aFile);
+
+    numberVariables = designVariables.count();
+
+    xAxisVariableName = HPDOptPlotSetupPtr->getXAxisVariable();
+                
+    yAxisVariableName = HPDOptPlotSetupPtr->getYAxisVariable();
+
+    fixedVariablesNames =  theUnselectedVariables;
+    generateRp1();
+    top = printToDate ("HPDOpt 17x17 OW Report");
+
+    lines = " There are " + QString::number(numberVariables) + " design variables in this project: ");
+    for (int i = 0; i < numberVariables; i++){
+      lines = lines + "\n" + designVariable[i];
+    }
+
+    lines = lines + "\n" + " You have chosen " + xAxisVariableName + " &  " + yAxisVariableName + " to view your results with \n";
+
+    for (int i = 0; i < fixedVariables.count(); i++){
+      lines = lines + "\n" + fixedVariables[i];
+    }
+
+   if (numberVariables == 2){
+       comment1 = "The Optimization region is discretized into 17X17 gridpoints. \n";
+   } else {
+    comment1 = "At each (combo of) fixed level(s), the 2-D Optimization region is discretized into 17X17 gridpoints. \n";
+
+   }
+
+   if (withSpread){
+       comment2 = "Robustness that uses Sigma-based Criteria that uses Spread-based Criteria \n\n";
+   } else {
+       comment2 =  "Robustness that uses Sigma-based Criteria that uses Spread-based Criteria \n\n";
+   }
+
+
+/* start switch on the number of variables */
+
+ switch (numberVariables){
+
+}
+
+
+}
+
+  void readIntList(QString fileName, QList <int> aList){
+     QDir dir(homeDir.absoluteFilePath(projectName)); 
+     QFile aFile(dir.absoluteFilePath(fileName);
+
+     aList.clear();
+
+     aFile.open(QIODevice::ReadOnly);
+
+     QTextStream input(&aFile);
+     QString aLine;
+     QStringList aSplit;
+
+     while (! input.atEnd() ) {
+       aLine = input.readLine();
+       aSplit = aLine.split(QRegExp("\\s+"),QString::SkipEmptyParts);
+       aList << aSplit[0].toInt();
+    }
+    aFile.close();
+}
+      
+ int readInt(QString fileName){
+     QDir dir(homeDir.absoluteFilePath(projectName)); 
+     QFile aFile(dir.absoluteFilePath(fileName);
+
+     int returnValue = 0;
+     if (aFile.exists(){
+
+       aFile.open(QIODevice::ReadOnly);
+    
+       QTextStream input(&aFile);
+       QString aLine;
+       QStringList aSplit;
+
+       aLine = input.readLine();
+       aSplit = aLine.split(QRegExp("\\s+"),QString::SkipEmptyParts);
+       returnValue = aSplit[0].toInt();
+       aFile.close();
+    }
+ 
+    return returnValue;
+}
+      
+QStringList readNames(){
+    QDir dir(homeDir.absoluteFilePath(projectName)); 
+    QFile aFile(dir.absoluteFilePath(designNamesFile);
+    QFile bFile(dir.absoluteFilePath(variableNamesFile);
+    QStringList theNames;
+    QStringList aSplit;
+    QString aLine;
+    theNames.clear();  
+    aSplit.clear();
+    if (aFile.exists(){
+      // read the names from the designNamesFile
+       aFile.open(QIODevice::ReadOnly);
+       QTextStream input(&aFile);
+        while (! input.atEnd() ) {
+          aLine = input.readLine();
+          aSplit = aLine.split(QRegExp("\\s+"),QString::SkipEmptyParts);
+          theNames << aSplit[0];
+        }
+
+      aFile.close();
+
+    ] else {
+      // read the names from the variableNamesFile
+      bFile.open(QIODevice::ReadOnly);
+      QTextStream input(&bFile);
+      while (! input.atEnd() ) {
+          aLine = input.readLine();
+          aSplit = aLine.split(QRegExp("\\s+"),QString::SkipEmptyParts);
+          theNames << aSplit[0];
+      }
+
+      bFile.close();
+    }
+    return theNames;
+
+}   
+
+
+
+
+}
+
+QString HPDVAOpt?Page::printToDate(QString title) {
+    // Generate the HTML for the report down to the date
+    QDir dir(homeDir.absoluteFilePath(projectName));
+    QString aFileName = dir.absoluteFilePath(vsDataFile);
+
+ //   QString toolName     = HPDVAToolsPagePtr->getVAtoolsName();
+    QFileInfo theAnsInfo = QFileInfo(vsDataFile);
+    QDateTime theDateInfo = theAnsInfo.lastModified();
+ 
+
+    QString p1 =
+      "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">";
+    QString p2 =    "\n<html><head><meta name=\"qrichtext\" content=\"1\" /></head><body align=\"left\" style=\" font-family:'Mono'; font-size:9pt; font-weight:400; font-style:normal;\">";
+
+    QString p3 =
+      "<p align=\"center\" style=\" font-size:14pt; font-family:'Sans'; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">";
+    QString p4 = title;
+    QString p5 = "<p align=\"center\" style=\" font-size:10pt; font-family:'Sans'; \">";
+    QString p6 = tr("Project Name: ") + projectName;
+    QString p7 =  "</p>";
+    QString p8 = "<p align=\"center\" style=\" font-size:10pt; font-family:'Sans'; \">";
+    QString p9 = tr("Run: ") + theCurrentRun;
+    QString p10 = "</p>";
+  //  QString p11a = "<p align=\"center\" style=\" font-size:10pt; font-family:'Sans'; \">";
+ //   QString p11 = tr("Tool: ") + toolName + "</p>";
+    QString p12 = tr("<p align=\"center\" style=\" font-size:10pt; font-family:'Sans'; \">Date: ") + theDateInfo.toString("ddd MMMM d, yyyy hh:mm:ss</p>");
+ //   QString p13 =  "<p align=\"left\" style=\" font-size:10pt;\">" + lines + "</p>";
+
+    return (p1+p2+p3+p4+p5+p6+p7+p8+p9+p10+p12);
+}
+
+
+
+  generateRpt1(){
+
+    QString top;
+    QString lines;
+    QString comment1;
+    QString comment2;
+
+    top = printToDate ("HPDOpt 17x17 OW Report");
+
+    lines = " There are " + QString::number(numberVariables) + " design variables in this project: ");
+    for (int i = 0; i < numberVariables; i++){
+      lines = lines + "\n" + designVariable[i];
+    }
+
+    lines = lines + "\n" + " You have chosen " + xAxisVariableName + " &  " + yAxisVariableName + " to view your results with \n";
+
+    for (int i = 0; i < fixedVariables.count(); i++){
+      lines = lines + "\n" + fixedVariables[i];
+    }
+
+   if (numberVariables == 2){
+       comment1 = "The Optimization region is discretized into 17X17 gridpoints. \n";
+   } else {
+    comment1 = "At each (combo of) fixed level(s), the 2-D Optimization region is discretized into 17X17 gridpoints. \n";
+
+   }
+
+   if (withSpread){
+       comment2 = "Robustness that uses Sigma-based Criteria that uses Spread-based Criteria \n\n";
+   } else {
+       comment2 =  "Robustness that uses Sigma-based Criteria that uses Spread-based Criteria \n\n";
+   }
+
+ switch (numberVariables){
+
+  case 2: {
+     head1 = " Case #  At Level   # of Pts.      The Most Robust Points  \n");
+
+     head2 = "                                  (min sigman)(%% fr. min) (max |m|/s)(%% fr. max)\n";
+     break;
+   }
+  case 3: {
+     head1 = " Case #  At Level   # of Pts.      The Most Robust Points  \n");
+
+     head2 = "                                  (min sigman)(%% fr. min) (max |m|/s)(%% fr. max)\n";
+     break;
+   }
+  case 4,5,6: {
+   head1 = " Case #    ");
+   numberSpaces = 2*(numberVariables - 4)
+   for (int i = 0; i < numberSpaces; i++){
+        head1 + head1 + " ";
+   }
+
+
+     
+    head2 = "               (min sigma)(%% fr. min) (max |m|/s)(%% fr. max)\n";
+ 
+     break;
+   }
+
+
+
+}
+
+
+
+
+
+
+}

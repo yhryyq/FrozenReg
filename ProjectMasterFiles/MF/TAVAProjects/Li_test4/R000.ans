@@ -1,0 +1,45 @@
+ ******************************************************************************
+  
+ For spread EQUIVALENT to 6 sigma ( i.e., F(zmin)= 0.00135   F(zmax)= 0.99865 ),
+  
+ THE LOWER & UPPER z VALUES ARE:  zmin =      1.779749,  zmax =      2.635963
+  
+  THE TOTAL SPREAD OF z IS:  0.8562145    
+  
+ ******************************************************************************
+  
+      Mean            Sigma        3rd C. Moment     4th C. Moment
+  -----------------------------------------------------------------
+  0.2210E+01       0.1408E+00       0.7737E-04       0.1141E-02
+  
+ ******************************************************************************
+  
+   RV    %Contrb*   Sensitivity**    Mean        Delta-         Xmin   Distrib
+                                                 Delta+         Xmax      Type
+ ------------------------------------------------------------------------------
+ xhi        0.1          0.004      1.2000      0.300000       0.900000   Norm
+                                                0.300000       1.500000
+ ylen       0.3          0.008      1.2000      0.300000       0.900000   Norm
+                                                0.300000       1.500000
+ zweig     49.8          0.100      3.0000      0.300000       2.700000   Norm
+                                                0.300000       3.300000
+ pr        49.8          0.100      1.2000      0.300000       0.900000   Norm
+                                                0.300000       1.500000
+ ------------------------------------------------------------------------------
+  
+  
+            ---------------------------------------------
+  
+              Spreads due to CROSSED TERMS of Factors:
+  
+                     None that are significant
+  
+            ---------------------------------------------
+  
+ ------------------------------------------------------------------------------
+  
+ * "%Contrb" as calculated here is a more accurate reflection of the contri-
+   bution from each input random variable to the variance of z than by the 
+   usual linearization method ( when z is linear, they MAY BE the same).
+  
+ ** Sensitivity IS the sensitivity coef. at mean(Xn) x (Spread of Xn)/6.

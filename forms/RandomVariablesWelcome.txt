@@ -1,0 +1,3 @@
+Select to Add or Edit a Random Variable for the project.  When editing, first select the random variable to edit.
+Random Variables with the Normal or Exponential Distributions display the mean and sigma of the distribution.
+Those with Uniform Distributions display the minium and maximum of the distribution.

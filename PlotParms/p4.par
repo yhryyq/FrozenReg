@@ -1,0 +1,53 @@
+   xaxis  label layout para
+   xaxis  label place auto
+   xaxis  label char size 0.800000
+   xaxis  label font 4
+   xaxis  label color 1
+   xaxis  label linewidth 1
+   xaxis  ticklabel on
+   xaxis  ticklabel type auto
+   xaxis  ticklabel prec 3
+   xaxis  ticklabel format decimal
+   xaxis  ticklabel layout horizontal
+   xaxis  ticklabel skip 0
+   xaxis  ticklabel stagger 0
+   xaxis  ticklabel op bottom
+   xaxis  ticklabel sign normal
+   xaxis  ticklabel start type auto
+   xaxis  ticklabel start 0.000000
+   xaxis  ticklabel stop type auto
+   xaxis  ticklabel stop 0.000000
+   xaxis  ticklabel char size 0.600000
+   xaxis  ticklabel font 4
+   xaxis  ticklabel color 1
+   xaxis  ticklabel linewidth 1
+   xaxis  tick major on
+   xaxis  tick minor on
+   xaxis  tick default 6
+   xaxis  tick in
+   xaxis  tick major color 1
+   xaxis  tick major linewidth 1
+   xaxis  tick major linestyle 1
+   xaxis  tick minor color 1
+   xaxis  tick minor linewidth 1
+   xaxis  tick minor linestyle 1
+   xaxis  tick log off
+   xaxis  tick size 1.000000
+   xaxis  tick minor size 0.500000
+   xaxis  bar off
+   xaxis  bar color 1
+   xaxis  bar linestyle 1
+   xaxis  bar linewidth 1
+   xaxis  tick major grid off
+   xaxis  tick minor grid off
+   xaxis  tick op both
+   xaxis  tick type auto
+   xaxis  tick spec 0
+   yaxis  tick on
+   yaxis  tick major 0.01
+   yaxis  tick minor 0.005
+   yaxis  tick offsetx 0.000000
+   yaxis  tick offsety 0.000000
+   yaxis  tick alt off
+   yaxis  tick min 0
+   yaxis  tick max 1

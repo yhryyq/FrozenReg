@@ -1,0 +1,23 @@
+
+ b   Normal  2.e-3 .01667e-3
+ xn  Normal  10.  .1
+ f   Normal  .15  .025
+ y   Normal  207e+9  5.175e+9
+ h   Normal  1.e-3  .00667e-3
+ D   Normal  20.e-3  .00667e-3
+ dd  Normal  20.252e-3  .0222e-3
+ rho Normal  7830.  75.
+ s   Normal  24.  1.2 
+
+
+cccccc The Subprogram project Sub_Sensit to test Sensit
+cccccc My Fortran statements for z
+cccccc ( RVs are b, xn, f, y, h, D, dd, rho, s)
+
+cccccc Subprogram file is 
+cccccc			clutch.f
+
+z=clutch(b,xn,f,y,h,D,dd,rho,s)
+
+
+

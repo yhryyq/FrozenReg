@@ -1,0 +1,4 @@
+ x23 Normal 1.0 0.1
+ y2341 Uniform 1.0 3.0
+ w123 Exponential 4.6 0.1
+

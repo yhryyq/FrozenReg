@@ -1,0 +1,467 @@
+@    s0 type xy
+@    s0 symbol 0
+@    s0 symbol size 1.000000
+@    s0 symbol fill 0
+@    s0 symbol center false
+@    s0 symbol char 0
+@    s0 skip 0
+#    s0 linestyle 5
+@    s0 linewidth 2
+@    s0 color 2
+@    s0 fill 0
+@    s0 fill with color
+@    s0 fill color 0
+@    s0 fill pattern 0
+@    s0 errorbar type BOTH
+@    s0 errorbar length 1.000000
+@    s0 errorbar linewidth 1
+@    s0 errorbar linestyle 1
+@    s0 errorbar riser on
+@    s0 errorbar riser linewidth 1
+@    s0 errorbar riser linestyle 1
+@    s0 xyz 0.000000, 0.000000
+@    s0 comment "z1.dat"
+@    s1 type xy
+@    s1 symbol 0
+@    s1 symbol size 1.000000
+@    s1 symbol fill 0
+@    s1 symbol center false
+@    s1 symbol char 0
+@    s1 skip 0
+#    s1 linestyle 5
+@    s1 linewidth 2
+@    s1 color 3
+@    s1 fill 0
+@    s1 fill with color
+@    s1 fill color 0
+@    s1 fill pattern 0
+@    s1 errorbar type BOTH
+@    s1 errorbar length 1.000000
+@    s1 errorbar linewidth 1
+@    s1 errorbar linestyle 1
+@    s1 errorbar riser on
+@    s1 errorbar riser linewidth 1
+@    s1 errorbar riser linestyle 1
+@    s1 xyz 0.000000, 0.000000
+@    s1 comment "z1.dat"
+@    s2 type xy
+@    s2 symbol 0
+@    s2 symbol size 1.000000
+@    s2 symbol fill 0
+@    s2 symbol center false
+@    s2 symbol char 0
+@    s2 skip 0
+#    s2 linestyle 5
+@    s2 linewidth 2
+@    s2 color 4
+@    s2 fill 0
+@    s2 fill with color
+@    s2 fill color 0
+@    s2 fill pattern 0
+@    s2 errorbar type BOTH
+@    s2 errorbar length 1.000000
+@    s2 errorbar linewidth 1
+@    s2 errorbar linestyle 1
+@    s2 errorbar riser on
+@    s2 errorbar riser linewidth 1
+@    s2 errorbar riser linestyle 1
+@    s2 xyz 0.000000, 0.000000
+@    s2 comment "z1.dat"
+@    s3 type xy
+@    s3 symbol 0
+@    s3 symbol size 1.000000
+@    s3 symbol fill 0
+@    s3 symbol center false
+@    s3 symbol char 0
+@    s3 skip 0
+#    s3 linestyle 1
+@    s3 linewidth 2
+@    s3 color 2
+@    s3 fill 0
+@    s3 fill with color
+@    s3 fill color 0
+@    s3 fill pattern 0
+@    s3 errorbar type BOTH
+@    s3 errorbar length 1.000000
+@    s3 errorbar linewidth 1
+@    s3 errorbar linestyle 1
+@    s3 errorbar riser on
+@    s3 errorbar riser linewidth 1
+@    s3 errorbar riser linestyle 1
+@    s3 xyz 0.000000, 0.000000
+@    s3 comment "z2.dat"
+@    s4 type xy
+@    s4 symbol 0
+@    s4 symbol size 1.000000
+@    s4 symbol fill 0
+@    s4 symbol center false
+@    s4 symbol char 0
+@    s4 skip 0
+#    s4 linestyle 1
+@    s4 linewidth 2
+@    s4 color 3
+@    s4 fill 0
+@    s4 fill with color
+@    s4 fill color 0
+@    s4 fill pattern 0
+@    s4 errorbar type BOTH
+@    s4 errorbar length 1.000000
+@    s4 errorbar linewidth 1
+@    s4 errorbar linestyle 1
+@    s4 errorbar riser on
+@    s4 errorbar riser linewidth 1
+@    s4 errorbar riser linestyle 1
+@    s4 xyz 0.000000, 0.000000
+@    s4 comment "z2.dat"
+@    s5 type xy
+@    s5 symbol 0
+@    s5 symbol size 1.000000
+@    s5 symbol fill 0
+@    s5 symbol center false
+@    s5 symbol char 0
+@    s5 skip 0
+#    s5 linestyle 1
+@    s5 linewidth 2
+@    s5 color 4
+@    s5 fill 0
+@    s5 fill with color
+@    s5 fill color 0
+@    s5 fill pattern 0
+@    s5 errorbar type BOTH
+@    s5 errorbar length 1.000000
+@    s5 errorbar linewidth 1
+@    s5 errorbar linestyle 1
+@    s5 errorbar riser on
+@    s5 errorbar riser linewidth 1
+@    s5 errorbar riser linestyle 1
+@    s5 xyz 0.000000, 0.000000
+@    s5 comment "z2.dat"
+@    s6 type xy
+@    s6 symbol 0
+@    s6 symbol size 1.000000
+@    s6 symbol fill 0
+@    s6 symbol center false
+@    s6 symbol char 0
+@    s6 skip 0
+#    s6 linestyle 1
+@    s6 linewidth 2
+@    s6 color 2
+@    s6 fill 0
+@    s6 fill with color
+@    s6 fill color 0
+@    s6 fill pattern 0
+@    s6 errorbar type BOTH
+@    s6 errorbar length 1.000000
+@    s6 errorbar linewidth 1
+@    s6 errorbar linestyle 1
+@    s6 errorbar riser on
+@    s6 errorbar riser linewidth 1
+@    s6 errorbar riser linestyle 1
+@    s6 xyz 0.000000, 0.000000
+@    s6 comment "z3.dat"
+@    s7 type xy
+@    s7 symbol 0
+@    s7 symbol size 1.000000
+@    s7 symbol fill 0
+@    s7 symbol center false
+@    s7 symbol char 0
+@    s7 skip 0
+#    s7 linestyle 1
+@    s7 linewidth 2
+@    s7 color 3
+@    s7 fill 0
+@    s7 fill with color
+@    s7 fill color 0
+@    s7 fill pattern 0
+@    s7 errorbar type BOTH
+@    s7 errorbar length 1.000000
+@    s7 errorbar linewidth 1
+@    s7 errorbar linestyle 1
+@    s7 errorbar riser on
+@    s7 errorbar riser linewidth 1
+@    s7 errorbar riser linestyle 1
+@    s7 xyz 0.000000, 0.000000
+@    s7 comment "z3.dat"
+@    s8 type xy
+@    s8 symbol 0
+@    s8 symbol size 1.000000
+@    s8 symbol fill 0
+@    s8 symbol center false
+@    s8 symbol char 0
+@    s8 skip 0
+#    s8 linestyle 1
+@    s8 linewidth 2
+@    s8 color 4
+@    s8 fill 0
+@    s8 fill with color
+@    s8 fill color 0
+@    s8 fill pattern 0
+@    s8 errorbar type BOTH
+@    s8 errorbar length 1.000000
+@    s8 errorbar linewidth 1
+@    s8 errorbar linestyle 1
+@    s8 errorbar riser on
+@    s8 errorbar riser linewidth 1
+@    s8 errorbar riser linestyle 1
+@    s8 xyz 0.000000, 0.000000
+@    s8 comment "z3.dat"
+@    s9 symbol 0
+@    s9 symbol size 1.000000
+@    s9 symbol fill 0
+@    s9 symbol center false
+@    s9 symbol char 0
+@    s9 skip 0
+@    s9 linestyle 1
+@    s9 linewidth 2
+@    s9 color 1
+@    s9 fill 0
+@    s9 fill with color
+@    s9 fill color 0
+@    s9 fill pattern 0
+@    s9 errorbar type BOTH
+@    s9 errorbar length 1.000000
+@    s9 errorbar linewidth 1
+@    s9 errorbar linestyle 1
+@    s9 errorbar riser on
+@    s9 errorbar riser linewidth 1
+@    s9 errorbar riser linestyle 1
+@    s9 xyz 0.000000, 0.000000
+@    s9 comment "z4.dat"
+@    s10 symbol 0
+@    s10 symbol size 1.000000
+@    s10 symbol fill 0
+@    s10 symbol center false
+@    s10 symbol char 0
+@    s10 skip 0
+@    s10 linestyle 1
+@    s10 linewidth 2
+@    s10 color 1
+@    s10 fill 0
+@    s10 fill with color
+@    s10 fill color 0
+@    s10 fill pattern 0
+@    s10 errorbar type BOTH
+@    s10 errorbar length 1.000000
+@    s10 errorbar linewidth 1
+@    s10 errorbar linestyle 1
+@    s10 errorbar riser on
+@    s10 errorbar riser linewidth 1
+@    s10 errorbar riser linestyle 1
+@    s10 xyz 0.000000, 0.000000
+@    s10 comment "z4.dat"
+@    s11 type xy
+@    s11 symbol 1
+@    s11 symbol color 2
+@    s11 symbol size 1.000000
+@    s11 symbol fill 0
+@    s11 symbol center false
+@    s11 symbol char 0
+@    s11 skip 0
+@    s11 linestyle 0
+@    s11 linewidth 0
+@    s11 color 3
+@    s11 fill 0
+@    s11 fill with color
+@    s11 fill color 0
+@    s11 fill pattern 0
+@    s11 errorbar type BOTH
+@    s11 errorbar length 1.000000
+@    s11 errorbar linewidth 1
+@    s11 errorbar linestyle 1
+@    s11 errorbar riser on
+@    s11 errorbar riser linewidth 1
+@    s11 errorbar riser linestyle 1
+@    s11 xyz 0.000000, 0.000000
+@    s11 comment "z5.dat"
+@    s12 type xy
+@    s12 symbol 2
+@    s12 symbol color 3
+@    s12 symbol size 1.000000
+@    s12 symbol fill 0
+@    s12 symbol center false
+@    s12 symbol char 0
+@    s12 skip 0
+@    s12 linestyle 0
+@    s12 linewidth 0
+@    s12 color 4
+@    s12 fill 0
+@    s12 fill with color
+@    s12 fill color 0
+@    s12 fill pattern 0
+@    s12 errorbar type BOTH
+@    s12 errorbar length 1.000000
+@    s12 errorbar linewidth 1
+@    s12 errorbar linestyle 1
+@    s12 errorbar riser on
+@    s12 errorbar riser linewidth 1
+@    s12 errorbar riser linestyle 1
+@    s12 xyz 0.000000, 0.000000
+@    s12 comment "z5.dat"
+@    s13 type xy
+@    s13 symbol 3
+@    s13 symbol color 4
+@    s13 symbol size 1.000000
+@    s13 symbol fill 0
+@    s13 symbol center false
+@    s13 symbol char 0
+@    s13 skip 0
+@    s13 linestyle 0
+@    s13 linewidth 0
+@    s13 color 2
+@    s13 fill 0
+@    s13 fill with color
+@    s13 fill color 0
+@    s13 fill pattern 0
+@    s13 errorbar type BOTH
+@    s13 errorbar length 1.000000
+@    s13 errorbar linewidth 1
+@    s13 errorbar linestyle 1
+@    s13 errorbar riser on
+@    s13 errorbar riser linewidth 1
+@    s13 errorbar riser linestyle 1
+@    s13 xyz 0.000000, 0.000000
+@    s13 comment "z5.dat"
+@    s14 type xy
+@    s14 symbol 1
+@    s14 symbol color 2
+@    s14 symbol size 1.000000
+@    s14 symbol fill 0
+@    s14 symbol center false
+@    s14 symbol char 0
+@    s14 skip 0
+@    s14 linestyle 0
+@    s14 linewidth 0
+@    s14 color 2
+@    s14 fill 0
+@    s14 fill with color
+@    s14 fill color 0
+@    s14 fill pattern 0
+@    s14 errorbar type BOTH
+@    s14 errorbar length 1.000000
+@    s14 errorbar linewidth 1
+@    s14 errorbar linestyle 1
+@    s14 errorbar riser on
+@    s14 errorbar riser linewidth 1
+@    s14 errorbar riser linestyle 1
+@    s14 xyz 0.000000, 0.000000
+@    s14 comment "z5.dat"
+@    s15 type xy
+@    s15 symbol 2
+@    s15 symbol color 3
+@    s15 symbol size 1.000000
+@    s15 symbol fill 0
+@    s15 symbol center false
+@    s15 symbol char 0
+@    s15 skip 0
+@    s15 linestyle 0
+@    s15 linewidth 0
+@    s15 color 4
+@    s15 fill 0
+@    s15 fill with color
+@    s15 fill color 0
+@    s15 fill pattern 0
+@    s15 errorbar type BOTH
+@    s15 errorbar length 1.000000
+@    s15 errorbar linewidth 1
+@    s15 errorbar linestyle 1
+@    s15 errorbar riser on
+@    s15 errorbar riser linewidth 1
+@    s15 errorbar riser linestyle 1
+@    s15 xyz 0.000000, 0.000000
+@    s15 comment "z5.dat"
+@    s16 type xy
+@    s16 symbol 3
+@    s16 symbol color 4
+@    s16 symbol size 1.000000
+@    s16 symbol fill 0
+@    s16 symbol center false
+@    s16 symbol char 0
+@    s16 skip 0
+@    s16 linestyle 0
+@    s16 linewidth 0
+@    s16 color 2
+@    s16 fill 0
+@    s16 fill with color
+@    s16 fill color 0
+@    s16 fill pattern 0
+@    s16 errorbar type BOTH
+@    s16 errorbar length 1.000000
+@    s16 errorbar linewidth 1
+@    s16 errorbar linestyle 1
+@    s16 errorbar riser on
+@    s16 errorbar riser linewidth 1
+@    s16 errorbar riser linestyle 1
+@    s16 xyz 0.000000, 0.000000
+@    s16 comment "z5.dat"
+@    s17 type xy
+@    s17 symbol 1
+@    s17 symbol color 2
+@    s17 symbol size 1.000000
+@    s17 symbol fill 0
+@    s17 symbol center false
+@    s17 symbol char 0
+@    s17 skip 0
+@    s17 linestyle 0
+@    s17 linewidth 0
+@    s17 color 3
+@    s17 fill 0
+@    s17 fill with color
+@    s17 fill color 0
+@    s17 fill pattern 0
+@    s17 errorbar type BOTH
+@    s17 errorbar length 1.000000
+@    s17 errorbar linewidth 1
+@    s17 errorbar linestyle 1
+@    s17 errorbar riser on
+@    s17 errorbar riser linewidth 1
+@    s17 errorbar riser linestyle 1
+@    s17 xyz 0.000000, 0.000000
+@    s17 comment "z5.dat"
+@    s18 type xy
+@    s18 symbol 2
+@    s18 symbol color 3
+@    s18 symbol size 1.000000
+@    s18 symbol fill 0
+@    s18 symbol center false
+@    s18 symbol char 0
+@    s18 skip 0
+@    s18 linestyle 0
+@    s18 linewidth 0
+@    s18 color 4
+@    s18 fill 0
+@    s18 fill with color
+@    s18 fill color 0
+@    s18 fill pattern 0
+@    s18 errorbar type BOTH
+@    s18 errorbar length 1.000000
+@    s18 errorbar linewidth 1
+@    s18 errorbar linestyle 1
+@    s18 errorbar riser on
+@    s18 errorbar riser linewidth 1
+@    s18 errorbar riser linestyle 1
+@    s18 xyz 0.000000, 0.000000
+@    s18 comment "z5.dat"
+@    s19 type xy
+@    s19 symbol 3
+@    s19 symbol color 4
+@    s19 symbol size 1.000000
+@    s19 symbol fill 0
+@    s19 symbol center false
+@    s19 symbol char 0
+@    s19 skip 0
+@    s19 linestyle 0
+@    s19 linewidth 0
+@    s19 color 4
+@    s19 fill 0
+@    s19 fill with color
+@    s19 fill color 0
+@    s19 fill pattern 0
+@    s19 errorbar type BOTH
+@    s19 errorbar length 1.000000
+@    s19 errorbar linewidth 1
+@    s19 errorbar linestyle 1
+@    s19 errorbar riser on
+@    s19 errorbar riser linewidth 1
+@    s19 errorbar riser linestyle 1
+@    s19 xyz 0.000000, 0.000000
+@    s19 comment "z5.dat"

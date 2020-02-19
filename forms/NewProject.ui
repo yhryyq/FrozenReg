@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>NewProject</class>
+ <widget class="QDialog" name="NewProject">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>606</width>
+    <height>418</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Variabilty Analysis -- Create a New Project</string>
+  </property>
+  <property name="toolTip">
+   <string>to create a new project</string>
+  </property>
+  <property name="layoutDirection">
+   <enum>Qt::LeftToRight</enum>
+  </property>
+  <widget class="QTextEdit" name="WelcomeText">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>30</y>
+     <width>541</width>
+     <height>101</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="WelcomeLabel">
+   <property name="geometry">
+    <rect>
+     <x>120</x>
+     <y>0</y>
+     <width>241</width>
+     <height>27</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Variability Analysis -- New Project</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="newProjectName">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>160</y>
+     <width>381</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="CreateButton">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>370</y>
+     <width>161</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>to create a new project</string>
+   </property>
+   <property name="text">
+    <string>Create</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="CancelButton">
+   <property name="geometry">
+    <rect>
+     <x>210</x>
+     <y>370</y>
+     <width>161</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>to exit the dialog without creating a new project</string>
+   </property>
+   <property name="text">
+    <string>Cancel</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="WelcomeLabel_2">
+   <property name="geometry">
+    <rect>
+     <x>60</x>
+     <y>130</y>
+     <width>241</width>
+     <height>27</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string> New Project Name:</string>
+   </property>
+  </widget>
+  <widget class="QButtonGroup" name="ProjectTypesGroup" native="true">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>250</y>
+     <width>291</width>
+     <height>101</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="FailureRateCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>240</y>
+     <width>121</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>to determine failure rates</string>
+   </property>
+   <property name="whatsThis">
+    <string extracomment="for failure rates"/>
+   </property>
+   <property name="text">
+    <string>Failure Rate</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="SensitivityAnalysisCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>270</y>
+     <width>171</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>to execute sensitivity analysis first with option to automatically run TAVA next</string>
+   </property>
+   <property name="text">
+    <string>Sensitivity Analysis</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="TAVACheckBox">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>300</y>
+     <width>97</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>for tolerances/variability bounds, sensitivity analysis and resulting density and cumulative distributions</string>
+   </property>
+   <property name="text">
+    <string>Tava</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>210</y>
+     <width>101</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Project Types:</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="MMTCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>330</y>
+     <width>121</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>same as TAVA, but can also input discontinuous logic</string>
+   </property>
+   <property name="text">
+    <string>MMT</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="LinzCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>210</x>
+     <y>240</y>
+     <width>121</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>same as TAVA, and for (optional) failure rates</string>
+   </property>
+   <property name="text">
+    <string>Linz</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="dRSSCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>210</x>
+     <y>270</y>
+     <width>121</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>for resulting tolerances (for designers only)</string>
+   </property>
+   <property name="text">
+    <string>dRSS</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="LinearCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>210</x>
+     <y>300</y>
+     <width>121</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>for simple variability analysis and (optional) failure rates of linear functions</string>
+   </property>
+   <property name="text">
+    <string>Linear</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="ZOption">
+   <property name="geometry">
+    <rect>
+     <x>330</x>
+     <y>210</y>
+     <width>181</width>
+     <height>17</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Output, z, Defined by:</string>
+   </property>
+  </widget>
+  <widget class="QButtonGroup" name="ZDefinitionGroup" native="true">
+   <property name="geometry">
+    <rect>
+     <x>340</x>
+     <y>230</y>
+     <width>241</width>
+     <height>111</height>
+    </rect>
+   </property>
+   <property name="title" stdset="0">
+    <string/>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="ZFunctionCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>330</x>
+     <y>240</y>
+     <width>211</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>z will be defined such as z=X01+X02 in a Fortran expression</string>
+   </property>
+   <property name="text">
+    <string>Functional Representation</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="ZFortranCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>330</x>
+     <y>270</y>
+     <width>231</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>z will be defined in terms of a Fortran function such as z=myFunc(X01+X02)</string>
+   </property>
+   <property name="text">
+    <string>Fortran Function Subprogram</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="ZDatafileCheckBox">
+   <property name="geometry">
+    <rect>
+     <x>330</x>
+     <y>300</y>
+     <width>221</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>z is defined from a data file</string>
+   </property>
+   <property name="text">
+    <string>Datafile of z values</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

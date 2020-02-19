@@ -1,0 +1,38 @@
+#!/bin/bash
+# post install script to
+# place icon in user's desktop
+# and to create HPD project in user's home
+# For every user in /home/ ...
+for HOME_U in /home/*?; do
+
+# Obtain the username
+USER=$( basename ${HOME_U} )
+
+# In case the user is active (exists in /etc/shadow) ...
+if [ $( grep -c "${USER}:.*:.*:.*:.*:.*:::" /etc/shadow ) == 1 ] \
+&& [ $( grep -c "${USER}:.*:.*:.*:.*:.*:/bin/.*sh" /etc/passwd ) == 1 ] \
+&& [ -d ${HOME_U}/Desktop ] \
+&& [ -d ${HOME_U} ]; then
+
+
+# with appropiate permissions
+chown ${USER}:${USER} /home/${USER}/Desktop
+
+# copy what we need
+cp /usr/local/bin/variabilitywizard_ubuntu16_04_2lts/HPD.desktop /home/${USER}/Desktop/HPD.desktop
+mkdir -p /home/${USER}/ProjectMasterFiles
+cp -f /usr/local/bin/ProjectMasterFiles /home/${USER}
+#cp ... /home/${USER}/.config/your-package/
+
+# with appropiate permissions
+chown ${USER}:${USER} /home/${USER}/Desktop/HPD.desktop*
+
+# remove HPD.deb from Home and Downloads
+#rm -f /home/${USER}/Downloads/HPD.deb
+#rm -f /home/${USER}/HPD.deb
+
+fi
+done
+
+exit 0
+

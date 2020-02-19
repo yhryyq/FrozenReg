@@ -1,0 +1,23 @@
+ b  Normal  .002   .00001667
+ n  Normal  10.   .1
+ f  Normal .15   .025
+ y  Normal  207.e+9 5.175e+9 
+ h  Normal  0.001  .00000667
+ capD  Normal  .02    .00000667
+ d  Normal  .020252  .0000222
+ roh Normal   7830.  75.
+ s   Normal  24.  1.2
+
+
+cccccc The  project exClutch 
+cccccc My Fortran statements for z 
+cccccc Input Fortran statements representing z
+cccccc ( RVs are b n f y h capD d roh s)
+pi=3.141593
+a1 = 1. - exp(-2.*pi*n*f)
+a2 = y*h**3*capD*(d-capD)
+a3 = 6.*(d-h)*(capD-h)**2
+a4 = roh*s**2*h*capD*(capD-h)**2/8.
+ 
+z=b*a1*(a2/a3 + a4)
+  

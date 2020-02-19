@@ -1,0 +1,15 @@
+ alpha Uniform 1.1 2.3
+ beta Data test.den
+ phi Function .3 .5
+
+cccccc Input Fortran statement for density function  fden  of phi
+cccccc AS A FUNCTION OF x 
+fden=5.98*(1.-x*x)
+
+cccccc The  project to test density function
+cccccc My Fortran statements for z 
+cccccc ( RVs are alpha, beta, phi)
+
+z=alpha*cos(beta)+phi
+
+
