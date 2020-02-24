@@ -180,8 +180,9 @@ int HPDOptPlot::nextId() const {
 
         return VariabilityWizard::HPD_Opt_VariableDefinition_Page;
     }
+    return VariabilityWizard::HPD_Opt_Plot_Page;
 
-    return VariabilityWizard::HPD_Opt_Plot_Data_Page;
+  //  return VariabilityWizard::HPD_Opt_Plot_Data_Page;
 }
 
 void HPDOptPlot::createProjectInfoTable() {
@@ -443,8 +444,9 @@ bool HPDOptPlot::validatePage() {
        return false; // let wizard go back to variable define page
        }
    }
-
-    return false;  // to go back to cases page
+   // no button checked
+  //  return false;  // to go back to cases page
+   return true;
 }
 
 void  HPDOptPlot::createZPlotParameters() {
