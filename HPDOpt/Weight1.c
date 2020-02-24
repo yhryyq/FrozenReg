@@ -1,4 +1,4 @@
-// copyright 2019 Variability Associates
+// copyright 2020 Variability Associates
 /***************************************************************
 *  Program for calculating by using weight function. (Part 1)  *
 ****************************************************************/

@@ -1,4 +1,4 @@
-// copyright 2018 Variability Associates
+// copyright 2020 Variability Associates
 /***************************************
 *  Program for finding common points.  *
 ****************************************/
