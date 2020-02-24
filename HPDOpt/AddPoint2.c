@@ -1,4 +1,4 @@
-// copyright 2019 Variability Associates
+// copyright 2020 Variability Associates
 /*****************************************
 *  Program for adding points. (new way)  *
 *****************************************/
