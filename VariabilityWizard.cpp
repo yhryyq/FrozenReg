@@ -1,4 +1,4 @@
-// copyright 2018 Variability Associates
+// copyright 2020 Variability Associates
 #include <QtGui>
 
 #include "VariabilityWizard.h"
@@ -472,15 +472,6 @@ bool VariabilityWizard::validateCurrentPage()
                  } else {
                     return a;  // not visited
                  }
-
-
-                         while( currentPage() != page( HPD_Opt_Cases_Page ) )
-                         {
-                                 back();
-                         }
-                         return( false );
-
-
          }
 
 
