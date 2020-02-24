@@ -1,4 +1,4 @@
-// copyright 2019 Variability Associates
+// copyright 2020 Variability Associates
 #include "VariabilityWizard.h"
 #include "HPDVA/HPDVAOutputVariablesPage.h"
 #include "HPD_OW_NoWt/HPDOWNoWtModifyWeights.h"
@@ -825,17 +825,17 @@ for (j=0; j<=3; j++)
    xu[4]=u[i+1][4];
    xv[4]=v[i+1][4];
    xm[2]=(xm[0]+xm[4])/float(2.0);
-   xs[2]=(xs[0]+xs[4])/float(2.0);
-   xu[2]=(xu[0]+xu[4])/float(2.0);
-   xv[2]=(xv[0]+xv[4])/float(2.0);
-   xm[1]=(xm[0]+xm[2])/float(2.0);
-   xs[1]=(xs[0]+xs[2])/float(2.0);
-   xu[1]=(xu[0]+xu[2])/float(2.0);
-   xv[1]=(xv[0]+xv[2])/float(2.0);
-   xm[3]=(xm[2]+xm[4])/float(2.0);
-   xs[3]=(xs[2]+xs[4])/float(2.0);
-   xu[3]=(xu[2]+xu[4])/float(2.0);
-   xv[3]=(xv[2]+xv[4])/float(2.0);
+   xs[2]=(xs[0]+xs[4])/2.0;
+   xu[2]=(xu[0]+xu[4])/2.0;
+   xv[2]=(xv[0]+xv[4])/2.0;
+   xm[1]=(xm[0]+xm[2])/2.0;
+   xs[1]=(xs[0]+xs[2])/2.0;
+   xu[1]=(xu[0]+xu[2])/2.0;
+   xv[1]=(xv[0]+xv[2])/2.0;
+   xm[3]=(xm[2]+xm[4])/2.0;
+   xs[3]=(xs[2]+xs[4])/2.0;
+   xu[3]=(xu[2]+xu[4])/2.0;
+   xv[3]=(xv[2]+xv[4])/2.0;
    for (ki=0; ki<=3; ki++)
    {fprintf(fp,"%.2f  %.2f  %.5f  %.5f  %.5f  %.5f\n",
               i+1+0.25*ki,j+1.0,xm[ki],xs[ki],xu[ki],xv[ki]);}
