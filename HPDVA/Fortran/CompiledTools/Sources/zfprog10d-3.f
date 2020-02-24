@@ -307,8 +307,8 @@ C  Indicate that the array zval has been created:
         iddd=1
 c      ntime = time()
 c      write(6,*) ' time to finish zval is ', ntime
-c        write(6,*) ' array zval has been created!!! ' 
-        write(6,*) ' z2,fmm=',z2,fmm
+c       write(6,*) ' array zval has been created!!! ' 
+c       write(6,*) ' z2,fmm=',z2,fmm
         if(fmm.gt.0.01) go to 223
 C  Find z2 so that its cum prob .gt. 0.01:
         z2=z2+0.1*zx
@@ -418,16 +418,16 @@ c       write(6,*) ' bfx(0) =',d10
         w=zmax+zint
         d10=eps+fmult*(denfn(w,zval)-pl)
         if(d10.gt.1.0) d10=1.0
-c        write(6,*) ' bfx(nout1+1) =',d10
+c       write(6,*) ' bfx(nout1+1) =',d10
         fzmax=0.5*(d10-bfx(nout))/zint
         z10=zmin+zint10
         p10=eps+fmult*(denfn(z10,zval)-pl)
         dfx(1)=(p10-pmin)/zint10
-c        write(6,*) ' at zmin z10,p10 = ',z10,p10,'  dfx(1) = ',dfx(1)
+c       write(6,*) ' at zmin z10,p10 = ',z10,p10,'  dfx(1) = ',dfx(1)
         z10=zmax-zint10
         p10=eps+fmult*(denfn(z10,zval)-pl)
         dfx(nout1)=(pmax-p10)/zint10
-c        write(6,*) ' at zmax p10 = ',p10,'  dfx(nout1) = ',dfx(nout1)
+c       write(6,*) ' at zmax p10 = ',p10,'  dfx(nout1) = ',dfx(nout1)
         if (dfx(nout1) .lt. 0.) dfx(nout1)=0.
 c Flags for extraporation at head & tail:
         kflgh=0
@@ -516,8 +516,8 @@ c       um(4)=a3(1)+z3*(a3(2)+z3*a3(3))
         call numinteg(5,zx,um,sum2)
    58 continue
         call numinteg(nend-nst+1,zint,dfx(nst),sum3)
-c        write(6,*) ' nst,nend=',nst,nend
-c        write(6,*) ' sum = ',sum1,sum2,sum3
+c       write(6,*) ' nst,nend=',nst,nend
+c       write(6,*) ' sum = ',sum1,sum2,sum3
         cfx(nout1)=sum1+sum2+sum3
 	    do 45 i = 1, nout1
 45		dfx(i) = dfx(i)/cfx(nout1)
