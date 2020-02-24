@@ -1,4 +1,4 @@
-// copyright 2019 Variability Associates
+// copyright 2020 Variability Associates
 
 #include <QtGui>
 #include "VariabilityWizard.h"
@@ -11,7 +11,6 @@
 #include "HPDVA/HPDVAOptionsPage.h"
 #include "HPDVA/HPDVAResultsPage.h"
 #include "HPDVA/FilesDialog.h"
-
 
 extern HPDVAToolsPage * HPDVAToolsPagePtr;
 extern HPDVARandomVariablesPage *HPDVARandomVariablesPagePtr;
@@ -2284,7 +2283,6 @@ int  HPDVAOutputVariablesPage::executeCommand (QString aCommand, QString project
        output<< aLine;
        aLine = aCommand + "\n";
        output << aLine;
-
        scriptFile.close();
    }
 
@@ -3251,6 +3249,7 @@ void  HPDVAOutputVariablesPage::writeConstraintFile(){
 }
 
 void  HPDVAOutputVariablesPage::updateName(){
+    // only for failure rate does the name change
     QStringList theNames = HPDVAConstraintVariablesPagePtr->getConstraintNames();
 
     theVariableName = theNames[theVariableNumber];
@@ -3281,19 +3280,19 @@ void  HPDVAOutputVariablesPage::updateName(){
                subProgramName = subprogramFiles[theVariableNumber];
                theVariableName = theNames[theVariableNumber];
                dataFileName   = dataFiles[0];
-          // displayOldCode();
+
        }
            displayOldCode();
     }
     }
     if(typeNumber == "3"){
-       // dataButtonSelected(true);
- //   if ( dataFileName != ""){
-  //      dataFileName = dataFiles[theVariableNumber];
+       
+
         dataFileName = dataFiles[0];
    }
-
-
+    if ( subProgramName != ""){
+        subProgramName = subprogramFiles[theVariableNumber];  //ck
+    }
 
     FortranCodeInfo->setTextColor(Qt::red);
     FortranCodeInfo->setFocus();
@@ -3331,7 +3330,9 @@ void  HPDVAOutputVariablesPage::displayOldCode(){
      QString theVariableFileName;
   //   QString theRunNumber = HPDVAResultsPagePtr->getCurrentToolRun();
      QString theRunNumber = HPDVAResultsPagePtr->getPreviousToolRun();
-     theVariableName = theNames[theVariableNumber];
+     if ( projectType == "FRate" || projectType == "FRate-2" ){
+        theVariableName = theNames[theVariableNumber];
+     }
      theVariableFileName = theVariableName + ".tmp.run" + theRunNumber;
 
      QFile fp(dir.absoluteFilePath(theVariableFileName));
