@@ -1,4 +1,4 @@
-// copyright 2019 Variability Associates
+// copyright 2020 Variability Associates
 #include "VariabilityWizard.h"
 #include "HPDVA/HPDVAOutputVariablesPage.h"
 #include "HPDOW/HPDOWModifyWeights.h"
@@ -1580,7 +1580,7 @@ s25:
 
    fprintf(fpp,"\n");
    fprintf(fpp," -------------------------------------------------------------------------------------------------\n");
- //  fprintf(fpp,"\n");
+
    fclose(fpp);
 }
 
@@ -1711,7 +1711,7 @@ void HPDOWModifyWeights::massort(int n,int k, QString filename)
        fprintf(fp,"	%.5f\n",double(-ms[i]));
        fprintf(fp1,"%.2f	%.2f\n",double(x[j]),double(y[j]));
       }
-   fprintf(fp,"%.0f\n",100.0*((double)ms[l]-(double)ms[1])/(-(double)ms[1]));
+   fprintf(fp,"%.0f\n",100.0*double((ms[l]-ms[1])/(-ms[1])));
    fclose(fp);
    fclose(fp1);
    copyFile("filein", filename);
