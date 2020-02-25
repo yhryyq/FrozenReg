@@ -3254,8 +3254,6 @@ float xm[10],xs[10],xu[10],xv[10],ym[10],ys[10],yu[10],
 
 FILE *fp,*fp1,*fp2;
 
-int len;
-len = 0;
 //option=atoi(argv[1]);
 //a=atof(argv[2]);
 //b=atof(argv[3]);
@@ -3673,7 +3671,6 @@ if (numbcomm==0){
 
  //   system("cp Cprpt.out Cprpt.out0");
     }
-
 }
 
 void HPDOWModifyWeights::OWWeight1(float a){
