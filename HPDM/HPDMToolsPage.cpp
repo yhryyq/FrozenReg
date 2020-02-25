@@ -757,15 +757,13 @@ void HPDMToolsPage::newProjectSelected(bool b){
 bool HPDMToolsPage::createProjectDirectory(){
 
     QString projectDirName;
-    int len;
-
     if (projectName == tr("< ENTER the New Project Name here >")){
         // need to enter a project name
         QMessageBox::warning(this, "", "Please ENTER a project name !");
         return false;
     }
     QDir dir(homeDir.absoluteFilePath(projectName));
-    len = 0;
+
     if (dir.exists()){
         // project name already exists, choose another name
         QMessageBox::warning(this, "", "The project name already exists, choose another name !");
@@ -786,8 +784,8 @@ bool HPDMToolsPage::createProjectDirectory(){
     str = ba.data();
     // len = strlen(str);
     sprintf(command, "%s", str);
-    len = system(command);
-    len++;
+    system(command);
+   // len++;
 
     dir.cd(projectDirName);
     QDir::setCurrent(projectDirName);
@@ -911,15 +909,15 @@ void HPDMToolsPage::setDeltaDataFile()
 {
     QColor color( Qt::cyan );
 
-        nameTable->item(1,1)->setText(tr("Formula Fileame:"));
-        nameTable->item(1,2)->setText(tr("< ENTER the Filename that will contain the generated Formula (Will be placed in your MF/zSubprograms directory) >"));
+    nameTable->item(1,1)->setText(tr("Formula Fileame:"));
+    nameTable->item(1,2)->setText(tr("< ENTER the Filename that will contain the generated Formula (Will be placed in your MF/zSubprograms directory) >"));
 
-        nameTable->item(1,2)->setBackgroundColor( color );
-        nameTable->item(1,2)->setTextColor(Qt::black);
-        nameTable->item(1,2)->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsEditable );
+    nameTable->item(1,2)->setBackgroundColor( color );
+    nameTable->item(1,2)->setTextColor(Qt::black);
+    nameTable->item(1,2)->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsEditable );
 
-        theOptString = "1 2 5";
-        theChoice = 1;
+    theOptString = "1 2 5";
+    theChoice = 1;
 
     projectsTable->setColumnWidth(0,90);
     nameTable->resizeColumnsToContents();
@@ -1059,10 +1057,10 @@ void HPDMToolsPage::clearDeltaDataFile(){
 
      QString theFileName = SubprogramName;
 
- //    QString prog = "ifort -mcmodel=medium -diag-file=errorfile.txt  -c  "
-        //        + theFileName;
+     QString prog = "ifort -mcmodel=medium -diag-file=errorfile.txt  -c  "
+                + theFileName;
      // compile the subprogram function file into the project directory
-     QString prog = "gfortran -c " + theFileName  + " > errorfile.txt ";
+    // QString prog = "gfortran -c " + theFileName  + " > errorfile.txt ";
      len = executeProg(prog);
 
      QFile theErrors("errorfile.txt");
@@ -1663,20 +1661,14 @@ void HPDMToolsPage::clearDeltaDataFile(){
 
  // use xmgrace to generate a jpeg  and a ps file of the cumulative density plot
  void  HPDMToolsPage::generateCumPlot(){
-     int len;
-     len = 0;
-     len = system("xmgrace -hardcopy -hdevice JPEG -autoscale xy -printfile outcum.jpeg -p cum.par cum.dat");
-     len = system("xmgrace -hardcopy -hdevice PostScript -autoscale xy -printfile outcum.ps -p cum.par cum.dat");
-     len++;
+     system("xmgrace -hardcopy -hdevice JPEG -autoscale xy -printfile outcum.jpeg -p cum.par cum.dat");
+     system("xmgrace -hardcopy -hdevice PostScript -autoscale xy -printfile outcum.ps -p cum.par cum.dat");
  }
 
  // use xmgrace to generate a jpeg file  and a ps file of the density plot
  void  HPDMToolsPage::generateDenPlot(){
-     int len;
-     len = 0;
-     len = system("xmgrace -hardcopy -hdevice JPEG -autoscale xy -printfile outden.jpeg -p pearson.par f1.den");
-     len = system("xmgrace -hardcopy -hdevice PostScript -autoscale xy -printfile outden.ps -p pearson.par f1.den");
-     len++;
+    system("xmgrace -hardcopy -hdevice JPEG -autoscale xy -printfile outden.jpeg -p pearson.par f1.den");
+    system("xmgrace -hardcopy -hdevice PostScript -autoscale xy -printfile outden.ps -p pearson.par f1.den");
   }
 
  bool  HPDMToolsPage::copyToProject(QString DirName, QString FileName){
