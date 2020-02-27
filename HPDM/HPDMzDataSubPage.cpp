@@ -314,8 +314,13 @@ void HPDMzDataSubPage::fillVariablesTable(){
     QDir dir(homeDir.absoluteFilePath(projectName));
     // file that contains the name of the result
     QFile aFile(dir.absoluteFilePath(oldDataFile));
+    int dataStart=0;
     QString aLine;
+    QString aLine1= "";
+    QString aLine2 = "";
     QStringList aSplit;
+    QStringList aLines;
+
 
     // display  variables and instructions
     QString Bound2;
@@ -336,14 +341,26 @@ void HPDMzDataSubPage::fillVariablesTable(){
     for (int i = currentRowCt - 1; i >= 0; i--){
         variablesTable->removeRow(i);
     }
-        // read 2 lines if format 1, 1 line if format 2
+
         // get the name of the file
+    if (oldDataFile != "" && aFile.exists()){
         aFile.open(QIODevice::ReadOnly);
 
         QTextStream input(&aFile);
-        aLine = input.readLine();
+        aLines.clear();
+        while (!input.atEnd()){
+            aLines<< input.readLine();
+        }
+
+        aFile.close();
+    }
+        if(FormatNumber==1) {
+            dataStart = 2;
+        } else {
+            dataStart = 1;
+        }
+
         // name of the data file in
-   //     if(FormatNumber==1) aLine = input.readLine();
 
     for (int i = 0; i <  NumberVariables; i++){
 
@@ -374,9 +391,14 @@ void HPDMzDataSubPage::fillVariablesTable(){
 
         // reset values if old project
         if (HPDMToolsPagePtr->getProjectState() == HPDMToolsPagePtr->testOldState() ){
+            // read 2 lines if format 1, 1 line if format 2
+            // get the name of the file
+        if (oldDataFile != "" && aFile.exists()){
 
-            aLine = input.readLine();
-            aSplit = aLine.split(QRegExp("\\s+"),QString::SkipEmptyParts);
+      
+            // name of the data file in
+
+            aSplit = aLines[i+dataStart].split(QRegExp("\\s+"),QString::SkipEmptyParts);
             if (aSplit.size()==3){
                 variablesTable->item(i,3)->setText(aSplit[0]);
                 variablesTable->item(i,5)->setText(aSplit[1]);
@@ -388,13 +410,15 @@ void HPDMzDataSubPage::fillVariablesTable(){
                  variablesTable->item(i,7)->setText(aSplit[1]);
              }
         }
+        }
         variablesTable->item(i, 3)->setBackgroundColor( Qt::cyan );
             if (FormatNumber == 1){
         variablesTable->item(i, 5)->setBackgroundColor( Qt::cyan );
             }
         variablesTable->item(i, 7)->setBackgroundColor( Qt::cyan );
     }
-    aFile.close();
+    if (oldDataFile != "" && aFile.exists())
+        aFile.close();
     variablesTable->resizeColumnsToContents ();
 }
 
@@ -460,7 +484,7 @@ bool HPDMzDataSubPage::validatePage ()
      if (FormatNumber == 1) writeLevels(resultFile);  // levels written for format 1
      if (!writeHighsEtc()){return false;}
      generateASub();
-     if (compileAndLink() != 1){return false;}
+     if (compileAndLink() != 0){return false;}
 
      executeMain();
      // display message that file was generated and return to page
@@ -675,7 +699,8 @@ void  HPDMzDataSubPage::writeSingleLineFile(QString fileName, QString theData, Q
 
 void  HPDMzDataSubPage:: writeLevels(QString fileName){
     // write to the file in MF/zDataFiles
-    QDir dir(homeDir.absoluteFilePath("MF/zDataFiles"));
+    QDir dir(homeDir.absoluteFilePath(projectName));
+ //   QDir dir(homeDir.absoluteFilePath("MF/zDataFiles"));
     QFile aFile(dir.absoluteFilePath(fileName));
 
     aFile.open(QIODevice::Append);
@@ -736,7 +761,7 @@ int  HPDMzDataSubPage::compileAndLink(){
     // compile the subprogram function file
 
     len = executeProg(prog);
-    if (len != 1){
+    if (len != 0){
         // display error, and return to page
         QString theErrors;
         QFile inputFile("errorfile.txt");
