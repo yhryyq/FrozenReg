@@ -95,12 +95,7 @@ void HPDOWResults::fillCaseSummary(){
     results = "";
     caseSummaryResults->clear();
     results = getRpt("Rpt1");
- //       results = results; // + "\n              " + getCommon();
- //   } else {
-        results = results + getRpt("Rpt2");
- //   }
-  
- //   results = results + HPDOWPlotDataPtr->getPrintData();
+
     caseSummaryResults->setReadOnly(false);
     caseSummaryResults->setFont(getMonospaceFont());
     caseSummaryResults->setFontPointSize(8);
@@ -109,7 +104,6 @@ void HPDOWResults::fillCaseSummary(){
     caseSummaryResults->setText(results);
     caseSummaryResults->setReadOnly(true);
 
-//    if ( NumberVariables == 2 ) {
     caseSummaryResults->setTextInteractionFlags(Qt::NoTextInteraction);
 }
 
@@ -264,7 +258,7 @@ void  HPDOWResults::printReport(){
     QFont boldFont;
     QTextCharFormat boldChars;
     QTextCharFormat normalChars;
-    int len = 0;
+
     projectDirName = homeDir.absoluteFilePath(projectName);
 
     dir.cd(projectDirName);
@@ -366,33 +360,33 @@ void  HPDOWResults::printReport(){
       ba = printerCommand.toLatin1();
       str = ba.data();
       sprintf(command, "%s", str);
-      len = system(command);  //
+      system(command);  //
       printerCommand = "lp -d" + printerName +  " print2.pdf";
       ba = printerCommand.toLatin1();
       str = ba.data();
       sprintf(command, "%s", str);
-      len = system(command);  //
+      system(command);  //
 
       if (page3 != ""){
           printerCommand = "lp -d" + printerName +  " print3.pdf";
           ba = printerCommand.toLatin1();
           str = ba.data();
           sprintf(command, "%s", str);
-          len = system(command);  //
+          system(command);  //
       }
       if (page4 != ""){
           printerCommand = "lp -d" + printerName +  " print4.pdf";
           ba = printerCommand.toLatin1();
           str = ba.data();
           sprintf(command, "%s", str);
-          len = system(command);  //
+          system(command);  //
       }
 
       printerCommand = "lp -d" + printerName  + " -o fit-to-page" + " myoptplot.ps";
       ba = printerCommand.toLatin1();
       str = ba.data();
       sprintf(command, "%s", str);
-      len = system(command);  //
+      system(command);  //
 
      // add error message if does not exist?
       break;
@@ -410,25 +404,25 @@ void  HPDOWResults::printReport(){
           ba = printerCommand.toLatin1();
           str = ba.data();
           sprintf(command, "%s", str);
-          len = system(command);
+          system(command);
           printerCommand = "lp -d" + printerName  + " print2.pdf";
           ba = printerCommand.toLatin1();
           str = ba.data();
           sprintf(command, "%s", str);
-          len = system(command);
+          system(command);
           if (page3 != ""){
               printerCommand = "lp -d" + printerName  + " print3.pdf";
               ba = printerCommand.toLatin1();
               str = ba.data();
               sprintf(command, "%s", str);
-              len = system(command);
+              system(command);
           }
           if (page4 != ""){
               printerCommand = "lp -d" + printerName  + " print4.pdf";
               ba = printerCommand.toLatin1();
               str = ba.data();
               sprintf(command, "%s", str);
-              len = system(command);
+              system(command);
 
           }
 
@@ -441,11 +435,10 @@ void  HPDOWResults::printReport(){
           ba = printerCommand.toLatin1();
           str = ba.data();
           sprintf(command, "%s", str);
-          len = system(command);  //
+          system(command);  //
 
       break;
     }  //end switch
-    len++;
 }
 
 QFont HPDOWResults::getMonospaceFont(){
