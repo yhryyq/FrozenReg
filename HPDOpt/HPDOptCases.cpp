@@ -1076,7 +1076,7 @@ void HPDOptCases::printResults(QTextEdit* MyAnalysisResults) {
  }
 
 bool HPDOptCases::getEditTargetState() {
-    return EditTargetRadioButton->isChecked();
+     return EditTargetRadioButton->isChecked();
 }
 
 QString  HPDOptCases::getzTargetRange() {
