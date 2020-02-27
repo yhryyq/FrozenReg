@@ -52,7 +52,6 @@ void HPDOptResultsPage::defineLayout() {
     theScroll   = QString(QChar::Nbsp) + QString(QChar::Nbsp)  + QString(QChar::Nbsp) + QString(QChar::Nbsp) +tr ("<font color=black font-weight = bold>   ( </font><font color=red font-weight = bold>   BE SURE </font><font color = black size = 1 font-weight = normal > <nbsp/>  </font><font color=black size = 1 font-weight = normal>   to </font><font color=red size = 1 font-weight = normal>   SCROLL </font><font color=black size = 1 font-weight = normal >to see complete results </font><font color=black font-weight = bold>   ) </font>");
 
     setTitle( theResults + theScroll );
-
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
 }
