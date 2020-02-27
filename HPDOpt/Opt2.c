@@ -13,11 +13,12 @@
 //#include "nr.h"
 //#include "nrutil.h"
 #include "Opt2.h"
-
+int ipow(int base, int exp);
 int Opt2(char *hm, char *name, int mc, char* runno, int spread, char* exeloc)
 {
 
-   char fullname[200];
+ //  char fullname[200];
+    char fullname[256];
 
 /*
   hm =  home directory name
@@ -90,19 +91,23 @@ char  command_v[500],file_chk[400],some[400],date[50],time[50];
 char  *command;
 
 // sabina
+ int returnValue;
  int maxNumberToPrint;
- int len;
-// int maxNumberToSave;
- comm2 = 0;
+
+ lvv = 0;  // initialize
+ l0  = 0;
+ l1  = 0;
+ l2  = 0;
  comm  = 0;
- l0    = 0;
- len   = 0;
- chk1  = 0;
- l1    = 0;
- l2    = 0;
+ comm2 = 0;
+ returnValue = 0;
  numbrv = 0;
+ chk1   = 0;
+
+ returnValue++; // for compiler
+
  maxNumberToPrint = 10;
- //maxNumberToSave  = 625;
+
  strcpy(aLoc,exeloc);
 
    if (spread){
@@ -130,20 +135,20 @@ char  *command;
    kprint=5;
    lv=3;
 
-   len   = chdir(fullname);
+   returnValue = chdir(fullname);
 
    // default path
    sprintf (path, "(FF Path)");
    if ( mc == 1 ) {  // sabina adds
         sprintf (path, "(CC Path)");
    }
-   len   = system("date '+%m/%d/%y%n%H:%M:%S' > tmp.ma");
+   returnValue = system("date '+%m/%d/%y%n%H:%M:%S' > tmp.ma");
    fp = fopen("tmp.ma","r");
-   len   = fscanf(fp,"%s\n",date);
-   len   = fscanf(fp,"%s\n",time);
+   returnValue = fscanf(fp,"%s\n",date);
+   returnValue = fscanf(fp,"%s\n",time);
    fclose(fp);
 
-   len   = system("rm tmp.ma");
+   returnValue = system("rm tmp.ma");
 
    numb = 1;
    i = 0;
@@ -151,53 +156,53 @@ char  *command;
    strcat(strcpy(file_chk,fullname),"/OWRP");
    if ((fp=fopen(file_chk,"r")) != NULL) {
 /* numb = number of performance characteristics */
-     len   = fscanf(fp,"%d",&numb);
+     returnValue = fscanf(fp,"%d",&numb);
 /* numbrv = total combined RV of all opt run */
-     len   = fscanf(fp,"%d\n",&numbrv);
+    returnValue =  fscanf(fp,"%d\n",&numbrv);
 // printf(" numbrv = %d\n",numbrv);
 /* ptx[0] = rv of x axis for plot */
-     len   = fscanf(fp,"%s\n",ptx[0]);
+    returnValue =  fscanf(fp,"%s\n",ptx[0]);
 /* pty[0] = rv of y axis for plot */
-     len   = fscanf(fp,"%s\n",pty[0]);
+    returnValue =  fscanf(fp,"%s\n",pty[0]);
 /* vs[0] = */
-     len   = fscanf(fp,"%d\n",&vs[0]);
+   returnValue =   fscanf(fp,"%d\n",&vs[0]);
 /* v20[i] (i = 0 to 3) = */
      for (i=0; i<=numbrv; i++)
-        {len   = fscanf(fp,"%d\n",&v20[i]);}
+        {returnValue = fscanf(fp,"%d\n",&v20[i]);}
      for (i=1; i<=numbrv-2; i++)
-        {len   = fscanf(fp,"%s\n",namerv0[v20[i]-1]);}
+        {returnValue = fscanf(fp,"%s\n",namerv0[v20[i]-1]);}
      for (i=1; i<=numbrv; i++)
-        {len   = fscanf(fp,"%s\n",namex[i]);}
+        {returnValue = fscanf(fp,"%s\n",namex[i]);}
      if (numbrv == 2)
-       {len   = fscanf(fp,"%d\n",&comm2);}
+       {returnValue = fscanf(fp,"%d\n",&comm2);}
      if (numbrv == 3){
        for (i=1; i<=5; i++)
-           {len   = fscanf(fp,"%d\n",&comm3[i]);}
+           {returnValue = fscanf(fp,"%d\n",&comm3[i]);}
      }
      if (numbrv > 3){
-        len   = fscanf(fp,"%d\n",&l0);
+        returnValue = fscanf(fp,"%d\n",&l0);
     //    printf("l0 = %d\n",l0);
         l1   = ivector(1,l0);
         l2   = ivector(1,l0);
         comm = ivector(1,l0);
         for (i=1; i<=l0; i++){
-           len   = fscanf(fp,"%d %d %d\n",&l1[i],&l2[i],&comm[i]);
+           returnValue = fscanf(fp,"%d %d %d\n",&l1[i],&l2[i],&comm[i]);
     //       printf("%d %d %d\n",l1[i],l2[i],comm[i]);
         }
      }
    fclose(fp);
    i = 0;
    fp = fopen("target.dat","r");
-   len   = fscanf(fp,"%d %f %f",&targ0[i],&targ1[i],&targ2[i]);
+   returnValue = fscanf(fp,"%d %f %f",&targ0[i],&targ1[i],&targ2[i]);
    fclose(fp);
    if ( mc == 0 ) {
       sprintf(command,"option_a.dat");
       if ((fp=fopen(command,"r")) == NULL){
          fp = fopen("option_l.dat","r");
-         len   = fscanf(fp,"%d %d %d %d %d %d",&n[0],&n[1],&n[2],&n[3],&n[4],&iptmm[i]);
+         returnValue = fscanf(fp,"%d %d %d %d %d %d",&n[0],&n[1],&n[2],&n[3],&n[4],&iptmm[i]);
          fclose(fp);
       } else {
-         len   = fscanf(fp,"%d %d %d %d %d",&n[0],&n[1],&n[2],&n[3],&iptmm[i]);
+         returnValue = fscanf(fp,"%d %d %d %d %d",&n[0],&n[1],&n[2],&n[3],&iptmm[i]);
          fclose(fp);
       }
    } else {  //mc != 0
@@ -206,7 +211,7 @@ char  *command;
   if ( ( fp=fopen("level.dat","r") ) == NULL ) {
     lvv = 0;
   } else {
-    len   = fscanf(fp,"%d",&lvv);
+    returnValue = fscanf(fp,"%d",&lvv);
     iptmm[0] = 2;
     fclose(fp);
    }
@@ -215,15 +220,15 @@ char  *command;
    }
    // for OWRP not existing                                   }
    fp = fopen("v2.dat","r");
-   len   = fscanf(fp,"%d",&v2[i][0]);
+   returnValue = fscanf(fp,"%d",&v2[i][0]);
 
    for (j=1; j<=v2[i][0]-2; j++)
-      {len   = fscanf(fp,"%d",&v2[i][j]);
+      {returnValue = fscanf(fp,"%d",&v2[i][j]);
       }
    fclose(fp);
 
    fp = fopen("vs.dat","r");
-   len   = fscanf(fp,"%d",&vs[i]);
+   returnValue = fscanf(fp,"%d",&vs[i]);
    fclose(fp);
 // unused file type.run
 //   fp = fopen("type.run","r");
@@ -233,7 +238,7 @@ char  *command;
 if ( ( fp=fopen("level.dat","r") ) == NULL ) {
     lvv = 0;
  } else {
-    len   = fscanf(fp,"%d",&lvv);
+    returnValue = fscanf(fp,"%d",&lvv);
     fclose(fp);
  }
 
@@ -241,7 +246,7 @@ if ( ( fp=fopen("xv.dat","r") ) == NULL ) {
    fp = fopen("R000.var","r");
                                           }
    for (j=0; j<=v2[i][0]-1; j++)
-      {len   = fscanf(fp,"%s",namerv[i][j]);
+      {returnValue = fscanf(fp,"%s",namerv[i][j]);
       }
    if (fp != NULL) fclose(fp);
 
@@ -258,9 +263,9 @@ s2:
    if (fp != NULL) fclose(fp);
    fp = fopen("temp","r");
    for (j=v2[i][0]-1; j<=v2[i][0]; j++)
-      {len   = fscanf(fp,"%d",&v2[i][j]);}
+      {returnValue = fscanf(fp,"%d",&v2[i][j]);}
    fclose(fp);
-   len   = system("rm temp");
+   returnValue = system("rm temp");
 
    if (vs[i] == 1)
      {j=v2[i][v2[i][0]-1];
@@ -352,18 +357,18 @@ if (numbrv > 2)
 fprintf(fpp," -------------------------------------------------------------------------------------------------\n");
 i = 0;
    fp = fopen("target.dat","r");
-   len   = fscanf(fp,"%d %f %f",&targ0[i],&targ1[i],&targ2[i]);
+   returnValue = fscanf(fp,"%d %f %f",&targ0[i],&targ1[i],&targ2[i]);
    fclose(fp);
 if ( mc == 0 ) {
    sprintf(command,"option_a.dat");
    if ((fp=fopen(command,"r")) == NULL)
      {// do not close if null, fclose(fp);
       fp = fopen("option_l.dat","r");
-      len   = fscanf(fp,"%d %d %d %d %d %d",&n[0],&n[1],&n[2],&n[3],&n[4],&iptmm[i]);
+      returnValue = fscanf(fp,"%d %d %d %d %d %d",&n[0],&n[1],&n[2],&n[3],&n[4],&iptmm[i]);
       fclose(fp);
      }
    else
-     {len   = fscanf(fp,"%d %d %d %d %d",&n[0],&n[1],&n[2],&n[3],&iptmm[i]);
+     {returnValue = fscanf(fp,"%d %d %d %d %d",&n[0],&n[1],&n[2],&n[3],&iptmm[i]);
       fclose(fp);
      }
               }
@@ -485,7 +490,7 @@ if (numbrv > 3){
           } else {
              sprintf(command,"mv x25.ans Addpt.in");
           }
-             len   = system(command);
+             returnValue = system(command);
              if (iptmm[i] == 1){
                  AddPoint1(targ0[i],targ1[i],targ2[i]);
              } else {
@@ -493,16 +498,16 @@ if (numbrv > 3){
              }
              if (spread){
                  sprintf(command,"rm x25s.plt");
-                 len   = system(command);
+                 returnValue = system(command);
                  sprintf(command,"cp Addpt.plt x25s.plt");
              } else {
                  sprintf(command,"rm x25.plt");
-                 len   = system(command);
+                 returnValue = system(command);
                  sprintf(command,"cp Addpt.plt x25.plt");
              }
-             len   = system(command);
+             returnValue = system(command);
              sprintf(command,"mv Addpt.plt set%d",i+1);
-             len   = system(command);
+             returnValue = system(command);
 
           //   sprintf(command,"mv Addpt.plt x25.plt");
 
@@ -513,7 +518,7 @@ if (numbrv > 3){
              } else {
                  sprintf(command,"mv Addpt.in x25.ans");
              }
-             len   = system(command);
+             returnValue = system(command);
                if (vs[i] == 2) {
                    if (spread){
                      sprintf(some,"x25s.ans");
@@ -527,39 +532,39 @@ if (numbrv > 3){
              }else{
                  sprintf(command,"mv Addpt.dat x25.dat");
              }
-             len   = system(command);
+             returnValue = system(command);
              if (spread){
                 sprintf(command,"mv Addpt.plt0 x25s.plt");
              } else {
                  sprintf(command,"mv Addpt.plt0 x25.plt");
              }
-             len   = system(command);
+             returnValue = system(command);
 
              Compare(numb);
          // sprintf(command,"%s %d 0",comparename,numb);
          // system(command);
           fp=fopen("temp","r");
-          len   = fscanf(fp,"%d",&comm2);
+          returnValue = fscanf(fp,"%d",&comm2);
           fclose(fp);
-          len   = system("rm temp");
+          returnValue = system("rm temp");
   //        printf("\n");
   //        printf("  1                   %3d          ",comm2);
           fprintf(fpp,"\n");
           fprintf(fpp,"   1                   %3d          ",comm2);
           sprintf(command,"mv Cprpt.out com");
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"mv Cprpt.out0 comm");
-          len   = system(command);
+          returnValue = system(command);
 
     i = 0;
              sprintf(command,"cp com commset");
-             len   = system(command);
+             returnValue = system(command);
              if (spread){
                 sprintf(command,"mv x25s.dat dataset");
              } else {
                 sprintf(command,"mv x25.dat dataset");
              }
-             len   = system(command);
+             returnValue = system(command);
         //     sprintf(command,"%s",commonname);
          //    system(command);
              Common();
@@ -568,32 +573,32 @@ if (numbrv > 3){
              } else {
                  sprintf(command,"mv dataset x25.dat");
              }
-             len   = system(command);
+             returnValue = system(command);
              if (spread){
                  sprintf(command,"mv ansset x25s.com");
              } else {
                  sprintf(command,"mv ansset x25.com");
              }
-            len   =  system(command);
-            len   = system("rm commset");
+             returnValue = system(command);
+             returnValue = system("rm commset");
 
           sprintf(command,"rm com");
-          len   = system(command);
+          returnValue = system(command);
           if (spread){
               sprintf(command,"cp x25s.com set0");
           } else {
                sprintf(command,"cp x25.com set0");
           }
-         len   =  system(command);
+          returnValue = system(command);
        //   sprintf(command,"%s %f",weight1name,w[0]);
           Weight1(w[0]);
       //    system(command);
-          len   = system("rm set0");
+          returnValue = system("rm set0");
 
         //  sprintf(command,"%s",weight2name);
        //   system(command);
           Weight2();
-          len   = system("rm set1");
+          returnValue = system("rm set1");
           sprintf(some,"ans");
           massort(comm2,kprint,some);
 
@@ -608,43 +613,43 @@ if (numbrv > 3){
                {l=kprint;}
              fp1=fopen("minsdat","r");
              fp2=fopen("maxsdat","r");
-             len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+             returnValue = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
            //  printf(" (%.2f,%.2f)",xx,yy);
 
              fprintf(fpp,"   (%.2f,%.2f)",xx,yy);   // first min sigma
-             len   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+             returnValue   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
            //  printf("            (%.2f,%.2f)\n",xx,yy);
 //sabina add  spaces
              fprintf(fpp,"            (%.2f,%.2f)\n",xx,yy);  // first max mean over sigma
              if (l > 1)
                {for (i=2;i<=l-1;i++)
-                   {len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                   {returnValue = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
                 //    printf("  	    \t\t\t    (%.2f,%.2f)",xx,yy);
 // sabina take away  spaces
                     fprintf(fpp,"                                       (%.2f,%.2f)",xx,yy);  // subsequent min sigma
-                    len   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                    returnValue   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
                 //    printf("            (%.2f,%.2f)\n",xx,yy);
                     fprintf(fpp,"            (%.2f,%.2f)\n",xx,yy);  // subsequent mean over sigma
                    }
-                len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);    // last min sigma
+                returnValue = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);    // last min sigma
           //      printf("  	    \t\t\t    (%.2f,%.2f)",xx,yy);
 // sabina take away  spaces
                 fprintf(fpp,"                                       (%.2f,%.2f)",xx,yy);
-                len   = fscanf(fp1,"%d",&k);
+                returnValue   = fscanf(fp1,"%d",&k);
 
                 fprintf(fpp,"  %2d%%",k);
-                len   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                returnValue = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
 
                 fprintf(fpp,"       (%.2f,%.2f)",xx,yy);              // last max mean over sigma
-                len   = fscanf(fp2,"%d",&k);
+                returnValue   = fscanf(fp2,"%d",&k);
 
                 fprintf(fpp,"  %2d%%\n",k);
                }
              fclose(fp1);
              fclose(fp2);
             }
-          len   = system("rm minsdat");
-          len   = system("rm maxsdat");
+          returnValue = system("rm minsdat");
+          returnValue = system("rm maxsdat");
           break;
 /* end switch numbrv, case 2 */
 
@@ -661,21 +666,21 @@ i = 0;
                {if (k1 == 1)
                  { if (spread){
                          sprintf(command,"rm x25s_%d.ans",k1);
-                         len   = system(command);
+                         returnValue = system(command);
                      sprintf(command,"cp x25s.ans x25s_%d.ans",k1);
                      }else {
                          sprintf(command,"rm x25_%d.ans",k1);
-                         len   = system(command);
+                         returnValue = system(command);
                      sprintf(command,"cp x25.ans x25_%d.ans",k1);
                      }
-                     len   = system(command);
+                     returnValue = system(command);
                   } else {
                      if (spread){
                      sprintf(command,"cp x25s_%d.ans x25s_%d.ans",k1-1,k1);
                      } else {
                      sprintf(command,"cp x25_%d.ans x25_%d.ans",k1-1,k1);
                      }
-                    len   =  system(command);
+                     returnValue = system(command);
                    goto s24;
                   }
                }
@@ -694,7 +699,7 @@ s24:
                  } else {
                      sprintf(command,"mv x25_%d.ans Addpt.in",k1);
                  }
-             len   = system(command);
+             returnValue = system(command);
              if (iptmm[i] == 1){
                    AddPoint1(targ0[i],targ1[i],targ2[i]);
              } else {
@@ -703,23 +708,23 @@ s24:
              //// system("cat Addpt.plt");
              if (spread){
                  sprintf(command,"rm x25_%ds.plt",k1);
-                 len   = system(command);
+                 returnValue = system(command);
                  sprintf(command,"cp Addpt.plt x25_%ds.plt",k1);
              } else {
                  sprintf(command,"rm x25_%d.plt",k1);
-                 len   = system(command);
+                 returnValue = system(command);
                  sprintf(command,"cp Addpt.plt x25_%d.plt",k1);
              }
-             len   = system(command);
+             returnValue = system(command);
 
              sprintf(command,"mv Addpt.plt set%d",i+1);
-             len   = system(command);
+             returnValue = system(command);
              if (spread){
                  sprintf(command,"mv Addpt.in x25s_%d.ans",k1);
              } else {
                  sprintf(command,"mv Addpt.in x25_%d.ans",k1);
              }
-             len   = system(command);
+             returnValue = system(command);
 
              if (vs[i] == 2) {
                 if (spread){
@@ -735,7 +740,7 @@ s24:
                  }else{
                      sprintf(command,"mv Addpt.dat x25_%d.dat",k1);
                  }
-                len   = system(command);
+                returnValue = system(command);
               if (spread){
                   sprintf(command,"mv Addpt.plt0 x25_%ds.plt",k1);
 
@@ -743,35 +748,35 @@ s24:
 
                   sprintf(command,"mv Addpt.plt0 x25_%d.plt",k1);
               }
-             len   = system(command);
+             returnValue = system(command);
 
              Compare(numb);
           //sprintf(command,"%s %d %d",comparename,numb,k1);
          // system(command);
           fp=fopen("temp","r");
-          len   = fscanf(fp,"%d",&comm3[k1]);
+          returnValue = fscanf(fp,"%d",&comm3[k1]);
           fclose(fp);
-          len   = system("rm temp");
+          returnValue = system("rm temp");
 
           fprintf(fpp,"\n");
 
           fprintf(fp3,"  %d           %d            %d\n",k1,k1,comm3[k1]);
           fprintf(fpp,"   %d        %d          %3d          ",k1,k1,comm3[k1]);
           sprintf(command,"mv Cprpt.out com%d",k1);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"mv Cprpt.out0 comm%d",k1);
-          len   = system(command);
+          returnValue = system(command);
 
  i = 0;
              sprintf(command,"cp com%d commset",k1);
-             len   = system(command);
+             returnValue = system(command);
              if (spread){
                  sprintf(command,"mv x25_%ds.dat dataset",k1);
 
               }else{
                  sprintf(command,"mv x25_%d.dat dataset",k1);
              }
-             len   = system(command);
+             returnValue = system(command);
              Common();
           //   sprintf(command,"%s",commonname);
            //  system(command);
@@ -781,18 +786,18 @@ s24:
              }else {
                  sprintf(command,"mv dataset x25_%d.dat",k1);
              }
-             len   = system(command);
+             returnValue = system(command);
               if (spread){
                   sprintf(command,"mv ansset x25_%ds.com",k1);
 
               } else {
                  sprintf(command,"mv ansset x25_%d.com",k1);
               }
-             len   = system(command);
-             len   = system("rm commset");
+             returnValue = system(command);
+             returnValue = system("rm commset");
 
           sprintf(command,"rm com%d",k1);
-          len   = system(command);
+          returnValue = system(command);
         if (spread)
         {
             sprintf(command,"cp x25_%ds.com set0",k1);
@@ -801,26 +806,26 @@ s24:
          }
        //   system(command);
        //   sprintf(command,"%s %f",weight1name,w[0]);
-          len   = system(command);
+          returnValue = system(command);
            Weight1(w[0]);
-          len   = system("rm set0");
+          returnValue = system("rm set0");
 
        //   sprintf(command,"%s",weight2name);
        //   system(command);
           Weight2();
           sprintf(command,"mv min min%d",k1);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"mv max max%d",k1);
-          len   = system(command);
-          len   = system("rm set1");
+          returnValue = system(command);
+          returnValue = system("rm set1");
           sprintf(some,"ans");
           massort(comm3[k1],kprint,some);
           sprintf(command,"mv mins mins%d",k1);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"mv maxs maxs%d",k1);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"mv ans ans%d",k1);
-          len   = system(command);
+          returnValue = system(command);
           if (comm3[k1]==0){
              fprintf(fpp,"         (   N/A   )            (   N/A   )\n");
           }  else {
@@ -830,29 +835,29 @@ s24:
                {l=kprint;}
              fp1=fopen("minsdat","r");
              fp2=fopen("maxsdat","r");
-             len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+             returnValue = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
       // sabina add 8 more spaces
              fprintf(fpp,"         (%.2f,%.2f)",xx,yy);
-             len   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+             returnValue   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
 
              fprintf(fpp,"            (%.2f,%.2f)\n",xx,yy);
              if (l > 1)
                {for (i=2;i<=l-1;i++)
-                   {len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                   {returnValue   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
                     fprintf(fpp,"                                             (%.2f,%.2f)",xx,yy);
-                    len   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                    returnValue   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
                     fprintf(fpp,"            (%.2f,%.2f)\n",xx,yy);
                    }
-                len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                returnValue = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
 
                 fprintf(fpp,"                                             (%.2f,%.2f)",xx,yy);
-                len   = fscanf(fp1,"%d",&k);
+                returnValue   = fscanf(fp1,"%d",&k);
 
                 fprintf(fpp,"  %2d%%",k);
-                len   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                returnValue = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
 
                 fprintf(fpp,"       (%.2f,%.2f)",xx,yy);
-                len   = fscanf(fp2,"%d",&k);
+                returnValue   = fscanf(fp2,"%d",&k);
 
                 fprintf(fpp,"  %2d%%\n",k);
                }
@@ -860,8 +865,8 @@ s24:
              fclose(fp2);
             }
 
-          len   = system("rm minsdat");
-          len   = system("rm maxsdat");
+          returnValue = system("rm minsdat");
+          returnValue =  system("rm maxsdat");
          }
     fclose(fp3);
        break;
@@ -986,20 +991,19 @@ s25:
        fclose(fp1);
        fclose(fp2);
 
-       l0=(int)pow((float)lv,(float)(numbrv-2));
-
+       l0 = ipow(lv,(numbrv-2));
        l1   = ivector(1,l0);
        l2   = ivector(1,l0);
        comm = ivector(1,l0);
 
        fp1=fopen("lv1","r");
        for (i=1; i<=l0; i++)
-          {len   = fscanf(fp1,"%d",&l1[i]);}
+          {returnValue = fscanf(fp1,"%d",&l1[i]);}
        fclose(fp1);
 
        fp2=fopen("lv2","r");
        for (i=1; i<=l0; i++)
-          {len   = fscanf(fp2,"%d",&l2[i]);}
+          {returnValue = fscanf(fp2,"%d",&l2[i]);}
        fclose(fp2);
 
        for (j=1; j<=l0; j++) {
@@ -1021,7 +1025,7 @@ i = 0;
              }else{
                  sprintf(command,"cp x25%s.ans y25_%d.ans",some,l1[j]);
              }
-             len   = system(command);
+             returnValue = system(command);
 
              if (vs[i] == 2)
                {
@@ -1038,7 +1042,7 @@ i = 0;
           }else{
              sprintf(command,"mv y25_%d.ans Addpt.in",l1[j]);
           }
-             len   = system(command);
+             returnValue = system(command);
              if (iptmm[i] == 1)
              {
                  AddPoint1(targ0[i],targ1[i],targ2[i]);
@@ -1048,23 +1052,23 @@ i = 0;
              }
              if (spread) {
              sprintf(command,"rm y25_%ds.plt",l1[j]);
-             len   = system(command);
+             returnValue = system(command);
              sprintf(command,"cp Addpt.plt y25_%ds.plt",l1[j]);
          } else {
              sprintf(command,"rm y25_%d.plt",l1[j]);
-             len   = system(command);
+             returnValue = system(command);
              sprintf(command,"cp Addpt.plt y25_%d.plt",l1[j]);
          }
-         len   = system(command);
+         returnValue = system(command);
              sprintf(command,"mv Addpt.plt set%d",i+1);
-             len   = system(command);
+             returnValue = system(command);
 
                if (spread) {
                     sprintf(command,"mv Addpt.in y25_%ds.ans",l1[j]);
                }else{
                     sprintf(command,"mv Addpt.in y25_%d.ans",l1[j]);
                }
-             len   =  system(command);
+              returnValue = system(command);
                if (vs[i] == 2) {
                    if (spread) {
                        sprintf(some,"y25_%ds.ans",l1[j]);
@@ -1078,20 +1082,20 @@ i = 0;
                 }else {
                      sprintf(command,"mv Addpt.dat y25_%d.dat",l1[j]);
                 }
-                len   = system(command);
+                returnValue = system(command);
                 if (spread){
                     sprintf(command,"mv Addpt.plt0 y25_%ds.plt",l1[j]);
                 }else{
                   sprintf(command,"mv Addpt.plt0 y25_%d.plt",l1[j]);
                 }
-             len   = system(command);
+             returnValue = system(command);
              Compare(numb);
        //   sprintf(command,"%s %d %d",comparename,numb,l2[j]);
          // system(command);
           fp=fopen("temp","r");
-          len   = fscanf(fp,"%d",&comm[j]);
+          returnValue = fscanf(fp,"%d",&comm[j]);
           fclose(fp);
-          len   = system("rm temp");
+          returnValue = system("rm temp");
           fprintf(fpp,"\n");
           fprintf(fp3,"  %d           ",j);
           fprintf(fpp,"   %d       ",j);
@@ -1104,16 +1108,16 @@ i = 0;
           fprintf(fp3,"            %d\n",comm[j]);
           fprintf(fpp,"     %3d          ",comm[j]);
           sprintf(command,"mv Cprpt.out com%d",l1[j]);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"mv Cprpt.out0 comm%d",l1[j]);
-          len   = system(command);
+          returnValue = system(command);
 
 i = 0;
              sprintf(command,"cp com%d commset",l1[j]);
-             len   = system(command);
+             returnValue = system(command);
 
              sprintf(command,"mv y25_%d.dat dataset",l1[j]);
-             len   = system(command);
+             returnValue = system(command);
          //    sprintf(command,"%s",commonname);
              Common();
           //   system(command);
@@ -1122,37 +1126,37 @@ i = 0;
               }else{
                    sprintf(command,"mv dataset y25_%d.dat",l1[j]);
               }
-             len   = system(command);
+             returnValue = system(command);
               if (spread){
                   sprintf(command,"mv ansset y25_%ds.com",l1[j]);
 
               }else{
                  sprintf(command,"mv ansset y25_%d.com",l1[j]);
               }
-             len   = system(command);
-             len   = system("rm commset");
+             returnValue =  system(command);
+             returnValue = system("rm commset");
 
           sprintf(command,"rm com%d",l1[j]);
-          len   = system(command);
+          returnValue = system(command);
           if (spread){
              sprintf(command,"cp y25_%ds.com set0",l1[j]);
           }else{
              sprintf(command,"cp y25_%d.com set0",l1[j]);
           }
-          len   = system(command);
+          returnValue = system(command);
        //   sprintf(command,"%s %f",weight1name,w[0]);
        //   system(command);
            Weight1(w[0]);
-         len   = system("rm set0");
+          returnValue = system("rm set0");
 
       //    sprintf(command,"%s",weight2name);
      //     system(command);
           Weight2();
           sprintf(command,"mv min min%d",l1[j]);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"mv max max%d",l1[j]);
-          len   = system(command);
-          len   = system("rm set1");
+          returnValue = system(command);
+          returnValue = system("rm set1");
           sprintf(some,"ans");
           myfile = fopen("ans", "r");
           if (myfile){
@@ -1174,11 +1178,11 @@ i = 0;
 
        //   massort(comm[j],kprint,some);
           sprintf(command,"mv mins mins%d",l1[j]);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"mv maxs maxs%d",l1[j]);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"mv ans ans%d",l1[j]);
-          len   = system(command);
+          returnValue = system(command);
           if (comm[j]==0){
              fprintf(fpp,"         (   N/A   )            (   N/A   )\n");
           } else {
@@ -1188,26 +1192,26 @@ i = 0;
                {l=kprint;}
              fp1=fopen("minsdat","r");
              fp2=fopen("maxsdat","r");
-             len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+             returnValue = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
 
              fprintf(fpp,"         (%.2f,%.2f)",xx,yy);                  // first line min sigma
-             len   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+             returnValue   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
 
              fprintf(fpp,"            (%.2f,%.2f)\n",xx,yy);     // first line max m/s
              if (l > 1){
                 for (i=2;i<=l-1;i++){
-                    len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                    returnValue = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
           // sabina take away 6 spaces
                     fprintf(fpp,"                                      ");
                     for (k=1; k<=4*(numbrv-4); k++){
                         fprintf(fpp," ");
                     }
                     fprintf(fpp,"(%.2f,%.2f)",xx,yy);  // subsequent lines min sigma
-                    len   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                    returnValue   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
 
                     fprintf(fpp,"            (%.2f,%.2f)\n",xx,yy);  // subsequent lines max m/s
                 }
-                len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                returnValue = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
              // sabina take away 6 spaces
                 fprintf(fpp,"                                      ");
                 for (k=1; k<=4*(numbrv-4); k++){
@@ -1215,20 +1219,20 @@ i = 0;
                 }
 
                 fprintf(fpp,"(%.2f,%.2f)",xx,yy);      // last line min sigma
-                len   = fscanf(fp1,"%d",&k);
+                returnValue   = fscanf(fp1,"%d",&k);
 
                 fprintf(fpp,"  %2d%%",k);              // last line percent
-                len   = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                returnValue = fscanf(fp2,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
 
                 fprintf(fpp,"       (%.2f,%.2f)",xx,yy);  // last line max m/s
-                len   = fscanf(fp2,"%d",&k);
+                returnValue   = fscanf(fp2,"%d",&k);
                 fprintf(fpp,"  %2d%%\n",k);           // last line percent
                }
              fclose(fp1);
              fclose(fp2);
             }
-          len   = system("rm minsdat");
-          len   = system("rm maxsdat");
+          returnValue   = system("rm minsdat");
+          returnValue   = system("rm maxsdat");
          }
        fclose(fp3);
        break;
@@ -1273,7 +1277,7 @@ if (!spread){
    switch (numbrv){
    case 2:
           sprintf(command,"cp ans Ans");
-          len   = system(command);
+          returnValue = system(command);
           chk=comm2;
 
           d =ivector(1,chk);
@@ -1286,7 +1290,7 @@ if (!spread){
           fp=fopen("Ans","r");
           for (i=1;i<=chk;i++)
              {d[i]=i;
-              len = fscanf(fp,"%f %f %f %f %f",&x[i],&y[i],&m[i],&s[i],&ms[i]);
+              returnValue = fscanf(fp,"%f %f %f %f %f",&x[i],&y[i],&m[i],&s[i],&ms[i]);
              }
           fclose(fp);
 
@@ -1325,7 +1329,7 @@ if (!spread){
           fprintf(fpp,"\n");
           fp=fopen("Min","r");
           for (i=1;i<=l;i++){
-            len   = fscanf(fp,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+            returnValue = fscanf(fp,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
             fprintf(fpp,"   %.2f  %.2f                        %8.5f        %8.5f         %8.5f\n",xx,yy,mm,ss,mmss);
           }
           fclose(fp);
@@ -1337,7 +1341,7 @@ if (!spread){
           fp=fopen("Ans","r");
           for (i=1;i<=chk;i++){
             d[i]=i;
-            len   = fscanf(fp,"%f %f %f %f %f",&x[i],&y[i],&m[i],&s[i],&ms[i]);
+            returnValue = fscanf(fp,"%f %f %f %f %f",&x[i],&y[i],&m[i],&s[i],&ms[i]);
             ms[i]=-ms[i];
           }
           fclose(fp);
@@ -1366,7 +1370,7 @@ if (!spread){
           fprintf(fpp,"\n");
           fp=fopen("Max","r");
           for (i=1;i<=l;i++){
-             len   = fscanf(fp,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+             returnValue = fscanf(fp,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
               fprintf(fpp,"   %.2f  %.2f                         %8.5f        %8.5f         %8.5f\n",xx,yy,mm,ss,mmss);
           }
           fclose(fp);
@@ -1388,11 +1392,11 @@ if (!spread){
           fclose(fp);
           for (k1=1; k1<=5; k1++)
             {sprintf(command,"cp ans%d temp",k1);
-             len   = system(command);
+             returnValue = system(command);
              fp=fopen("temp","r");
              i=0;
              while (!feof(fp))
-               {len   = fscanf(fp,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+               {returnValue = fscanf(fp,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
                 i++;
                }
              chk=i-1;
@@ -1401,18 +1405,18 @@ if (!spread){
              fp=fopen("Ans","a");
              fp1=fopen("temp","r");
              for (i=0; i<=chk-1; i++)
-                {len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                {returnValue = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
                  fprintf(fp,"%d       %.2f       %.2f       %.5f    %.5f    %.5f\n",k1,xx,yy,mm,ss,mmss);
                 }
              fclose(fp1);
              fclose(fp);
 
-             len   = system("rm temp");
+             returnValue = system("rm temp");
             }
           fp=fopen("Ans","r");
           i=0;
           while (!feof(fp))
-            {len   = fscanf(fp,"%d %f %f %f %f %f",&k1,&xx,&yy,&mm,&ss,&mmss);
+            {returnValue = fscanf(fp,"%d %f %f %f %f %f",&k1,&xx,&yy,&mm,&ss,&mmss);
              i++;
             }
           chk=i-1;
@@ -1429,7 +1433,7 @@ if (!spread){
           fp=fopen("Ans","r");
           for (i=1;i<=chk;i++)
              {d[i]=i;
-              len   = fscanf(fp,"%d %f %f %f %f %f",&p1[i],&x[i],&y[i],&m[i],&s[i],&ms[i]);
+              returnValue = fscanf(fp,"%d %f %f %f %f %f",&p1[i],&x[i],&y[i],&m[i],&s[i],&ms[i]);
              }
           fclose(fp);
 
@@ -1466,7 +1470,7 @@ if (!spread){
           fprintf(fpp,"\n");
           fp=fopen("Min","r");
           for (i=1;i<=l;i++){
-             len   = fscanf(fp,"%d %f %f %f %f %f",&k1,&xx,&yy,&mm,&ss,&mmss);
+             returnValue = fscanf(fp,"%d %f %f %f %f %f",&k1,&xx,&yy,&mm,&ss,&mmss);
              fprintf(fpp,"   %.2f  %.2f         %d              %8.5f        %8.5f         %8.5f\n",xx,yy,k1,mm,ss,mmss);
            }
           fclose(fp);
@@ -1477,7 +1481,7 @@ if (!spread){
           fp=fopen("Ans","r");
           for (i=1;i<=chk;i++){
              d[i]=i;
-             len   = fscanf(fp,"%d %f %f %f %f %f",&p1[i],&x[i],&y[i],&m[i],&s[i],&ms[i]);
+             returnValue = fscanf(fp,"%d %f %f %f %f %f",&p1[i],&x[i],&y[i],&m[i],&s[i],&ms[i]);
              ms[i]=-ms[i];
           }
           fclose(fp);
@@ -1508,7 +1512,7 @@ if (!spread){
           fprintf(fpp,"\n");
           fp=fopen("Max","r");
           for (i=1;i<=l;i++){
-             len   = fscanf(fp,"%d %f %f %f %f %f",&k1,&xx,&yy,&mm,&ss,&mmss);
+             returnValue = fscanf(fp,"%d %f %f %f %f %f",&k1,&xx,&yy,&mm,&ss,&mmss);
              fprintf(fpp,"   %.2f  %.2f         %d              %8.5f        %8.5f         %8.5f\n",xx,yy,k1,mm,ss,mmss);
           }
           fclose(fp);
@@ -1531,11 +1535,11 @@ if (!spread){
           fclose(fp);
           for (j=1; j<=l0; j++){
              sprintf(command,"cp ans%d temp",l1[j]);
-             len   = system(command);
+             returnValue = system(command);
              fp=fopen("temp","r");
              i=0;
              while (!feof(fp)){
-               len   = fscanf(fp,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+               returnValue = fscanf(fp,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
                i++;
               }
              chk=i-1;
@@ -1544,18 +1548,18 @@ if (!spread){
              fp=fopen("Ans","a");
              fp1=fopen("temp","r");
              for (i=0; i<=chk-1; i++){
-                len   = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
+                returnValue = fscanf(fp1,"%f %f %f %f %f",&xx,&yy,&mm,&ss,&mmss);
                 fprintf(fp,"%d       %.2f       %.2f       %.5f    %.5f    %.5f\n",j,xx,yy,mm,ss,mmss);
              }
              fclose(fp1);
              fclose(fp);
 
-             len   = system("rm temp");
+             returnValue = system("rm temp");
             }
           fp=fopen("Ans","r");
           i=0;
           while (!feof(fp)){
-            len   = fscanf(fp,"%d %f %f %f %f %f",&j,&xx,&yy,&mm,&ss,&mmss);
+            returnValue = fscanf(fp,"%d %f %f %f %f %f",&j,&xx,&yy,&mm,&ss,&mmss);
              i++;
           }
           chk=i-1;
@@ -1572,7 +1576,7 @@ if (!spread){
           fp=fopen("Ans","r");
           for (i=1;i<=chk;i++){
               d[i]=i;
-              len   = fscanf(fp,"%d %f %f %f %f %f",&p1[i],&x[i],&y[i],&m[i],&s[i],&ms[i]);
+              returnValue = fscanf(fp,"%d %f %f %f %f %f",&p1[i],&x[i],&y[i],&m[i],&s[i],&ms[i]);
           }
           fclose(fp);
 
@@ -1631,7 +1635,7 @@ if (!spread){
           fprintf(fpp,"\n");
           fp=fopen("Min","r");
            for (i=1;i<=l;i++){
-             len   = fscanf(fp,"%d %f %f %f %f %f",&j,&xx,&yy,&mm,&ss,&mmss);
+             returnValue = fscanf(fp,"%d %f %f %f %f %f",&j,&xx,&yy,&mm,&ss,&mmss);
              fprintf(fpp,"   %.2f  %.2f       ",xx,yy);
              sprintf(command,"%d",l2[j]);
              for (k=0;k<=numbrv-3; k++){
@@ -1648,7 +1652,7 @@ if (!spread){
           fp=fopen("Ans","r");
           for (i=1;i<=chk;i++){
               d[i]=i;
-              len   = fscanf(fp,"%d %f %f %f %f %f",&p1[i],&x[i],&y[i],&m[i],&s[i],&ms[i]);
+              returnValue = fscanf(fp,"%d %f %f %f %f %f",&p1[i],&x[i],&y[i],&m[i],&s[i],&ms[i]);
               ms[i]=-ms[i];
           }
           fclose(fp);
@@ -1698,7 +1702,7 @@ if (!spread){
     //      fprintf(fpp,"\n");
           fp=fopen("Max","r");
           for (i=1;i<=l;i++){
-             len   = fscanf(fp,"%d %f %f %f %f %f",&j,&xx,&yy,&mm,&ss,&mmss);
+             returnValue = fscanf(fp,"%d %f %f %f %f %f",&j,&xx,&yy,&mm,&ss,&mmss);
              fprintf(fpp,"   %.2f  %.2f       ",xx,yy);
              sprintf(command,"%d",l2[j]);
              for (k=0;k<=numbrv-3; k++) {
@@ -1729,14 +1733,14 @@ s3:
   if ( numbrv != 2 )
     {
          fp1=fopen("case.id","r");
-         len   = fscanf(fp1,"%d\n",&chk1);
+         returnValue = fscanf(fp1,"%d\n",&chk1);
          fclose(fp1);
     }
 
   switch (numbrv)
      {case 2:
           sprintf(command,"cp %s plot.g",plotParmname);
-          len   = system(command);
+          returnValue = system(command);
           fp=fopen("plot.g","a");
           fprintf(fp,"\n@    string def \"Date: %s\" ",date);
 
@@ -1791,14 +1795,14 @@ s3:
           fclose(fp3);
 
           sprintf(command, "cat comm >> %s", plotFileName);
-          len   = system(command);
+          returnValue = system(command);
 
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S1 \n@type xy \n");
           fclose(fp3);
 
           sprintf(command, "cat min >> %s", plotFileName);
-          len   = system(command);
+          returnValue = system(command);
 
           fp3=fopen(plotFileName, "a");
 
@@ -1806,21 +1810,21 @@ s3:
           fclose(fp3);
 
           sprintf(command, "cat max >> %s", plotFileName );
-          len   = system(command);
+          returnValue = system(command);
 
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S3 \n@type xy \n");
           fclose(fp3);
 
           sprintf(command, "cat mins >> %s", plotFileName );
-          len   = system(command);
+          returnValue = system(command);
 
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S4 \n@type xy \n");
           fclose(fp3);
 
           sprintf(command, "cat maxs >> %s", plotFileName );
-          len   = system(command);
+          returnValue = system(command);
 
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S5 \n@type xy \n");
@@ -1832,18 +1836,18 @@ s3:
               sprintf(command, "cat x25.plt >> %s", plotFileName );
 
           }
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command, "cat plot.g > %s", myplotdat);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command, "cat %s >> %s", plotFileName, myplotdat);
-          len   = system(command);
+          returnValue = system(command);
 
           sprintf(command,"xmgrace -hardcopy -hdevice PostScript -printfile %s %s",  myplotprnt, myplotdat );
 
-          len   = system(command);
+          returnValue =  system(command);
           sprintf(command,"xmgrace -hardcopy -hdevice JPEG -printfile %s %s",  myplotjpeg, myplotdat );
 
-          len   = system(command);
+          returnValue = system(command);
 
    //       system("rm plot.g");
  //         system("rm dmp");
@@ -1851,7 +1855,7 @@ s3:
           break;
       case 3:
           sprintf(command,"cp %s plot.g", plotParmname);
-          len   = system(command);
+          returnValue = system(command);
           fp=fopen("plot.g","a");
           fprintf(fp,"\n@    string def \"Date: %s\" ",date);
 
@@ -1931,43 +1935,43 @@ s3:
           fprintf (fp3, "@target G0.S0 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat comm%d >> %s", chk1, plotFileName);
-          len   = system(command);
+          returnValue = system(command);
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S1 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat min%d >> %s", chk1, plotFileName);
-          len   = system(command);
+          returnValue = system(command);
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S2 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat max%d >> %s", chk1, plotFileName);
-          len   = system(command);
+          returnValue = system(command);
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S3 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat mins%d >> %s", chk1, plotFileName);
-          len   = system(command);
+          returnValue = system(command);
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S4 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat maxs%d >> %s", chk1, plotFileName );
-          len   = system(command);
+          returnValue = system(command);
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S5 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat x25_%d.plt >> %s", chk1, plotFileName);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command, "cat plot.g > %s", myplotdat);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command, "cat %s >> %s", plotFileName, myplotdat);
-          len   = system(command);
+          returnValue = system(command);
 
           sprintf(command,"xmgrace -hardcopy -hdevice PostScript -printfile %s %s",  myplotprnt, myplotdat );
 
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"xmgrace -hardcopy -hdevice JPEG -printfile %s %s",  myplotjpeg, myplotdat );
 
-          len   = system(command);
+          returnValue = system(command);
  //         system("rm plot.g");
  //         system("rm dmp");
  //         printf("\n");
@@ -1975,7 +1979,7 @@ s3:
       default:
 
           sprintf(command,"cp %s plot.g",plotParmname);
-          len   = system(command);
+          returnValue = system(command);
           fp=fopen("plot.g","a");
           fprintf(fp,"\n@    string def \"Date: %s\" ",date);
 
@@ -2058,42 +2062,42 @@ s3:
           fprintf (fp3, "@target G0.S0 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat comm%d >> %s", l1[chk1], plotFileName);
-          len   = system(command);
+          returnValue = system(command);
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S1 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat min%d >> %s", l1[chk1], plotFileName);
-          len   = system(command);
+          returnValue = system(command);
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S2 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat max%d >> %s", l1[chk1], plotFileName);
-          len   = system(command);
+          returnValue = system(command);
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S3 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat mins%d >> %s", l1[chk1], plotFileName);
-          len   = system(command);
+          returnValue = system(command);
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S4 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat maxs%d >> %s", l1[chk1], plotFileName);
-          len   = system(command);
+          returnValue = system(command);
           fp3=fopen(plotFileName, "a");
           fprintf (fp3, "@target G0.S5 \n@type xy \n");
           fclose(fp3);
           sprintf(command, "cat y25_%d.plt >> %s", l1[chk1], plotFileName);
-          len   = system(command);
+          returnValue = system(command);
 
           sprintf(command, "cat plot.g > %s", myplotdat);
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command, "cat %s >> %s", plotFileName, myplotdat);
-          len   = system(command);
+          returnValue = system(command);
 
           sprintf(command,"xmgrace -hardcopy -hdevice PostScript -printfile %s %s",  myplotprnt, myplotdat );
-          len   = system(command);
+          returnValue = system(command);
           sprintf(command,"xmgrace -hardcopy -hdevice JPEG -printfile %s %s",  myplotjpeg, myplotdat );
-          len   = system(command);
+          returnValue = system(command);
 
 
 
@@ -2108,8 +2112,8 @@ s3:
          fprintf(fp1,"%d\n",chk1);
          fclose(fp1);
     }
-    len++;
-     return (0);
+
+    return (0);
 }
 
 /***********************************************************************************************/
@@ -2269,14 +2273,16 @@ void xyswitch(char filename[200])
    float m[25],s[25],zmin[25],zmax[25];
    char command[200];
    FILE *fp1,*fp2;
-   int len;
-   len = 0;
+
+   int returnValue;
+   returnValue = 0;
+   returnValue++;
    sprintf(command,"mv %s filein",filename);
-   len   = system(command);
+   returnValue = system(command);
    fp1=fopen("filein","r");
    fp2=fopen("fileout","w");
    for (i=0; i<=24; i++)
-      {len   = fscanf(fp1,"%d %d %f %f %f %f",&x[i],&y[i],&m[i],&s[i],&zmin[i],&zmax[i]);
+      {returnValue = fscanf(fp1,"%d %d %f %f %f %f",&x[i],&y[i],&m[i],&s[i],&zmin[i],&zmax[i]);
       }
    for (i=0; i<=4; i++)
       {for (j=0; j<=4; j++)
@@ -2286,21 +2292,23 @@ void xyswitch(char filename[200])
    fclose(fp1);
    fclose(fp2);
    sprintf(command,"mv fileout %s",filename);
-   len   = system(command);
-   len   = system("rm filein");
-   len++;
+   returnValue = system(command);
+   returnValue = system("rm filein");
 }
 
 /**********************************************************************************************/
 
-void massort(int n, int k, char filename[200])
+void massort(int n, int k, char filename[256])
 {
    int i,j,l,*d;
    float *x,*y,*m,*s,*ms;
-   char command[200];
+   char command[300];
    FILE *fp,*fp1;
-   int len;
-   len = 0;
+   int returnValue;
+   unsigned long theLongInt;
+   returnValue = 0;
+   returnValue++;
+   theLongInt = (unsigned long)n;
    d =ivector(1,n);
    x =vector(1,n);
    y =vector(1,n);
@@ -2326,15 +2334,15 @@ void massort(int n, int k, char filename[200])
      }
 
    sprintf(command,"mv %s filein",filename);
-   len   = system(command);
+   returnValue = system(command);
    fp=fopen("filein","r");
    for (i=1;i<=n;i++)
       {d[i]=i;
-       len = fscanf(fp,"%f %f %f %f %f",&x[i],&y[i],&m[i],&s[i],&ms[i]);
+       returnValue = fscanf(fp,"%f %f %f %f %f",&x[i],&y[i],&m[i],&s[i],&ms[i]);
       }
    fclose(fp);
 
-   hpsort(n,s,d);
+   hpsort(theLongInt,s,d);
 
    fp=fopen("minsdat","w");
    fp1=fopen("mins","w");
@@ -2356,12 +2364,12 @@ void massort(int n, int k, char filename[200])
    fp=fopen("filein","r");
    for (i=1;i<=n;i++)
       {d[i]=i;
-       len = fscanf(fp,"%f %f %f %f %f",&x[i],&y[i],&m[i],&s[i],&ms[i]);
+       returnValue = fscanf(fp,"%f %f %f %f %f",&x[i],&y[i],&m[i],&s[i],&ms[i]);
        ms[i]=-ms[i];
       }
    fclose(fp);
 
-   hpsort(n,ms,d);
+   hpsort(theLongInt,ms,d);
 
    fp=fopen("maxsdat","w");
    fp1=fopen("maxs","w");
@@ -2379,7 +2387,7 @@ void massort(int n, int k, char filename[200])
    fclose(fp);
    fclose(fp1);
    sprintf(command,"mv filein %s",filename);
-   len = system(command);
+   returnValue = system(command);
 
 s1:
    free_ivector(d, 1);
@@ -2388,7 +2396,24 @@ s1:
    free_vector(m, 1);
    free_vector(s, 1);
    free_vector(ms,1);
-   len++;
 
 }
 /**********************************************************************************************/
+
+//Exponentiation by squaring.
+
+int ipow(int base, int exp)
+{
+    int result = 1;
+    for (;;)
+    {
+        if (exp & 1)
+            result *= base;
+        exp >>= 1;
+        if (!exp)
+            break;
+        base *= base;
+    
+    }
+    return result;
+}
