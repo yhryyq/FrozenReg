@@ -73,15 +73,15 @@ void HPDMOldProject::defineLayout(){
     int aHeight;
     int aWidth;
 
-    aHeight = (80*theDisplayHeight)/100; //int(0.80*theDisplayHeight);
-    aWidth  = (85*theDisplayWidth)/100; //int(0.85*theDisplayWidth);
+    aHeight = (80*theDisplayHeight)/100;
+    aWidth  = (85*theDisplayWidth)/100;
 
     layout->addWidget(titleTable, 1);
     layout->addWidget(projectsTable,4);
     layout->addWidget(operationsTable,1);
     setLayout(layout);
     setTitle(windowTitle);
- //   setMinimumSize(1200, 600);
+
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
 }
