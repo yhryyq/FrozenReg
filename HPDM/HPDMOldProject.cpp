@@ -491,9 +491,13 @@ int HPDMOldProject::executeCommand (QString aCommand, QString project) {
    {
        QTextStream output(&scriptFile);
 
-       theCommand =  "#! /bin/tcsh ";
+       theCommand =  "#! /bin/bash ";
        aLine = theCommand + "\n";
        output<< aLine;
+
+       // for intel compiler add to set ifort
+       aLine = "source /opt/intel/bin/compilervars.sh intel64 \n";
+       output << aLine;
 
        aLine = aCommand + "\n";
        output << aLine;
