@@ -59,7 +59,6 @@ void HPDOptTargetPage::defineLayout() {
     theResults  = tr("<font color=red>PICK</font><font color=black> zTarget </font>");
 
     setTitle( theResults );
-
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
 }
@@ -96,10 +95,7 @@ void HPDOptTargetPage::initializePage(){
        usingTava  = HPDOptOldProjectPtr->getComputationMethod() == "1";
        withTarget = HPDOptOldProjectPtr->getZTargetNumber() == "2";
 
-
-
     }
- //   withLab = typeNumber == "2" || typeNumber == "3";
 
     createProjectInfoTable();
     createInfo();
@@ -181,8 +177,8 @@ bool HPDOptTargetPage::validatePage(){
         lowText = buttonsTable->item(2,1)->text();
         highText = buttonsTable->item(2,2)->text();
 
-        low =  buttonsTable->item(2,1)->text().toDouble(&lowOk);
-        high = buttonsTable->item(2,2)->text().toDouble(&highOk);
+        low  =  buttonsTable->item(2,1)->text().toDouble(&lowOk);
+        high =  buttonsTable->item(2,2)->text().toDouble(&highOk);
 
         if (!(lowOk && highOk)){
             QMessageBox::warning(this, "", tr("Please correct the values for c and/or d !"));
@@ -212,7 +208,7 @@ bool HPDOptTargetPage::validatePage(){
             high = buttonsTable->item(0,3)->text().toDouble(&highOk);
 
         } else {
-            lowText = buttonsTable->item(3,1)->text();
+            lowText  = buttonsTable->item(3,1)->text();
             highText = buttonsTable->item(3,2)->text();
 
             low =  buttonsTable->item(3,1)->text().toDouble(&lowOk);
@@ -233,7 +229,6 @@ bool HPDOptTargetPage::validatePage(){
         if (withTarget){
             result = true;
         } else {
-
             // no range check for with target
             result = ( low  >= zMeanLB.toDouble() )  && ( high <= zMeanUB.toDouble());
         }
@@ -481,10 +476,6 @@ void HPDOptTargetPage::fillGridTable(){
 
     f.setUnderline(true);
 
-//    int currentRowCt = targetGridTable->rowCount();
-  //  for (int i = currentRowCt - 1; i >= 0; i--){
-    //    targetGridTable->removeRow(i);
-//    }
     row2Item = new QTableWidgetItem("");
     if (withTarget){
 
@@ -493,7 +484,6 @@ void HPDOptTargetPage::fillGridTable(){
         aLine = tr("The low value of z is > ") + zMeanLB  + tr("   and    the high value of z is < " )+ zMeanUB;
 
 
-  //      targetGridTable->insertRow(0);
         dummyWidgetItem = new QTableWidgetItem("");
 
         someData = new QTableWidgetItem(aLine);
@@ -506,7 +496,6 @@ void HPDOptTargetPage::fillGridTable(){
         row2Item->setTextColor(Qt::black);
 
         targetGridTable->item(2,1)->setText(row2);
-   //     targetGridTable->insertRow(1);
 
     } else {
 
@@ -525,8 +514,6 @@ void HPDOptTargetPage::fillGridTable(){
                  aLine = input.readLine();
                  if (!(aLine.contains ("****") ||
                        aLine.contains ("5 level") || aLine == " " || aLine == "  ")){ // discard asterisx lines
-
-               //    targetGridTable->insertRow(row);
 
                    firstSplit = aLine.split(QRegExp("[,()]"),QString::SkipEmptyParts);
                    bLine = firstSplit[1].remove(' ');
@@ -598,7 +585,6 @@ void HPDOptTargetPage::fillGridTable(){
                        dummyWidgetItem = new QTableWidgetItem("");
 
                        someData = new QTableWidgetItem(aLine);
-           ////            someData->setFlags(Qt::NoItemFlags);
                        someData->setTextColor(Qt::black);
 
                        targetGridTable->setItem(i,0, dummyWidgetItem);
@@ -607,7 +593,6 @@ void HPDOptTargetPage::fillGridTable(){
                        row++;
                       }
                    }
-
                    boundFile.close();
                }
     }
@@ -630,22 +615,17 @@ void HPDOptTargetPage::fillButtonsTable(){
         }
     }
     if (HPDOptToolsPagePtr->getProjectState() ==  HPDOptToolsPagePtr->newProject ){
-
+        // new project
         theValueLB = new QTableWidgetItem(QString (tr("ENTER the low value for zmeanTarget  ")));
-
         theValueUB = new QTableWidgetItem(QString (tr("ENTER the high value for zmeanTarget ")));
-        theValueLB->setBackgroundColor( color );
-
-        theValueUB->setBackgroundColor( color );
     } else {
         // old project
         theValueLB = new QTableWidgetItem(HPDOptOldProjectPtr->getZLow());
-
         theValueUB = new QTableWidgetItem(HPDOptOldProjectPtr->getZHigh());
-        theValueLB->setBackgroundColor( color );
-
-        theValueUB->setBackgroundColor( color );
     }
+    theValueLB->setBackgroundColor( color );
+    theValueUB->setBackgroundColor( color );
+
     if (withTarget){
 
        setZMeanBounds();
@@ -920,18 +900,6 @@ void  HPDOptTargetPage::runCaseAnalysis(){
             len = HPDVAOutputVariablesPagePtr->executeCommand(aCommand, projectName);
             len++; // need to add error checking, len should be zero
 
-            // if inner noise, tsub5s_1.exe
-         //   if (withInner){
-          //     tsubName = CompiledToolsLocation + "tsub5s_1.exe > tsub5.ans";
-          //      aCommand = tsubName;
-          //      len = HPDVAOutputVariablesPagePtr->executeCommand(aCommand, projectName);
-
-          ////  } else {
-           //     tsubName = CompiledToolsLocation + "tsub5s_2.exe > tsub5.ans";
-          //      aCommand = tsubName;
-          //      len = HPDVAOutputVariablesPagePtr->executeCommand(aCommand, projectName);
-
-          //  }
 
       } else {  // No target
         //  tsub2s_1.exe
@@ -1017,34 +985,24 @@ void HPDOptTargetPage::resetButtons(){
     switch (theTypeNumber) {
      case 1:
         LowerZBoundRadioButton->blockSignals(true);
-
         LowerZBoundRadioButton->setChecked(true);
         LowerZBoundRadioButton->blockSignals(false);
-    //    LowerZBoundRadioButton->click();
-
         break;
      case 2:
         UpperZBoundRadioButton->blockSignals(true);
-
         UpperZBoundRadioButton->setChecked(true);
         UpperZBoundRadioButton->blockSignals(false);
-   //     UpperZBoundRadioButton->click();
-
          break;
      case 3 :
         ZRangeRadioButton->blockSignals(true);
-
         ZRangeRadioButton->setChecked(true);
         ZRangeRadioButton->blockSignals(false);
-  //      ZRangeRadioButton->click();
-
         break;
      case 4:
         if (!withTarget){
            ZMeanRangeRadioButton->blockSignals(true);
            ZMeanRangeRadioButton->setChecked(true);
            ZMeanRangeRadioButton->blockSignals(false);
-    //       ZMeanRangeRadioButton->click();
         }
          break;
      default: break;
@@ -1067,7 +1025,6 @@ void  HPDOptTargetPage::refillButtonsTable(){
 
 void HPDOptTargetPage::refillNoTarget(){
 
- //   QColor color( Qt::cyan );
     QDir  homeDir = QDir::homePath();
     QDir dir(homeDir.absoluteFilePath(projectName));
     QFile aFile(dir.absoluteFilePath(theDataFile));
@@ -1088,12 +1045,12 @@ void HPDOptTargetPage::refillNoTarget(){
             QTextStream input(&aFile);
             aLine = input.readLine();
             aSplit = aLine.split(QRegExp("\\s+"),QString::SkipEmptyParts);
-        //    if (!withTarget){  //no target case
-             theTargetType = aSplit[0];
-             theTypeNumber = theTargetType.toInt();
+
+            theTargetType = aSplit[0];
+            theTypeNumber = theTargetType.toInt();
 
             // element 0 is the target case , "1" through "4"
-            switch(theTypeNumber ){
+            switch( theTypeNumber ){
             case 1 :
 
                 theZLow = aSplit[1];
@@ -1106,7 +1063,6 @@ void HPDOptTargetPage::refillNoTarget(){
                 theZHigh = aSplit[2];
                 buttonsTable->item(1,1)->setText(theZHigh);
                 break;
-
             case 3 :
 
                 ZMid = aSplit[1];
@@ -1195,9 +1151,7 @@ QString  HPDOptTargetPage::getCCZLow(){
         QTextStream input(&zRangeFile);
     QString aLine;
 
-
     aLine = input.readLine();
-
 
     firstSplit = aLine.split(QRegExp("\\s+"),QString::SkipEmptyParts);
 
