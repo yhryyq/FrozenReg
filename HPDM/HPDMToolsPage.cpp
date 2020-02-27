@@ -777,15 +777,13 @@ bool HPDMToolsPage::createProjectDirectory(){
     QString aCommand = "/bin/chmod 777 " + projectDirName;
 
     char command[256];
- //   int len;
     QByteArray ba;
     const char * str;
     ba = aCommand.toLatin1();
     str = ba.data();
-    // len = strlen(str);
+
     sprintf(command, "%s", str);
     system(command);
-   // len++;
 
     dir.cd(projectDirName);
     QDir::setCurrent(projectDirName);
@@ -1056,7 +1054,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
      int len;
 
      QString theFileName = SubprogramName;
-
+     // intel compiler
      QString prog = "ifort -mcmodel=medium -diag-file=errorfile.txt  -c  "
                 + theFileName;
      // compile the subprogram function file into the project directory
