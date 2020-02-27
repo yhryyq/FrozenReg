@@ -1,4 +1,4 @@
-// copyright 2018 Variability Associates
+// copyright 2020 Variability Associates
 
 #ifndef HPDOWRESULTSPAGE_H
 #define HPDOWRESULTSPAGE_H
