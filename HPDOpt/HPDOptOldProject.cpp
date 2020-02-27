@@ -39,7 +39,7 @@ HPDOptOldProjectPage::HPDOptOldProjectPage( QWidget *parent )
     defineLayout();
 }
 
-void HPDOptOldProjectPage::initializePage(){
+void HPDOptOldProjectPage::initializePage() {
     HPDOptToolsPagePtr->setStartState(false);
     OptToolsName = HPDOptToolsPagePtr->getOptToolsName();
 
@@ -54,7 +54,6 @@ void HPDOptOldProjectPage::initializePage(){
     }
     // Change Cancel button text
     setButtonText(QWizard::CancelButton, "Exit");
-
 }
 
 void HPDOptOldProjectPage::defineLayout() {
@@ -512,7 +511,6 @@ void HPDOptOldProjectPage::findTargetData() {
            } else {
                // with target case
                withTarget = true;
-
                theTargetType = "4";
                ZMid = aSplit[0];
                ZDelta = aSplit[1];
