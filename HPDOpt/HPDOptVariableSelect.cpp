@@ -1,4 +1,4 @@
-// copyright 2019 Variability Associates
+// copyright 2020 Variability Associates
 #include <QtGui>
 #include "VariabilityWizard.h"
 #include "HPDOpt/HPDOptVariableSelect.h"

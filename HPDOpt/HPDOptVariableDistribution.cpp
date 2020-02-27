@@ -6,7 +6,6 @@
 #include "HPDOpt/HPDOptOptionsPage.h"
 #include "HPDOpt/HPDOptZMeanResults.h"
 #include "HPDOpt/HPDOptToolsPage.h"
-//#include "HPDVA/HPDVAToolsPage.h"
 #include "HPDOpt/HPDOptVariableDefine.h"
 #include "HPDOpt/HPDOptVariableDistribution.h"
 #include "HPDVA/HPDVAOutputVariablesPage.h"
