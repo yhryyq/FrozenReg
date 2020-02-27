@@ -337,7 +337,6 @@ void HPDOptZMeanResults::fillCasesTable() {
     QFile ccAnsFile( dir.absoluteFilePath(CCAnsFile + ".run" + theCurrentRun));
     QString NumberVariables = getNumberVariables();
     int  theNumberVariables = NumberVariables.toInt();
-
     // set up ijFile
     QString theIndexData = QCoreApplication::applicationDirPath() + "/HPDOpt/IndexData/";
     QString index5File   =  theIndexData + "ii" + NumberVariables + ".dat";
@@ -1199,7 +1198,6 @@ void HPDOptZMeanResults::printReport() {
     const qreal PT_MM = 25.4/72.0;
     QString page0, page1;
     char command[300];
-    int len;
 
     QByteArray ba;
 
@@ -1249,13 +1247,12 @@ void HPDOptZMeanResults::printReport() {
     ba = printerCommand.toLatin1();
     str = ba.data();
     sprintf(command, "%s", str);
-    len = system(command);  //
+    system(command);  //
     printerCommand = "lp -d" + printerName + printerOptions + "print1.pdf";
     ba = printerCommand.toLatin1();
     str = ba.data();
     sprintf(command, "%s", str);
-    len = system(command);  //
-    len++;
+    system(command);  //
 }
 
 QString HPDOptZMeanResults::getNoiseParameters() {
@@ -2641,7 +2638,6 @@ void HPDOptZMeanResults::reloadRunNumber() {
     thePreviousRun = theRunNumber;
 }
 
-
 void HPDOptZMeanResults::createCaseSummaryTable() {
     QStringList labels;
     QTableWidgetItem *col1;
@@ -2852,9 +2848,6 @@ QString HPDOptZMeanResults::getNumberVariables() {
       result = input.readLine();
     }
     if ( withLab && parms.open( QIODevice::ReadOnly ) ) {
-   //   QTextStream input(&varFile);
-   //   result = input.readLine();
-
 
        QTextStream input(&parms);
                  //lineCt = 0;
@@ -2868,12 +2861,5 @@ QString HPDOptZMeanResults::getNumberVariables() {
            result = QString::number(aNumber);
                  parms.close();
              }
-
-//    if ( withLab && pe1File.open( QIODevice::ReadOnly ) ) {
-//      QTextStream input(&pe1File);
-//      aLine = input.readLine();
- //     aSplit = aLine.split( QRegExp( "\\s+" ), QString::SkipEmptyParts );
- //     result = aSplit[0];
-
     return result;
 }
