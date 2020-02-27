@@ -385,7 +385,6 @@ void HPDOptVariableDefine::defineLayout1() {
     setTitle(theDefine+theOpt);
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
-
     }
 }
 
@@ -417,7 +416,6 @@ void HPDOptVariableDefine::defineLayout2() {
         theDefine = tr("<font color=red>IDENTIFY the NAMES for the Design Variables to the Info in the Datafile(s)  </font>");
 
     setTitle(theDefine);
-
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
     }
