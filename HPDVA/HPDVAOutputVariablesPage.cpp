@@ -2259,7 +2259,7 @@ int  HPDVAOutputVariablesPage::executeCommand (QString aCommand, QString project
 
     QString theScriptName = "tempscript.sh";
 
-    char command[256];
+    char command[512];
     int len;
     QByteArray ba;
     const char * str;
