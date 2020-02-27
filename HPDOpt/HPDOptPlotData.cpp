@@ -78,7 +78,6 @@ void HPDOptPlotData::defineLayout() {
     theResults  = tr("<font color=red>SELECT</font><font color=black> Plot Case      </font>");
 
     setTitle( theResults );
-
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
 }

@@ -64,7 +64,6 @@ void HPDOptPlotSetup::defineLayout() {
     theResults  = tr("<font color=red>PLOT SETUP      </font>");
 
     setTitle( theResults );
-
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
 }
