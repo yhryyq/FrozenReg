@@ -41,7 +41,7 @@ HPDMToolsPage::HPDMToolsPage(QWidget *parent)
     dataFiles    = "DAT";
     statisticsDataFiles = "MF/Pearson_Files/Statistics";
     simulDataFiles = "MF/Pearson_Files/Data_List";
-    histDataFiles = "MF/Pearson_Files/Histograms";
+    histDataFiles  = "MF/Pearson_Files/Histograms";
     densityFiles = "DEN";
 
     theCompiledTools  = QCoreApplication::applicationDirPath() + "/HPDM/Fortran/CompiledTools/Objects/";
@@ -66,7 +66,7 @@ HPDMToolsPage::HPDMToolsPage(QWidget *parent)
     datNameFile       = "datName.dat";
 }
 
-void HPDMToolsPage::initializePage(){
+void HPDMToolsPage::initializePage() {
     // set default state to new project state
     theProjectState = newProject;
     toolName = " ";
@@ -89,7 +89,6 @@ void HPDMToolsPage::initializePage(){
             setTitle(tr("HPD_OW Tool"));
     if (IntroPagePtr->getToolCategory()==IntroPage::MTools)
             setTitle(tr("HPD_M Tools"));
-  //  fillToolsTable();
 
     // no back button, and use  Cancel
     QList<QWizard::WizardButton> buttonlayout;
@@ -98,13 +97,6 @@ void HPDMToolsPage::initializePage(){
     wizard()->setButtonLayout(buttonlayout);
     defineLayout();
     fillToolsTable();
-//int y = toolsTable->rowViewportPosition( 1 );
-//int x = toolsTable->columnViewportPosition(1);
- //   QMouseEvent event(QEvent::MouseButtonPress,  QPoint(x,y),
- //                     Qt::LeftButton,
-  //                    Qt::LeftButton,
- //                     Qt::NoModifier);
- //   QApplication::sendEvent(toolsTable, &event);
 }
 
 void HPDMToolsPage::defineLayout(){
@@ -160,17 +152,12 @@ int HPDMToolsPage::nextId() const
      return VariabilityWizard::HPD_M_Tools_Page;
 }
 
-bool HPDMToolsPage::validatePage ()
-{
+bool HPDMToolsPage::validatePage () {
     if (NewProjectRadioButton->isChecked())
     {    theProjectState = newProject;
          projectName =  nameTable->item(0,2)->text();
          if (!createProjectDirectory()) return false;
     }
-//    if (OldProjectRadioButton->isChecked()){
-//        theProjectState = oldProject;
-//        return true;
-//    }
 
     if (toolName == " " || toolName == ""){
         // need to choose a tool
@@ -229,29 +216,21 @@ bool HPDMToolsPage::validatePage ()
         return false;
     }
 
-    if (OldProjectRadioButton->isChecked()){
+    if (OldProjectRadioButton->isChecked()) {
         theProjectState = oldProject;
         return true;
     }
 
-    if (toolName == "PS")
-    {
+    if ( toolName == "PS" ) {
         return PSValidation();
     }
-    if (toolName == "zDataSub")
-    {
+    if ( toolName == "zDataSub" ) {
         return zDataSubValidation();
     }
-
-
-    if (toolName == "DeltaDataToFunc")
-    {
+    if ( toolName == "DeltaDataToFunc" ) {
         return DeltaDataValidation();
     }
-
-
-
-       return true;  // go to next page
+     return true;  // go to next page
 }
 
 void HPDMToolsPage::createTitleTable()
@@ -263,8 +242,7 @@ void HPDMToolsPage::createTitleTable()
     titleTable->setMaximumHeight(60);
 }
 
-void HPDMToolsPage::fillTitleTable()
-{
+void HPDMToolsPage::fillTitleTable() {
     QFont aFont;
     aFont.setItalic(true);
 
@@ -371,9 +349,6 @@ void HPDMToolsPage::fillToolsTable()
       toolsTable->setSelectionBehavior(QAbstractItemView::SelectRows);
       toolsTable->setSelectionMode(QAbstractItemView::SingleSelection);
       toolsTable->clearSelection();  // no default
- //     QModelIndex rowFirstItemIndex = toolsTable->model()->index(1, 0) ;
- //     toolsTable->setFocusPolicy(Qt::StrongFocus);
- //     toolsTable->selectionModel()->setCurrentIndex(rowFirstItemIndex, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Current | QItemSelectionModel::Rows);
       toolsTable->resizeColumnsToContents();
 }
 
@@ -391,7 +366,6 @@ void HPDMToolsPage::refillProjectsTable()
     projectsTable->resizeRowToContents( 0 );
 }
 
-
 void HPDMToolsPage::createProjectsTable(){
      QTableWidgetItem *dummyWidgetItem; // for no select
      projectsTable = new QTableWidget(1,6);  // projectsTable has 1 row and 6 columns
@@ -399,8 +373,6 @@ void HPDMToolsPage::createProjectsTable(){
      projectsTable->horizontalHeader()->hide();
      projectsTable->verticalHeader()->hide();
      projectsTable->setShowGrid(false);
-
-
 
      // create the radio buttons for the projects table
      OldProjectRadioButton  = new QRadioButton(tr("Old Project "));
@@ -410,10 +382,6 @@ void HPDMToolsPage::createProjectsTable(){
      NewProjectRadioButton  = new QRadioButton(tr("New Project "));
      NewProjectRadioButton->setAutoFillBackground(true);
      NewProjectRadioButton->setStyleSheet("background-color: rgb(255, 255, 255); color: rgb(255,0, 0)");
-
-  //   connect(OldProjectRadioButton, SIGNAL(clicked(bool)), this, SLOT(oldProjectSelected(bool)));
-  //   connect(NewProjectRadioButton, SIGNAL(clicked(bool)), this, SLOT(newProjectSelected(bool)));
-
 
      for (int i = 0; i < 6 ; i++){
          dummyWidgetItem = new QTableWidgetItem("");
@@ -456,15 +424,12 @@ void HPDMToolsPage::createProjectNameTable(){
 
 void HPDMToolsPage::refillProjectNameTable(){
 
-
-
-
     nameTable->item(0,1)->setText(tr("Project Name:  "));
     nameTable->item(0,2)->setText(tr("< ENTER the New Project Name here >"));
 
      QColor color( Qt::cyan );
 
-      nameTable->item(0,2)->setBackgroundColor( color );
+     nameTable->item(0,2)->setBackgroundColor( color );
 
 
      nameTable->resizeColumnsToContents();
@@ -482,10 +447,7 @@ void HPDMToolsPage::fillProjectNameTable(){
 
     QColor color( Qt::cyan );
     nameTable->item(0,2)->setBackgroundColor( color );
-
-
-
-     nameTable->resizeColumnsToContents();
+    nameTable->resizeColumnsToContents();
 }
 
 void  HPDMToolsPage::rowSelected(const QModelIndex &theIndex){
@@ -669,7 +631,7 @@ QGroupBox *HPDMToolsPage::createPsGroup()
 
     SimulationLabDataButton->setChecked(true);
 
-    QVBoxLayout *vbox1 = new QVBoxLayout(0);
+    QVBoxLayout *vbox1 = new QVBoxLayout(nullptr);
     vbox1->addWidget(SimulationLabDataButton);
     vbox1->addWidget(SimulationLabHistogramButton);
     vbox1->addWidget(StatisticsButton);
@@ -703,8 +665,7 @@ QGroupBox *HPDMToolsPage::createStatisticsGroup()
     return groupBox;
 }
 
-QGroupBox *HPDMToolsPage::createHistogramGroup()
-{
+QGroupBox *HPDMToolsPage::createHistogramGroup() {
     QPalette* palette = new QPalette();
     palette->setColor(QPalette::Foreground,Qt::blue);
 
@@ -791,7 +752,7 @@ bool HPDMToolsPage::createProjectDirectory(){
     return true;
 }
 
-void HPDMToolsPage::writeSingleLineFile(QString fileName, QString theData, QString project){
+void HPDMToolsPage::writeSingleLineFile(QString fileName, QString theData, QString project) {
     bool opensOK;
     QDir  homeDir = QDir::homePath();
     // write to the file in the project
@@ -807,7 +768,7 @@ void HPDMToolsPage::writeSingleLineFile(QString fileName, QString theData, QStri
      aFile.close();
 }
 
-void HPDMToolsPage::buttonSelected( bool ){
+void HPDMToolsPage::buttonSelected( bool ) {
 
     QColor color( Qt::cyan );
 
@@ -866,8 +827,7 @@ void HPDMToolsPage::buttonSelected( bool ){
     }
 }
 
-void HPDMToolsPage::refillTitleTable()
-{
+void HPDMToolsPage::refillTitleTable() {
     if (theChoice ==1 ){
         titleTable->item(0,1)->setText(tr("CHOOSE a Tool.     Then SELECT Type of Input." ));
 
@@ -881,30 +841,8 @@ void HPDMToolsPage::refillTitleTable()
         titleTable->setColumnWidth(0,60);
     }
 }
-/*
-void HPDMToolsPage::setFullDataFile()
-{
-    QColor color( Qt::cyan );
 
-        aLabel->setText(tr("Lab Datafile Name:"));
-        theName->setText(tr("< ENTER the Datafile Name that contains the Lab Data (Must Exist in your DAT directory) >"));
-        theName->setBackgroundColor( color );
-        theOptString = "1 2 5";
-        theChoice = 1;
-
-
-
-    projectsTable->setColumnWidth(0,90);
-    nameTable->resizeColumnsToContents();
-}
-
-void HPDMToolsPage::clearFullDataFile(){
-    nameTable->item(1,1)->setText("");
-    nameTable->item(1,2)->setText("");
-}
-*/
-void HPDMToolsPage::setDeltaDataFile()
-{
+void HPDMToolsPage::setDeltaDataFile() {
     QColor color( Qt::cyan );
 
     nameTable->item(1,1)->setText(tr("Formula Fileame:"));
@@ -924,13 +862,12 @@ void HPDMToolsPage::setDeltaDataFile()
     nameTable->resizeColumnsToContents();
 }
 
-void HPDMToolsPage::clearDeltaDataFile(){
+void HPDMToolsPage::clearDeltaDataFile() {
     nameTable->item(1,1)->setText("");
     nameTable->item(1,2)->setText("");
 }
 
- void HPDMToolsPage::setPSDataFile()
- {
+ void HPDMToolsPage::setPSDataFile() {
      QColor color( Qt::cyan );
      if (SimulationLabDataButton->isChecked()){
          nameTable->item(1,1)->setText(tr("Simulation/Lab Datafile Name:"));
@@ -965,7 +902,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
      nameTable->resizeColumnsToContents();
  }
 
- void HPDMToolsPage::clearPSDataFile(){
+ void HPDMToolsPage::clearPSDataFile() {
      if (nameTable->item(1,1) != nullptr){
      nameTable->item(1,1)->setText("");
      nameTable->item(1,2)->setText("");
@@ -974,7 +911,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
  }
 
 
- void HPDMToolsPage::ValuesSelected( bool b){
+ void HPDMToolsPage::ValuesSelected( bool b) {
      if (b){
 
          nameTable->item(1,1)->setText("");
@@ -988,7 +925,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
      }
  }
 
- void HPDMToolsPage::DataFileSelected( bool b){
+ void HPDMToolsPage::DataFileSelected( bool b) {
      QColor color( Qt::cyan );
      if (b){
 
@@ -1003,7 +940,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
      }
  }
 
- void HPDMToolsPage::fillSubprogramName(){
+ void HPDMToolsPage::fillSubprogramName() {
 
       QColor color( Qt::cyan );
 
@@ -1018,12 +955,11 @@ void HPDMToolsPage::clearDeltaDataFile(){
       nameTable->resizeRowsToContents();
  }
 
- QString HPDMToolsPage::getSubprogramName(){
+ QString HPDMToolsPage::getSubprogramName() {
          return SubprogramName;
   }
 
- bool HPDMToolsPage::setSubprogramName()
- {
+ bool HPDMToolsPage::setSubprogramName() {
      QString SubprogramDir = masterFiles + "/zSubprograms";
      SubprogramName = nameTable->item(1,2)->text();
      //check for existance
@@ -1039,8 +975,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
 
  // just check for existance
 
- bool  HPDMToolsPage::checkExistance( QString aDir, QString aName)
- {
+ bool  HPDMToolsPage::checkExistance( QString aDir, QString aName) {
      QDir dir(homeDir.absoluteFilePath(aDir));  //file must be in the directory
      QFile inputFile(dir.absoluteFilePath(aName));
 
@@ -1063,13 +998,13 @@ void HPDMToolsPage::clearDeltaDataFile(){
 
      QFile theErrors("errorfile.txt");
      len = len + int(theErrors.size());
-     if (len != 1){
+     if (len != 0){
          // display error, and return to page
      }
      return len;
  }
 
- bool HPDMToolsPage::zDataSubValidation(){
+ bool HPDMToolsPage::zDataSubValidation() {
      int len;
      if (setSubprogramName()){
          theChoice = 0;
@@ -1082,7 +1017,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
          writeSingleLineFile(theChoiceFile, QString::number(theChoice), projectName);
          writeSingleLineFile(theSubprogramFile, SubprogramName, projectName);
          len = compileSub();
-         if (len != 1){
+         if (len != 0){
               // display error, and return to page
                     QMessageBox msgBox;
                     QString theErrors;
@@ -1109,7 +1044,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
      return true;
  }
 
-  bool HPDMToolsPage::PSValidation(){
+  bool HPDMToolsPage::PSValidation() {
       QString MsgChoice1 = tr("Your data must be in the format of <font color=\"red\">1</font> number per line &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;");
 
     //   QString MsgChoice1 = tr("Your data must be in the format of &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;one line per event.");
@@ -1187,8 +1122,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
   }
 
   // validate the data file and copy it to the project
-  bool HPDMToolsPage::setDatafileName()
-  {
+  bool HPDMToolsPage::setDatafileName() {
       QString DirDataFile = QDir::homePath() + "/" + masterFiles;
 
       DatafileName = nameTable->item(1,2)->text();
@@ -1229,72 +1163,55 @@ void HPDMToolsPage::clearDeltaDataFile(){
 
        }
 
-/*
-       if (theChoice >=1 && theChoice <= 3){
-             if (!checkExistance(dataFiles, DatafileName))
-             {
-              QMessageBox::warning(this, "", tr("Please ENTER a valid Datafile Name  !"));
-              return false;
-             }  else {
-                 // copy the datafile to the project directory
-                 copyToProject(dataFiles, DatafileName);
-
-             }
-      }
-*/
      // copy the datafile to the project directory
           writeSingleLineFile(datNameFile, DatafileName, projectName);
      return true;
   }
 
-  void   HPDMToolsPage::executePearson(){
+  void   HPDMToolsPage::executePearson() {
       // copy the chosen data file to life.plt
       // the pearson fit uses opt.dat and life.plt
       // to generate the fit
-      int len;
 
       QString prog;
       QDir dir(homeDir.absoluteFilePath(projectName));
       QString thePath = QDir::homePath() + "/" + projectName + "/";
       QFile lifeFile(dir.absoluteFilePath(theLifeFile));
       QFile dataFile(dir.absoluteFilePath(DatafileName));
-      len = QDir::setCurrent(thePath);
+      QDir::setCurrent(thePath);
 
       if (lifeFile.exists())
           lifeFile.remove();
 
       if (dataFile.exists()){
-        len = dataFile.copy(DatafileName, theLifeFile);
+        dataFile.copy(DatafileName, theLifeFile);
       }
 
       prog = theCompiledTools + thePearsonFitTool;
-      len = executeProg(prog);
+      executeProg(prog);
 
-      len++;  // should do error check
+      // should do error check
       // now execute the generation of the plot
       // parameters
   }
 
-  void   HPDMToolsPage::executePearsonMoment(){
+  void   HPDMToolsPage::executePearsonMoment() {
 
       // the pearson fit uses opt.dat and life.plt
       // to generate the fit
- 
-      int len;
+
 
       QString prog;
 
       prog = theCompiledTools + thePearsonFitTool;
-      len = executeProg(prog);
+      executeProg(prog);
   
       // now execute the generation of the plot
       // parameters
-            len++;
  }
 
-  void   HPDMToolsPage::generateSimul(){
+  void   HPDMToolsPage::generateSimul() {
       // use the data file to generate simul.dat
-      int len;
 
       QString prog;
       QDir dir(homeDir.absoluteFilePath(projectName));
@@ -1302,36 +1219,32 @@ void HPDMToolsPage::clearDeltaDataFile(){
 
       QFile dataFile(dir.absoluteFilePath(DatafileName));
       QFile theDataInputFile(dir.absoluteFilePath(theHistInputName));
-      len = QDir::setCurrent(thePath);
+      QDir::setCurrent(thePath);
       // if the data file name is hist3.dat, it is already copied
-      if (DatafileName != theHistInputName){
-      if (theDataInputFile.exists())
-          theDataInputFile.remove();
+      if (DatafileName != theHistInputName) {
+         if (theDataInputFile.exists())
+             theDataInputFile.remove();
 
-      if (dataFile.exists()){
-        len = dataFile.copy(DatafileName, theHistInputName);
-      }
+         if (dataFile.exists()) {
+            dataFile.copy(DatafileName, theHistInputName);
+         }
       }
       prog = theCompiledTools + theSimulGenTool;
-      len = executeProg(prog);
-
+      executeProg(prog);
 
       prog = theCompiledTools + theHistGenTool;
-      len = executeProg(prog);
-
+      executeProg(prog);
 
       prog = theCompiledTools + thePearsonFitTool;
-      len = executeProg(prog);
+      executeProg(prog);
 
-
-      len++;  // should do error check
+      // should do error check
       // now execute the generation of the plot
       // parameters
   }
 
-  void   HPDMToolsPage::generateHist(){
+  void   HPDMToolsPage::generateHist() {
       // use the data file to generate hist.den and life.plt
-      int len;
 
       QString prog;
       QDir dir(homeDir.absoluteFilePath(projectName));
@@ -1339,7 +1252,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
 
       QFile dataFile(dir.absoluteFilePath(DatafileName));
       QFile theDataInputFile(dir.absoluteFilePath(theSimuInputName));
-      len = QDir::setCurrent(thePath);
+      QDir::setCurrent(thePath);
 
       // if the same name is used for the input to the tool
       // the name was already copied
@@ -1348,22 +1261,22 @@ void HPDMToolsPage::clearDeltaDataFile(){
           theDataInputFile.remove();
 
       if (dataFile.exists()){
-        len = dataFile.copy(DatafileName, theSimuInputName);
+          dataFile.copy(DatafileName, theSimuInputName);
         }
       }
 
       prog = theCompiledTools + theHistGenTool;
-      len = executeProg(prog);
+      executeProg(prog);
 
       prog = theCompiledTools + thePearsonFitTool;
-      len = executeProg(prog);
+      executeProg(prog);
 
-      len++;  // should do error check
+      // should do error check
       // now execute the generation of the plot
       // parameters
   }
 
-  void HPDMToolsPage::createPearsonParameters(QString project){
+  void HPDMToolsPage::createPearsonParameters(QString project) {
 
       QString theHome = QDir::homePath() + "/" + project + "/";
 
@@ -1403,7 +1316,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
           QTextStream inputHead(&headFile);
           QTextStream inputTail(&tailFile);
           QTextStream output(&denParmFile);
-              // read the head file and write to pearson.par  along with the title
+              // read the head file and write to pearson.par along with the title
               aLines = inputHead.readAll();
               output << aLines + aLine + "\n";  //putting the title between head and tail
               aLines = inputTail.readAll();
@@ -1412,10 +1325,9 @@ void HPDMToolsPage::clearDeltaDataFile(){
               headFile.close();
               tailFile.close();
               denParmFile.close();
-          }
+       }
 
-          if (varFile.open(QIODevice::ReadOnly))
-          {
+       if (varFile.open(QIODevice::ReadOnly)) {
             QTextStream input(&varFile);
 
              aLine = input.readLine();
@@ -1483,7 +1395,10 @@ void HPDMToolsPage::clearDeltaDataFile(){
                    theCoeffs = tr("sigma=")  + numbers[2];
                    theFormula = tr("f(Z)=(0.39894/sigma)*exp(-0.5*((Z-Zmean)/sigma)**2)");
               } // end switch
+              theBetas = " ";
+              if (numbers.count() > 12){
               theBetas = tr("beta1 = ") + numbers[10] + tr("beta2 = ") + numbers[11];
+              }
               aLine = tr("   subtitle ") + '"' + theCoeffs +  '"';
               yLine = tr("   yaxis  label ") + '"' + theFormula  +  '"';
 
@@ -1491,7 +1406,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
 
           if ( denParmFile.open(QIODevice::Append) && sub3ParamFile.open(QIODevice::ReadOnly) &&
                sub3MParamFile.open(QIODevice::ReadOnly) && sub5MParamFile.open(QIODevice::ReadOnly) &&
-               sub4ParamFile.open(QIODevice::ReadOnly) && sub5ParamFile.open(QIODevice::ReadOnly)){
+               sub4ParamFile.open(QIODevice::ReadOnly) && sub5ParamFile.open(QIODevice::ReadOnly)) {
                QTextStream output(&denParmFile);
                QTextStream inputTail3(&sub3ParamFile);
                QTextStream inputTail3M(&sub3MParamFile);
@@ -1534,7 +1449,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
   }
 
   // xaxis and y axis format and precision for density plot
-  void HPDMToolsPage::correctParmsForScale(QString project){
+  void HPDMToolsPage::correctParmsForScale(QString project) {
 
       QString theHome = QDir::homePath() + "/" + project + "/";
 
@@ -1600,7 +1515,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
       cumParmFile.close();
   }
 
- double HPDMToolsPage::getFZMax(){
+ double HPDMToolsPage::getFZMax() {
      // read from f1.den to determine the max
      QDir dir(homeDir.absoluteFilePath(projectName));
      QFile fZFile(dir.absoluteFilePath(fZFileName));
@@ -1623,7 +1538,8 @@ void HPDMToolsPage::clearDeltaDataFile(){
       }
       return theMax;
 }
- void HPDMToolsPage::createCumParameters( QString project ){
+
+ void HPDMToolsPage::createCumParameters( QString project ) {
       QString theHome = QDir::homePath() + "/" + project + "/";
       QString theCumParmFileName = theHome + theCumParmFile;
       // create subtitle
@@ -1658,18 +1574,18 @@ void HPDMToolsPage::clearDeltaDataFile(){
   }
 
  // use xmgrace to generate a jpeg  and a ps file of the cumulative density plot
- void  HPDMToolsPage::generateCumPlot(){
+ void  HPDMToolsPage::generateCumPlot() {
      system("xmgrace -hardcopy -hdevice JPEG -autoscale xy -printfile outcum.jpeg -p cum.par cum.dat");
      system("xmgrace -hardcopy -hdevice PostScript -autoscale xy -printfile outcum.ps -p cum.par cum.dat");
  }
 
  // use xmgrace to generate a jpeg file  and a ps file of the density plot
- void  HPDMToolsPage::generateDenPlot(){
+ void  HPDMToolsPage::generateDenPlot() {
     system("xmgrace -hardcopy -hdevice JPEG -autoscale xy -printfile outden.jpeg -p pearson.par f1.den");
     system("xmgrace -hardcopy -hdevice PostScript -autoscale xy -printfile outden.ps -p pearson.par f1.den");
   }
 
- bool  HPDMToolsPage::copyToProject(QString DirName, QString FileName){
+ bool  HPDMToolsPage::copyToProject(QString DirName, QString FileName) {
 
      QDir dir(homeDir.absoluteFilePath(projectName));
      QFile tmpFile(dir.absoluteFilePath(FileName));
@@ -1691,7 +1607,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
      return len;
  }
 
- void HPDMToolsPage:: prepareMoments(){
+ void HPDMToolsPage:: prepareMoments() {
 
      QDir dir(homeDir.absoluteFilePath(projectName));
 
@@ -1722,7 +1638,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
      }
  }
 
- bool HPDMToolsPage:: DeltaDataValidation(){
+ bool HPDMToolsPage:: DeltaDataValidation() {
      QMessageBox msgBox;
 
      QString theInfo1, theInfo2, theInfo3, theInfo4, theInfo5;
@@ -1765,68 +1681,16 @@ void HPDMToolsPage::clearDeltaDataFile(){
      return true;
  }
 
-/*
- bool HPDMToolsPage::FullDataSubValidation(){
-     int len;
-     if (setSubprogramName()){
-         theChoice = 0;
-         if (FullFormatRadioButton->isChecked())
-             FormatNumber = 1;
-         if (SimpleFormatRadioButton->isChecked())
-             FormatNumber = 2;
-         theOptString = QString::number(FormatNumber);
-         writeSingleLineFile(theOptDataFile, theOptString, projectName);  // for old project
-         writeSingleLineFile(theChoiceFile, QString::number(theChoice), projectName);
-         writeSingleLineFile(theSubprogramFile, SubprogramName, projectName);
-         len = compileSub();
-         if (len != 0){
-              // display error, and return to page
-                    QMessageBox msgBox;
-                    QString theErrors;
-          ////          QStringList theErrorsList;
-
-                    QFile inputFile("errorfile.txt");
-
-                    inputFile.open(QIODevice::ReadOnly);
-
-                    QTextStream in(&inputFile);
-
-                  //  theErrors = in.readAll();
-                    theErrors = tr(" The following syntax error was found: \n") +
-                            in.readAll();
-               //     theErrorsList = theErrors.split("\n");
-
-             //       theErrorsList[0] = tr(" The following syntax error was found: \n");
-             ////       if (theErrorsList.size() > 2)
-             ////       {
-             ////           theErrors = theErrorsList[0] + theErrorsList[1] + "\n" + theErrorsList[2];
-             ////       }
-              ////      else { theErrors = tr("  An unknown syntax error was found \n" );}
-                    msgBox.setIcon(QMessageBox::Critical);
-
-                    msgBox.setText(theErrors);
-                    msgBox.setStandardButtons(QMessageBox::Ok);
-                    msgBox.setDefaultButton(QMessageBox::Ok);
-                    msgBox.exec();
-                    return false;
-         }
-     }  else {
-         return false;
-     }
-     return true;
- }
-*/
 
  int   HPDMToolsPage::executeProg(QString theProg) {  // to execute a Fortran program
      QString aCommand;
-     int len;
 
      QByteArray ba;
      const char * str;
      char command[256];
 
      QString thePath = QDir::homePath() + "/" + projectName + "/";
-     len = QDir::setCurrent(thePath);
+     QDir::setCurrent(thePath);
 
      QString aName = homeDir.absoluteFilePath(projectName);
 
@@ -1844,7 +1708,7 @@ void HPDMToolsPage::clearDeltaDataFile(){
 
        aLine = cdCmd + "\n";
        output << aLine;
-
+       // for intel compiler
        aLine = "source /opt/intel/bin/compilervars.sh intel64 \n";
        output << aLine;
        aLine = theProg + "\n";
@@ -1855,17 +1719,16 @@ void HPDMToolsPage::clearDeltaDataFile(){
      aCommand = "/bin/chmod 777 tempscript.sh";
      ba = aCommand.toLatin1();
      str = ba.data();
-  //   len = strlen(str);
+
      sprintf(command, "%s", str);
-     len = system(command); // for chmod
+     system(command); // for chmod
 
      aCommand = aName +"/tempscript.sh";
      ba = aCommand.toLatin1();
      str = ba.data();
- //    len = strlen(str);
-     sprintf(command, "%s", str);
-     len = system(command); //for execution
-     len++;  // should do error check
 
-     return len;
+     sprintf(command, "%s", str);
+     system(command); //for execution
+
+     return 0;
  }
