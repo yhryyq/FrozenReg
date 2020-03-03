@@ -33,7 +33,7 @@ C       *                                                                       
 C       *                                                                       *
 C       *************************************************************************
       implicit double precision (A-H,O-Z)
-      DIMENSION Y(1),Z(1)
+      DIMENSION Y(10),Z(10)
       HT=H/3.d0
       IF(NDIM-5)7,8,1
 c     NDIM IS GREATER THAN 5. PREPARATIONS OF INTEGRATION LOOP
@@ -53,6 +53,12 @@ c     NDIM IS GREATER THAN 5. PREPARATIONS OF INTEGRATION LOOP
       Z(2)=SUM2-HT*(Y(2)+AUX+Y(4))
       Z(3)=SUM1
       Z(4)=SUM2
+c     Fix the first points if small
+      DO 33 J=2,4,1
+      if (Z(2) < 1.0d-100) then
+          Z(2) = 0.0d0
+      endif
+33    continue
       IF(NDIM-6)5,5,2
 c     INTEGRATION LOOP
     2 DO 4 I=7,NDIM,2
