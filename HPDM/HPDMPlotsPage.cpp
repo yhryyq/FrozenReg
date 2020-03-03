@@ -730,10 +730,15 @@ void HPDMPlotsPage::prepareHeader(){
                     + "              zmax = " + zMax ;
         lines7 = "<p align=\"left\" style=\" font-size:9pt;\">" +
                     lines7 + "</p>";
-        lines9 =  "                  beta1 = " + numbers[11] +
-                    + "            (beta2 = kurtosis)" ;
-        lines9 = "<p align=\"left\" style=\" font-size:9pt;\">" +
-                    lines9 + "</p>";
+        if (numbers.count() > 11){
+            lines9 =  "                  beta1 = " + numbers[11] +
+                        + "            (beta2 = kurtosis)" ;
+            lines9 = "<p align=\"left\" style=\" font-size:9pt;\">" +
+                        lines9 + "</p>";
+        } else {
+             lines9 = " ";
+        }
+
                     /*
 
     QString p12 = tr("<p> </p><p align=\"center\" style=\" font-size:11pt; \">Date: ") + theDateInfo.toString("ddd MMMM d, yyyy hh:mm:ss</p><p> </p>");
@@ -815,12 +820,14 @@ void HPDMPlotsPage::printBoth(QPrinter* thePrinter){
 }
 
 void HPDMPlotsPage::printDensity(QPrinter* thePrinter){
+    QString aName = thePrinter->printerName();
 
      unixPrint(thePrinter->printerName(), "outden.ps");
 
 }
 
 void HPDMPlotsPage::printCum(QPrinter* thePrinter){
+    QString aName = thePrinter->printerName();
 
      unixPrint(thePrinter->printerName(), "outcum.ps");
 
