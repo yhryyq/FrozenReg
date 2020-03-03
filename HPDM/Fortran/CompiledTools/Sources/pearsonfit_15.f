@@ -25,7 +25,7 @@ c
       real*8 m,m1,m2,kapa,sum,sum2,sum3,sum4,b0,b1,b2,beta2,a,a1,a2,
      1       tmp,tmp2,tmp3,tmp4,sumf,sum32,sum23,sum22,beta1,s2s4,zp,
      1       c0,c1,c2,deltz,zst,zz,pf,cf,ft,pi,
-     1       t0,t1,t2,wbeta1
+     1       t0,t1,t2,wbeta1,y0,sgn,expterm, aa, bb, cc, dd
       dimension f(5000),z(200000),pf(5000),cf(5000)
       dimension aa(5000),bb(5000),cc(5000),dd(5000)
       pi=3.141592653589793
@@ -201,7 +201,12 @@ c$$$$$$$$$$$$$$$$$$$$$$
 c$ compute normal fit $
 c$ range = +- 4*sigma $
 c$$$$$$$$$$$$$$$$$$$$$$
-      pf(i)=c1*dexp(-0.5*((zz-sum)/sigma)**2)
+      expterm=-0.5*((zz-sum)/sigma)**2
+      if (expterm < -1023) then
+          pf(i)= 0.0d0
+      else
+          pf(i)=c1*dexp(-0.5*((zz-sum)/sigma)**2)
+      endif
       zz=zz+deltz
    81 continue
       go to 1000
@@ -247,7 +252,7 @@ c$$$$$$$$$$$$$$$
       c1=0.5*b1/b2
       c0=b0-0.5*c1*b1
 c      write(6,*) ' **************  TYPE IV Pearson fit  **************'
-      y0=1.
+       y0=1.0d0
       zz=-sum
       zst=-sum
       deltz=0.999*z(n)/(n3-1)
@@ -282,7 +287,7 @@ c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c$ For type I fit, if beta2 in the bound of type III, treating the fit as type III $
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
       if(ic.eq.1.and.beta2.ge.ckb2al) go to 3
-      y0=1.
+       y0=1.0d0
       zst=a1
       if(m1.lt.0.0) then
         zst=0.99*a1
@@ -308,7 +313,7 @@ c$$$$$$$$$$$$$$$
       a1 = dsqrt((2.0*sum2*beta2)/(3.0 - beta2))
       m  = (5.0*beta2 - 9.0)/(2.0*(3.0-beta2))
 c      write(6,*) ' **************  TYPE II Pearson fit  **************'
-      y0=1.
+      y0=1.0d0
       zst=-0.99*a1
       deltz=(1.98*a1)/(n3-1)
       zz = zst
@@ -334,7 +339,7 @@ c     b2=0.
       m=-(b0-a*b1)/(b1*b1)
       tmp=-b0/b1
 c      write(6,*) ' **************  TYPE III Pearson fit  **************'
-      y0=1.
+      y0=1.0d0
       if (b1 .gt. 0.) then
        zst=z(1)
        deltz=(tmp-0.0001+sum-zst)/(n3-1)
@@ -385,7 +390,7 @@ cc    sum2=(sum3**2/beta1)**0.333333
       c1=0.5*b1/b2
       c2=-(a-c1)/b2
 
-c      write(6,*) ' **************  TYPE V Pearson fit  **************'
+c     write(6,*) ' **************  TYPE V Pearson fit  **************'
       y0=1.0d0
       deltz=(z(n)-z(1))/(n3-1)
       zst=-0.99d0*c1
@@ -402,10 +407,10 @@ c      write(6,*) 'c2=',c2
 c      write(6,*) 't0=',t0
 c      write(6,*) 't1=',t1
 cc     write(6,*) 't2=',t2
-      sgn=1.
+      sgn=1.0d0
       if(c2.gt.0.0d0) then  
       zst=zst-(n3-1)*deltz
-      sgn=-1.
+      sgn=-1.0d0
       if((zst+sum).gt.z(1)) then
       zst=z(1)-sum
       deltz=(-0.99d0*c1-zst)/n3
@@ -417,7 +422,7 @@ c      write(6,*) 'deltz=',deltz
 c      write(6,*) 'zst=',zst
 c      write(6,*) 'sum2=',sum2
 c      write(6,*) 'sum3=',sum3
-c       write(6,*) 'sgn=',sgn
+
 cc      tmp3=(sgn*(zz+c1))**(sgn/b2)
 cc      tmp4=dexp(c2/(zz+c1))
 cc      tmp2=zz+(n3-1)*deltz
@@ -428,6 +433,7 @@ cc      tmp4=dexp(c2/(tmp2+c1))
 c$$$$$$$$$$$$$$$$$$$$$$
 c$ compute type V fit $
 c$$$$$$$$$$$$$$$$$$$$$$
+       y0=1.0d0
       call ftype5(y0,zp,a,b2,c1,sgn,pf(i))
       zz=zz+deltz
    51 continue
@@ -451,7 +457,7 @@ c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c$ If beta2 in the bound of type III, treating the fit as type III $
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
       if(beta2.le.ckb2au) go to 3
-      y0=1.
+       y0=1.0d0
       if((z(1)-sum-a1).lt.0.0) z(1)=1.01*(sum+a1)
       zst=z(1)-sum
       deltz=(0.99*z(n)-z(1))/(n3-1)
@@ -475,7 +481,7 @@ c type VII fit
       ic=7
       n5=n3
 c      write(6,*) ' **************  TYPE VII Pearson fit  **************'
-      y0=1.0
+      y0=1.0d0
       beta1=0.
       b1=0.
       a=0.
@@ -533,8 +539,14 @@ c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
       do 123 i=1,n5
 C Normalize the frequency & cum:
       pf(i)=pf(i)/cf(n5)
-      cf(i)=cf(i)/cf(n5)
+c      cf(i)=cf(i)/cf(n5)
       write(11,*) zz,pf(i)
+c     correct initial points
+      if ( i < 5 .AND. cf(i) < 1.0d-100 ) then
+           cf(i) = 0.0d0
+      else 
+           cf(i)=cf(i)/cf(n5) 
+      endif
       write(4,*) zz,cf(i)
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c$ write cumulative distribution file "cum.dat" $
@@ -568,7 +580,11 @@ C The 6 sigma equivalent maximum:
       if(imax.eq.1.and.imin.eq.1) go to 351
   321 continue
   351 continue
+      close(11)
+      close(4)
+      open(11,file='tmp.den') 
       rewind(11)
+      open(4,file='tmp.cum')
       rewind(4)
       do 124 k=1, n5
        read(11,*) aa(k),bb(k)
@@ -618,7 +634,7 @@ C Write out density & cum distribution files:
       close(7)
       close(4)
  2000 continue
-      stop
+c      stop
       end
       subroutine a1a2(b0,b1,b2,a1,a2)
 c$$$$$$$$$$$$$$$$$$$$
@@ -639,7 +655,7 @@ c$$$$$$$$$$$$$$$$$$$$
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c $ compute type I or II Pearson fit $
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-      real*8 m1,m2,a1,a2,z,y
+      real*8 m1,m2,a1,a2,z,y,y0
       y=y0*((z-a1)**m1*(a2-z)**m2)
       return
       end
@@ -647,7 +663,7 @@ c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c $ compute type II Pearson fit $
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-      real*8 m,a1,z,y
+      real*8 m,a1,z,y,y0
       y=y0*(a1**2 - z**2)**m
       return
       end
@@ -655,35 +671,53 @@ c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c $ compute type IV Pearson fit $
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-      real*8 z,c0,c1,a,b2,tmp1,tmp2,tmp3,tmp4,y
+      real*8 z,c0,c1,a,b2,tmp1,tmp2,tmp3,tmp4,y,y0
+      real*8 expterm
       tmp1=-c0-b2*(z+c1)**2
       tmp2=0.5/b2
       tmp4=dsqrt(c0/b2)
       tmp3=(a-c1)/(b2*tmp4)
-      y=y0*tmp1**tmp2*dexp(tmp3*datan((z+c1)/tmp4))
+      expterm=tmp3*datan((z+c1)/tmp4)
+      if (expterm < -1023) then
+          y= 0.0d0
+      else
+          y=y0*tmp1**tmp2*dexp(tmp3*datan((z+c1)/tmp4))
+      endif
       return
       end
       subroutine ftype3(y0,z,b0,b1,m,y)
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c $ compute type III Pearson fit $
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-      real*8 z,b0,b1,m,y
-      y=y0*(-b0-z*b1)**m*dexp(z/b1)
+      real*8 z,b0,b1,m,y,y0,expterm
+      expterm=z/b1
+      if (expterm < -1023) then
+          y= 0.0d0
+      else
+          y=y0*(-b0-z*b1)**m*dexp(z/b1)
+      endif
       return 
       end
       subroutine ftype5(y0,z,a,b2,c1,sgn,y)
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c $ compute type V Pearson fit $
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-      real*8 z,a,b2,c1,y
-      y=y0*(sgn*(z+c1))**(1.0/b2)*dexp(-(a-c1)/b2/(z+c1))
+      real*8 y0,z,a,b2,c1,sgn,y,expterm
+      expterm=-(a-c1)/b2/(z+c1)
+c       write(6,*) 'expterm = ', expterm
+
+      if (expterm < -1023) then
+          y= 0.0d0
+      else
+          y=y0*(sgn*(z+c1))**(1.0/b2)*dexp(-(a-c1)/b2/(z+c1))
+      endif
       return
       end
       subroutine ftype6(y0,z,a1,a2,m1,m2,y)
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c $ compute type VI Pearson fit $
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-      real*8 z,a1,a2,m1,m2,y
+      real*8 z,a1,a2,m1,m2,y,y0
       if(a2.lt.0.0d0)then
         y=y0*(z-a1)**m1*(z-a2)**m2
       else
@@ -695,7 +729,7 @@ c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 c $ compute type VII Pearson fit $
 c$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-      real*8 z,b0,b2,y
+      real*8 z,b0,b2,y,y0
       y=y0*(-b0-b2*z*z)**(0.5/b2)
       return
       end
