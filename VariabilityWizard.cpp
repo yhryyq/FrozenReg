@@ -510,6 +510,11 @@ bool VariabilityWizard::validateCurrentPage()
                     if (HPDVAResultsPagePtr->getTAVAExecuteButtonState() ){
                         return false;
                     }
+                    // if the print button is set and the validation is false, just return false to
+                    // stay on the results page
+                    if (HPDVAResultsPagePtr->getPrintButtonState() ){  // to stay on page when print to folder error
+                        return false;
+                    }
                     while( currentPage() != page( HPD_VA_RandomVariables_Page ) ) {
                            back();
                     }

@@ -84,7 +84,6 @@ void HPDVATAVAResultsPage::defineLayout() {
     theChoice   = QString(QChar::Nbsp) + QString(QChar::Nbsp)  + QString(QChar::Nbsp) + QString(QChar::Nbsp) +tr ("<font color = black size = 1 >    (  </font><font color=red size = 1 >CHOOSE View Plots </font><font color=black size = 1 >to see density plots  ) </font>");
 
     setTitle(theAnalysis + theResults + theScroll + theChoice);
- //   setMinimumSize(1200, 600);
 
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
@@ -231,9 +230,9 @@ void HPDVATAVAResultsPage::fillButtonOptions() {
 
    FileName->setStyleSheet("background-color: rgb(0, 255, 255); color: rgb(255,0, 0)");
 
-   DeleteRadioButton      = new QRadioButton(tr("Delete Run    "));
-   DeleteRadioButton->setAutoFillBackground(true);
-   DeleteRadioButton->setStyleSheet("background-color: rgb(255, 255, 255); color: rgb(255,0, 0)");
+ //  DeleteRadioButton      = new QRadioButton(tr("Delete Run    "));
+ //  DeleteRadioButton->setAutoFillBackground(true);
+ //  DeleteRadioButton->setStyleSheet("background-color: rgb(255, 255, 255); color: rgb(255,0, 0)");
 
    DeleteAllRadioButton      = new QRadioButton(tr("Delete All Runs "));
    DeleteAllRadioButton->setAutoFillBackground(true);
@@ -289,8 +288,8 @@ void HPDVATAVAResultsPage::fillButtonOptions() {
    aLabel->setFlags(Qt::NoItemFlags);
    buttonOptionsTable->setItem(0,6, aLabel);  // row 0, col 5
 
-   buttonOptionsTable->setCellWidget(0,2, DeleteRadioButton); // row 0, col 1
-   buttonOptionsTable->setCellWidget(1,2, DeleteAllRadioButton); // row 1, col 1
+ //  buttonOptionsTable->setCellWidget(0,2, DeleteRadioButton); // row 0, col 1
+   buttonOptionsTable->setCellWidget(0,2, DeleteAllRadioButton); // row 0, col 1
    buttonOptionsTable->setCellWidget(0,4, ViewPlotsRadioButton);  // row 0, col 3
 
    buttonOptionsTable->setCellWidget(3,6, PrintToFileRadioButton);     // row 1, col 5
@@ -436,27 +435,6 @@ bool HPDVATAVAResultsPage::validatePage() {
 
     QDir::setCurrent(aName);
 
-    if (DeleteRadioButton->isChecked()){
-        DeleteRadioButton->setAutoExclusive(false);
-        DeleteRadioButton->setChecked(false);
-        DeleteRadioButton->setAutoExclusive(true);
-
-        if (deleteOneRun()) {
-            return true;
-              // return false;  // go back to edit page if
-                              // at least one run left
-        } else {
-               // if project no longer exists because deletion
-               // of the only run occurred, start over
-               if (dir.exists()){
-                   return false;
-               } else {
-                   exit(1000);
-            //       return true;  // start new project
-               }
-           }
-       }
-
        if (DeleteAllRadioButton->isChecked()){
 
             deleteAllFiles();
@@ -490,7 +468,11 @@ bool HPDVATAVAResultsPage::validatePage() {
               fileSelected = true;
               theSelectedFile = buttonOptionsTable->item(FileNameRow,FileNameColumn)->text();
               if (theSelectedFile != "< ENTER the Folder Name >"){
-                  PrintToFileSelected();
+                  // check that the file name does not already exist
+                  // if not existing, create the folder for the new printout
+                  if (!testReportExists()){
+                      return false;
+                  }
               } else {
                   QMessageBox::warning(this, "", "Please enter a Folder Name !");
                   return false;
@@ -574,24 +556,6 @@ bool HPDVATAVAResultsPage::deleteOneRun() {
 
     }  // end else
     return true;
-}
-
-// Deletes a project -- the directory and all files in the directory
-void HPDVATAVAResultsPage::deleteAllFiles() {
-
-    QDir dir(homeDir.absoluteFilePath(projectName));
-    QFileInfoList list = dir.entryInfoList();
-    QFileInfo fileInfo;
-    QString fileName;
-    for (int i = 0; i < list.size(); ++i) {
-         fileInfo = list.at(i);
-         fileName = fileInfo.fileName();
-          QFile::remove(fileInfo.filePath());
-    }
-    dir.rmdir(dir.absolutePath());
-
-    // otherwise message to user that no project selected?
-    // update the project display
 }
 
 bool HPDVATAVAResultsPage::isFixedPitch(const QFont & font) {
@@ -957,4 +921,70 @@ void HPDVATAVAResultsPage::readNumberVariables() {
       }
       varFile.close();
    }
+}
+
+bool HPDVATAVAResultsPage::testReportExists(){
+    // check if folder for the report files in HPDReports
+    // if directory exists, return false
+    // if directory does not exist create it and return true
+    QString myPath = QDir::homePath() + "/HPDReports/" + theSelectedFile;
+    QString errorText = " Name exists already \n Must give another name.";
+    QString userPath = "Home/HPDReports" ;
+    QFile testFile(myPath);
+    bool returnValue = false;
+    if (testFile.exists()){
+        // do not create folder, send message to user
+        QMessageBox msgBox;
+
+       msgBox.setText(errorText);
+       msgBox.setStandardButtons( QMessageBox::Ok );
+
+       msgBox.exec();
+       returnValue = false;
+    } else {
+       // make a folder for the report files in HPDReports and generate the report
+       returnValue = true;
+       PrintToFileSelected();
+    }
+    return returnValue;
+}
+
+// Deletes a project -- the directory and all files in the directory
+void  HPDVATAVAResultsPage::deleteAllFiles() {
+    if (projectName != nullptr){
+        QDir dir(homeDir.absoluteFilePath(projectName));
+        QDir DENdir(homeDir.absoluteFilePath("DEN"));
+        QDir FCNdir(homeDir.absoluteFilePath("FCN"));
+
+        // files in DEN directory with the currentProjectName.run or currentProjectNameHist.run
+        // ending in .den or .DENA
+        deleteCategory(DENdir, projectName +  ".run", ".den");
+        deleteCategory(DENdir, projectName +  ".run", ".DENA");
+
+        // Delete files in project, then project directory
+
+        deleteCategory(dir,"","");
+
+        dir.rmdir(dir.absolutePath());
+    }
+    // otherwise message to user that no project selected?
+    // update the project display
+}
+
+// Deletes project files in specified directory with names beginning with
+// the string in aStart and ending with the string in anEnd
+void  HPDVATAVAResultsPage::deleteCategory(QDir aDir, QString aStart, QString anEnd) {
+
+        QFileInfoList list = aDir.entryInfoList();
+        QFileInfo fileInfo;
+        QString fileName;
+        for (int i = 0; i < list.size(); ++i) {
+             fileInfo = list.at(i);
+             fileName = fileInfo.fileName();
+             if (aStart == ""  && anEnd == ""){
+                 QFile::remove(fileInfo.filePath());
+             } else if (fileName.startsWith(aStart) && fileName.endsWith(anEnd)){
+                 QFile::remove(fileInfo.filePath());
+             }
+        }
 }

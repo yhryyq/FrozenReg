@@ -356,33 +356,33 @@ void  HPDOWResults::printReport(){
           break;
       case 1:  //the whole thing
 
-      printerCommand = "lp -d" + printerName +  " print1.pdf";
+      printerCommand = "lp -o fit-to-page -d" + printerName +  " print1.pdf";
       ba = printerCommand.toLatin1();
       str = ba.data();
       sprintf(command, "%s", str);
       system(command);  //
-      printerCommand = "lp -d" + printerName +  " print2.pdf";
+      printerCommand = "lp -o fit-to-page -d" + printerName +  " print2.pdf";
       ba = printerCommand.toLatin1();
       str = ba.data();
       sprintf(command, "%s", str);
       system(command);  //
 
       if (page3 != ""){
-          printerCommand = "lp -d" + printerName +  " print3.pdf";
+          printerCommand = "lp -o fit-to-page -d" + printerName +  " print3.pdf";
           ba = printerCommand.toLatin1();
           str = ba.data();
           sprintf(command, "%s", str);
           system(command);  //
       }
       if (page4 != ""){
-          printerCommand = "lp -d" + printerName +  " print4.pdf";
+          printerCommand = "lp -o fit-to-page -d" + printerName +  " print4.pdf";
           ba = printerCommand.toLatin1();
           str = ba.data();
           sprintf(command, "%s", str);
           system(command);  //
       }
 
-      printerCommand = "lp -d" + printerName  + " -o fit-to-page" + " myoptplot.ps";
+      printerCommand = "lp -o fit-to-page -d" + printerName  + " -o fit-to-page" + " myoptplot.ps";
       ba = printerCommand.toLatin1();
       str = ba.data();
       sprintf(command, "%s", str);
@@ -400,25 +400,25 @@ void  HPDOWResults::printReport(){
       case 3:  //17x17 report
 
       // no 17x17 report for now
-          printerCommand = "lp -d" + printerName  + " print1.pdf";
+          printerCommand = "lp -o fit-to-page -d" + printerName  + " print1.pdf";
           ba = printerCommand.toLatin1();
           str = ba.data();
           sprintf(command, "%s", str);
           system(command);
-          printerCommand = "lp -d" + printerName  + " print2.pdf";
+          printerCommand = "lp -o fit-to-page -d" + printerName  + " print2.pdf";
           ba = printerCommand.toLatin1();
           str = ba.data();
           sprintf(command, "%s", str);
           system(command);
           if (page3 != ""){
-              printerCommand = "lp -d" + printerName  + " print3.pdf";
+              printerCommand = "lp -o fit-to-page -d" + printerName  + " print3.pdf";
               ba = printerCommand.toLatin1();
               str = ba.data();
               sprintf(command, "%s", str);
               system(command);
           }
           if (page4 != ""){
-              printerCommand = "lp -d" + printerName  + " print4.pdf";
+              printerCommand = "lp -o fit-to-page -d" + printerName  + " print4.pdf";
               ba = printerCommand.toLatin1();
               str = ba.data();
               sprintf(command, "%s", str);
@@ -431,7 +431,7 @@ void  HPDOWResults::printReport(){
       break;
       case 4:  //OW Plot
 
-          printerCommand = "lp -d" + printerName + " -o fit-to-page" + " myoptplot.ps";
+          printerCommand = "lp -o fit-to-page -d" + printerName + " -o fit-to-page" + " myoptplot.ps";
           ba = printerCommand.toLatin1();
           str = ba.data();
           sprintf(command, "%s", str);

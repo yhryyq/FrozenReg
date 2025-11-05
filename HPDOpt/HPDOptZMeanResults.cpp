@@ -1243,12 +1243,12 @@ void HPDOptZMeanResults::printReport() {
     someResults2->setDocumentMargin(15.0/PT_MM);
     someResults2->print(thePrinter);
 
-    printerCommand = "lp -d" + printerName + printerOptions + "print0.pdf";
+    printerCommand = "lp -o fit-to-page -d" + printerName + printerOptions + "print0.pdf";
     ba = printerCommand.toLatin1();
     str = ba.data();
     sprintf(command, "%s", str);
     system(command);  //
-    printerCommand = "lp -d" + printerName + printerOptions + "print1.pdf";
+    printerCommand = "lp -o fit-to-page -d" + printerName + printerOptions + "print1.pdf";
     ba = printerCommand.toLatin1();
     str = ba.data();
     sprintf(command, "%s", str);

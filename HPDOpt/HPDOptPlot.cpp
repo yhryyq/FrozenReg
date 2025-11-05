@@ -412,7 +412,11 @@ bool HPDOptPlot::validatePage() {
         fileSelected = true;
         theSelectedFile = buttonOptionsTable->item(FileNameRow,FileNameColumn)->text();
         if ( theSelectedFile != "< ENTER the Folder Name >" ){
-             PrintToFileSelected();
+            // check that the file name does not already exist
+            // if not existing, create the folder for the new printout
+            if (!testReportExists()){
+                return false;
+            }
         } else {
              QMessageBox::warning(this, "", "Please enter a Folder Name !");
              return false;
@@ -1039,16 +1043,16 @@ void  HPDOptPlot::printButtonClicked() {
     int j1;
     bool page1Avail;
     QString printerCommand;
-    char command[300];
+   // char command[300];
 
     QString addedCommentFF =
             "   All ordered solutions are stored in the file named \"tsub8s.ans.run" + theRunNumber + "\"";
     QString addedCommentCC =
             "\n   All ordered solutions are stored in the file named \"tsub8sx.ans.run" + theRunNumber  + "\"";
 
-    QByteArray ba;
+   // QByteArray ba;
 
-    const char * str;
+  //  const char * str;
 
     len = 0;
    // QString printerOptions = " -o page-left=0 -o page-right=0 -o page-top=0 -o page-bottom=0 -o PrintoutMode=Draft -o InputSlot=Default -o PageSize=Letter -o PageRegion=Letter -o Duplex=None -o Quality=FromPrintoutMode  ";
@@ -1218,101 +1222,46 @@ void  HPDOptPlot::printButtonClicked() {
    someResults3->print(thePrinter);
 
 
-   if (fileSelected) printState = 0;
+   if ( fileSelected ) printState = 0;
    switch (printState) {
-      case 0:  // do not print anything // for file selecte
+      case 0:  // do not print anything // for file selected
           copyFiles();
           break;
       case 1:  //the whole thing
       {
-     printerCommand = "lp -d" + printerName +   " print0.pdf";
- //     printerCommand = "lpr -P" + printerName + printerOptions + "print0.pdf";
-      ba = printerCommand.toLatin1();
-      str = ba.data();
-      sprintf(command, "%s", str);
-      len = system(command);    // original variables and z
+        unixPrint( printerName, "print0.pdf");
 
-      if (page1Avail){
-          printerCommand = "lp -d" + printerName   + " print1.pdf";
-   //         printerCommand = "lpr -P" + printerName + printerOptions + "print1.pdf";
-          ba = printerCommand.toLatin1();
-          str = ba.data();
-          sprintf(command, "%s", str);
-          len = system(command);  //
-      }
-      printerCommand = "lp -d" + printerName  + " print3A.pdf";
+        if (page1Avail){
+          unixPrint( printerName, "print1.pdf");
+         }
+         unixPrint( printerName, "print3A.pdf" );
 
-       ba = printerCommand.toLatin1();
-       str = ba.data();
-       sprintf(command, "%s", str);
-       len = system(command);  //
-
-       printerCommand = "lp -d" + printerName  + " print3B.pdf";
-
-        ba = printerCommand.toLatin1();
-        str = ba.data();
-        sprintf(command, "%s", str);
-        len = system(command);  //
+         unixPrint( printerName, "print3B.pdf" );
 
         // no more page4
-       printerCommand = "lp -d" + printerName  + " myoptplot.ps";
+        unixPrint( printerName, "myoptplot.ps");
 
- //      printerCommand = "lpr -P" + printerName  + " myoptplot.ps";
-       ba = printerCommand.toLatin1();
-       str = ba.data();
-       sprintf(command, "%s", str);
-       len = system(command);  //
        if (spreadCondition){
-           printerCommand = "lp -d" + printerName  + " myoptspread.ps";
-
-      //     printerCommand = "lpr -P" + printerName  + " myoptspread.ps";
-           ba = printerCommand.toLatin1();
-           str = ba.data();
-           sprintf(command, "%s", str);
-           len = system(command);  //
+           unixPrint( printerName, "myoptspread.ps");
        }
 
      // add error message if does not exist?
-       printerCommand = "lp -d" + printerName  + " zPlot.ps";
+       unixPrint( printerName, "zPlot.ps");
 
-  //    printerCommand = "lpr -P" + printerName  + " zPlot.ps";
-      ba = printerCommand.toLatin1();
-      str = ba.data();
-      sprintf(command, "%s", str);
-      len = system(command);  //
       }
       break;
       case 2:  //the analysis report
       {
-    ////      printerCommand = "lpr -P" + printerName + printerOptions + "print0.pdf";
-    ////      ba = printerCommand.toLatin1();
-   ////       str = ba.data();
-    ////      sprintf(command, "%s", str);
-   ////       system(command);  // original results
           if (page1Avail){
-           printerCommand = "lp -d" + printerName +" print1.pdf";
-           ba = printerCommand.toLatin1();
-           str = ba.data();
-           sprintf(command, "%s", str);
-           len = system(command);
+              unixPrint( printerName, "print1.pdf");
            }
       }
       break;
       case 3:  //17x17 report
       {
-         printerCommand = "lp -d" + printerName  + " print3A.pdf";
+         unixPrint( printerName, "print3A.pdf" );
 
-        ba = printerCommand.toLatin1();
-        str = ba.data();
-        sprintf(command, "%s", str);
-        len = system(command);  //
-
-        printerCommand = "lp -d" + printerName  + " print3B.pdf";
-
-         ba = printerCommand.toLatin1();
-         str = ba.data();
-         sprintf(command, "%s", str);
-         len = system(command);  //
+         unixPrint( printerName, "print3B.pdf" );
 
 // no longer printing page 4
       }
@@ -1320,18 +1269,9 @@ void  HPDOptPlot::printButtonClicked() {
       case 4:  //OW Plot
       {
 
-          printerCommand = "lp -d" + printerName  + " myoptplot.ps";
-          ba = printerCommand.toLatin1();
-          str = ba.data();
-          sprintf(command, "%s", str);
-          len = system(command);  //
+       unixPrint( printerName, "myoptplot.ps");
           if (spreadCondition){
-           //   system("lp myoptspread.ps");
-              printerCommand = "lp -d" + printerName  + " myoptspread.ps";
-              ba = printerCommand.toLatin1();
-              str = ba.data();
-              sprintf(command, "%s", str);
-              len = system(command);  //
+              unixPrint( printerName, "myoptspread.ps");
           }
 
       }
@@ -1339,23 +1279,14 @@ void  HPDOptPlot::printButtonClicked() {
 
       case 5:  // zplot
       {
-          printerCommand = "lp -d" + printerName  + " zPlot.ps";
-          ba = printerCommand.toLatin1();
-          str = ba.data();
-          sprintf(command, "%s", str);
-          len = system(command);
+       unixPrint( printerName, "zPlot.ps");
+
       }
       break;
 
-
     case 7: //Cover Page
    {
-       printerCommand = "lp -d" + printerName +   " print0.pdf";
-
-       ba = printerCommand.toLatin1();
-       str = ba.data();
-       sprintf(command, "%s", str);
-       len = system(command);    // original variables and z
+               unixPrint( printerName, "print0.pdf");  // original variables and z
    }
    break;
   }
@@ -2092,14 +2023,12 @@ void HPDOptPlot::copySelectedFile( QString oldFileName, QString newFileName ) {
 
     QFile aFile( dir.absoluteFilePath( oldFileName ) );
     QFile bFile( bDir.absoluteFilePath( newFileName ) );
-    int len = 0;;
 
     t = bFile.fileName();
     if ( aFile.exists() ){
        if (bFile.exists() ) bFile.remove();
-       len = aFile.copy( bFile.fileName() );
+       aFile.copy( bFile.fileName() );
     }
-    len++;  // to remove compiler warning, should do error check
 }
 
 QString HPDOptPlot::pageSplit( QString thePage, QString searchString,int number ){
@@ -2158,3 +2087,80 @@ void  HPDOptPlot::setRunNumber() {
     //  rewrite the file with the count of runs
     HPDOptToolsPagePtr->writeSingleLineFile(theRunFile, QString::number(theCount), projectName);
 }
+
+bool HPDOptPlot::testReportExists(){
+    // check if folder for the report files in HPDReports
+    // if directory exists, return false
+    // if directory does not exist create it and return true
+    QString myPath = QDir::homePath() + "/HPDReports/" + theSelectedFile;
+    QString errorText = " Name exists already \n Must give another name.";
+    QString userPath = "Home/HPDReports" ;
+    QFile testFile(myPath);
+    bool returnValue = false;
+    if (testFile.exists()){
+        // do not create folder, send message to user
+        QMessageBox msgBox;
+
+       msgBox.setText(errorText);
+       msgBox.setStandardButtons( QMessageBox::Ok );
+
+       msgBox.exec();
+       returnValue = false;
+    } else {
+       // make a folder for the report files in HPDReports and generate the report
+       returnValue = true;
+       PrintToFileSelected();
+    }
+    return returnValue;
+}
+
+void HPDOptPlot::unixPrint( QString aPrinterName, QString aName ){
+// print the file named in aName to named printer
+
+    QString aCommand;
+    char command[256];
+
+    QByteArray ba;
+    const char * str;
+
+    QString theName = homeDir.absoluteFilePath(projectName);
+    QDir::setCurrent(theName);
+    QString cdCmd = "cd " + theName;
+    QString theScriptName = "tempscript.sh";
+
+    QFile scriptFile(theScriptName);
+    QString aLine;
+    QString theCommand;
+
+    if (scriptFile.open(QIODevice::WriteOnly)) {
+      QTextStream output(&scriptFile);
+
+      theCommand =  "#! /bin/tcsh ";
+      aLine = theCommand + "\n";
+      output<< aLine;
+
+      aLine = cdCmd + "\n";
+
+      output << aLine;
+
+      aLine = "lp -o fit-to-page -d " +aPrinterName + " " + aName + "\n";
+      output << aLine;
+
+      scriptFile.close();
+    }
+
+    aCommand = "/bin/chmod 777 " + theScriptName;
+    ba = aCommand.toLatin1();
+    str = ba.data();
+
+    sprintf(command, "%s", str);
+
+    system(command);
+    aCommand = theName +"/tempscript.sh";
+    ba = aCommand.toLatin1();
+    str = ba.data();
+
+    sprintf(command, "%s", str);
+    system(command);
+}
+

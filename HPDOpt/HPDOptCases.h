@@ -17,6 +17,7 @@ public:
 
     QString getNumberText(){ return numberOfCasesText; }
     bool    getEditTargetState();
+    QString nullableGetCasesText(int i, int j);
     QString getCasesText();
     QString getzTargetRange();
     QString getDesignRegionParameters();

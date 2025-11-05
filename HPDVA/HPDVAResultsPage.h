@@ -35,6 +35,7 @@ public:
     QTextEdit *getAnalysisResults(){ return AnalysisResults; }
     QString getProjectName(){return projectName;}
     QString getMMTOption(){return theMMTOption;}
+    bool    getPrintButtonState(){return PrintToFileRadioButton->isChecked();}
     bool    getTAVAExecuteButtonState() { return ExecuteHighContributionsRadioButton->isChecked(); }
     QString getTAVAProjectName()  { return TAVAProjectName; }
     bool    getAllNormal(){ return allNormal; }
@@ -87,6 +88,7 @@ private:
      QString SensitOption;  // 1 for Full
                             // 2 for Simple - refers to zdata format
      // Information to the user
+     bool testReportExists();  //Test for HPDReport exists, creates new folder if successful
      void writeSingleLineFile(QString fileName, QString theData, QString project);
      void saveRunNumber();
      void createProjectInfoTable();
@@ -103,7 +105,7 @@ private:
      void createPrintArea();
      bool myPrintDialog();  // standard dialog
      bool defaultPrintDialog();  // options to print dialog
- //    void unixPrint(QString aPrinterName, QString printerOptions, QString aName);
+     void unixPrint(QString aPrinterName, QString aName);
 
      void displayResults();
      QString printToDate();
@@ -112,6 +114,7 @@ private:
      // Delete project or run
      bool deleteOneRun();
      void deleteAllFiles();
+     void deleteCategory(QDir aDir, QString aStart, QString anEnd) ;
      QString readRunNumber();
      void reinitialize();
      void readRunList();

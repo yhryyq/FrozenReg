@@ -76,7 +76,6 @@ void HPDVAOldProjectPage::defineLayout() {
 
     setLayout(layout);
     setTitle(tr("HPD_VA Old Project"));
-//    setMinimumSize(1200, 600);
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
 }
@@ -366,19 +365,46 @@ void  HPDVAOldProjectPage::rowSelected(const QModelIndex &theIndex) {
 // Deletes a project -- the directory and all files in the directory
 void HPDVAOldProjectPage::deleteAllFiles() {
     if (currentProjectName != nullptr){
-    QDir dir(homeDir.absoluteFilePath(currentProjectName));
-    QFileInfoList list = dir.entryInfoList();
-    QFileInfo fileInfo;
-    QString fileName;
-    for (int i = 0; i < list.size(); ++i) {
-         fileInfo = list.at(i);
-         fileName = fileInfo.fileName();
-          QFile::remove(fileInfo.filePath());
-    }
-    dir.rmdir(dir.absolutePath());
+        QDir dir(homeDir.absoluteFilePath(currentProjectName));
+        QDir DENdir(homeDir.absoluteFilePath("DEN"));
+        QDir FCNdir(homeDir.absoluteFilePath("FCN"));
+
+        // files in DEN directory with the currentProjectName.run or currentProjectNameHist.run
+        // ending in .den or .DENA
+        deleteCategory(DENdir, currentProjectName +  ".run", ".den");
+        deleteCategory(DENdir, currentProjectName +  ".run", ".DENA");
+        deleteCategory(DENdir, currentProjectName +  "Hist.run", ".den");
+       // files in FCN directory with the currentProjectName.run  at the start and
+       // ending in .txt
+       deleteCategory(FCNdir, currentProjectName + ".run",".txt" );
+
+        // Delete files in project, then project directory
+
+        deleteCategory(dir,"","");
+
+        dir.rmdir(dir.absolutePath());
     }
     // otherwise message to user that no project selected?
     // update the project display
+}
+
+// Deletes project files in specified directory with names beginning with
+// the string in aStart and ending with the string in anEnd
+void HPDVAOldProjectPage::deleteCategory(QDir aDir, QString aStart, QString anEnd) {
+
+        QFileInfoList list = aDir.entryInfoList();
+        QFileInfo fileInfo;
+        QString fileName;
+        for (int i = 0; i < list.size(); ++i) {
+             fileInfo = list.at(i);
+             fileName = fileInfo.fileName();
+             if (aStart == ""  && anEnd == ""){
+                 QFile::remove(fileInfo.filePath());
+             } else if (fileName.startsWith(aStart) && fileName.endsWith(anEnd)){
+                 QFile::remove(fileInfo.filePath());
+             }
+
+        }
 }
 
 void HPDVAOldProjectPage::on_sectionClicked(int theCol) {

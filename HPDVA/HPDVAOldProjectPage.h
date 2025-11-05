@@ -85,6 +85,9 @@ private:
 
      // Delete the selected project
      void deleteAllFiles();
+     // Deletes all files in the directory aDir, for files whose names start with
+     // aStart and end with anEnd
+     void deleteCategory(QDir aDir, QString aStart, QString anEnd);
 
      void defineLayout();
      QString toolSense; // for high contributor test

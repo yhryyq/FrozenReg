@@ -74,6 +74,7 @@ private:
      // Delete project or run
      bool deleteOneRun();
      void deleteAllFiles();
+     void deleteCategory(QDir aDir, QString aStart, QString anEnd);
      void reinitialize();
      void readRunList();
      void resetRuns();
@@ -90,7 +91,8 @@ private:
      bool  isFixedPitch(const QFont & font);
      QFont getMonospaceFont();
      QString getVariableNames();
-
+     bool testReportExists();
+  //   void unixPrint(QString aPrinterName, QString aName);
      bool    fileSelected;
      QString theSelectedFile;  // for print to file
 

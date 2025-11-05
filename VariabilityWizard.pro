@@ -1,3 +1,7 @@
+
+CONFIG += -static
+QMAKE_LFLAGS += -static-libgcc -static-libstdc++
+
 QT += widgets
 QT += printsupport
 INCLUDE += /usr/include

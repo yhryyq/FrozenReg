@@ -1,4 +1,4 @@
-// copyright 2018 Variability Associates
+// copyright 2020 Variability Associates
 
 #include "VariabilityWizard.h"
 #include "HPDOpt/HPDOptPrinterDialog.h"
@@ -21,8 +21,7 @@ extern HPDOptPlotSetup      *HPDOptPlotSetupPtr;
 extern HPDOptPlot           *HPDOptPlotPtr;
 extern HPDOptZMeanResults   *HPDOptZMeanResultsPtr;
 
-HPDOptPrinterDialog::HPDOptPrinterDialog(QWidget *)
-{
+HPDOptPrinterDialog::HPDOptPrinterDialog(QWidget *) {
     FullReportButton      = new QRadioButton("Whole Report");
     CoverPageButton       = new QRadioButton("Cover Page");
     AnalysisReportButton  = new QRadioButton("Analysis Report");
@@ -51,12 +50,12 @@ HPDOptPrinterDialog::HPDOptPrinterDialog(QWidget *)
     setLayout(layout);
 }
 
-void HPDOptPrinterDialog::accept(){
+void HPDOptPrinterDialog::accept() {
 
     done(QDialog::Accepted);
 }
 
-void HPDOptPrinterDialog::reject(){
+void HPDOptPrinterDialog::reject() {
 
     QDialog::done(QDialog::Rejected);
 
@@ -86,7 +85,5 @@ void HPDOptPrinterDialog::done( int r ) {
          return;
      } else {
           return;  // just return for now
-
      }
  }
-

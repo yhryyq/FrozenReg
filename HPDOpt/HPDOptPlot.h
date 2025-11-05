@@ -83,6 +83,8 @@ private:
     QStringList theDesignVariableHighs;
     QStringList theDesignVariableTypes;
     QStringList theDesignVariableNumbers;
+    void unixPrint( QString aPrinterName, QString aName );
+    bool testReportExists();
     void copyFiles();
     void copySelectedFile(QString oldFileName, QString newFileName);
     void resetButtons();

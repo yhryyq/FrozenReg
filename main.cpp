@@ -165,6 +165,7 @@ int main(int argc, char *argv[])
 
 /*
     // Display splash screen
+
     QPixmap pixmap(":/images/tallHalfDome.png","PNG");
     QSplashScreen splash(pixmap);
     splash.show();

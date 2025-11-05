@@ -1,4 +1,4 @@
-// copyright 2019 Variability Associates
+// copyright 2020 Variability Associates
 
 #include "VariabilityWizard.h"
 #include "HPDVA/HPDVAPrinterDialog.h"
@@ -16,8 +16,7 @@ extern HPDVATAVAResultsPage *HPDVATAVAResultsPagePtr;
 extern HPDVAResultsPage     *HPDVAResultsPagePtr;
 extern HPDVAToolsPage       *HPDVAToolsPagePtr;
 
-HPDVAPrinterDialog::HPDVAPrinterDialog(QWidget *,QString mode,bool fileSelected, QPrinter* aPrinter)
-{
+HPDVAPrinterDialog::HPDVAPrinterDialog( QWidget *,QString mode,bool fileSelected, QPrinter* aPrinter ) {
     myMode = mode;
     homeDir = QDir::homePath();
     mySelect = fileSelected;
@@ -75,7 +74,8 @@ HPDVAPrinterDialog::HPDVAPrinterDialog(QWidget *,QString mode,bool fileSelected,
     if (projectType == "MMT"){
         mmtOption = HPDVAResultsPagePtr->getMMTOption();
     }
-    if ( !mySelect && ( !(projectType == "MMT" && mmtOption == "2") && projectType != "Sensit" && projectType != "Linz"  && projectType != "Linear" )){
+    if ( !mySelect && ( !(projectType == "MMT" && mmtOption == "2") && projectType != "Sensit" && projectType != "Linz"  && projectType != "Linear" &&
+                        projectType != "FRate" && projectType != "FRate-2" )){
        layout->addWidget(FullReportButton,0,0, Qt::AlignLeft);
        layout->addWidget(CoverReportButton,1,0, Qt::AlignLeft);
        layout->addWidget(CAButton,2,0, Qt::AlignLeft);
@@ -122,11 +122,11 @@ void HPDVAPrinterDialog::reject(){
  //   QDialog::accept();
 }
 
-
 void HPDVAPrinterDialog::done(int r)
  {
     QString theProject;
     QString mmtOption;
+    QString command;
     if(QDialog::Accepted == r) // ok was pressed
     {
         if(dataIsValid()) // validate the data
@@ -161,7 +161,9 @@ void HPDVAPrinterDialog::done(int r)
                QPrinterInfo myPrinterInfo = QPrinterInfo::defaultPrinter();
 
                myPrinterInfo.QPrinterInfo::state();
-               unixPrint(thePrinterName, "5_Results.pdf");
+               command = "qpdf 5_Results.pdf 5_Rot_Results.pdf --rotate=180";
+               executeCommand(projectName, command);
+               unixPrint(thePrinterName, "5_Rot_Results.pdf");
 
            }
             if (TwoPagesButton->isChecked()){
@@ -210,13 +212,7 @@ void HPDVAPrinterDialog::done(int r)
                     printTavaInputs(theProject);  // selected RV's and modified z
                 }
                 if (projectType == "Linz"){
-              //      QString vars = readVariables();  // for allNormal
                     printLinzResultsReport();
-                //    if (allNormal){
-                 //       printCum();
-                 //   } else {
-                  //      printBoth();
-                 //   }
                 }else{
                     if (projectType == "Linear"){
                         printLinearResultsReport();
@@ -255,7 +251,6 @@ bool HPDVAPrinterDialog::dataIsValid(){
 }
 
 void HPDVAPrinterDialog::printCoverReport(){
- //   QDir  homeDir = QDir::homePath();
     QString aName = homeDir.absoluteFilePath(projectName);
     QDir::setCurrent(aName);
     QString vars = readVariables();  // for allNormal
@@ -266,12 +261,11 @@ void HPDVAPrinterDialog::printCoverReport(){
         projectType = HPDVAResultsPagePtr->getProjectType();
         printHPDVACover();
     }
-
 }
 
 void HPDVAPrinterDialog::printHCResultsReport(){
 
-
+    QString command;
     thePrinter->setOrientation(QPrinter::Landscape);
 
     thePrinter->setPageMargins(QMarginsF(0,0.0,0,0));
@@ -291,7 +285,6 @@ void HPDVAPrinterDialog::printHCResultsReport(){
         thePrinter->setOutputFormat(QPrinter::PdfFormat);
         thePrinter->setOutputFileName(aPath + "/5_Results.pdf");
     }
-
     QPainter painter(thePrinter);
     projectName   = HPDVATAVAResultsPagePtr->getTAVAProjectName();
 
@@ -384,7 +377,7 @@ void HPDVAPrinterDialog::printSensitResultsReport(){
          thePrinter->setOutputFormat(QPrinter::PdfFormat);
          thePrinter->setOutputFileName(aPath + "/3_OriginalCA.pdf");
          someResultsSensit->print(thePrinter);
-     }else{
+     } else {
          QString aPath;
          aPath = QDir::homePath() + "/" + projectName;
          // sends OriginalCA.pdf to project
@@ -394,7 +387,6 @@ void HPDVAPrinterDialog::printSensitResultsReport(){
          //now send to printer
          thePrinterName=aprintName;
          unixPrint(thePrinterName, "OriginalCA.pdf");
-
      }
   }
  }
@@ -450,7 +442,7 @@ void HPDVAPrinterDialog::printLinzResultsReport(){
          thePrinter->setOutputFormat(QPrinter::PdfFormat);
          thePrinter->setOutputFileName(aPath + "/2_Results.pdf");
          someResults2->print(thePrinter);
-     }else{
+     } else {
          QString aPath;
          aPath = QDir::homePath() + "/" + projectName;
          // sends Cover.pdf to project
@@ -462,13 +454,11 @@ void HPDVAPrinterDialog::printLinzResultsReport(){
          unixPrint(thePrinterName, "2_Results.pdf");
      }
 
-
      if (allNormal){
          printCum();
      } else {
          printBoth();
      }
-
 }
 
 void HPDVAPrinterDialog::printLinearResultsReport(){
@@ -531,11 +521,6 @@ void HPDVAPrinterDialog::printLinearResultsReport(){
          thePrinterName=aprintName;
          unixPrint(thePrinterName, "2_Results.pdf");
      }
-    //  thePrinter->setOutputFormat(QPrinter::PdfFormat);
-    //  thePrinter->setOutputFileName("print2.pdf");
- //    thePrinter->setPageMargins(QMarginsF(1.0,1.0,0,0));
-
- //    someResults2->print(thePrinter);
 }
 
 void HPDVAPrinterDialog::printResultsReport(){
@@ -593,14 +578,12 @@ void HPDVAPrinterDialog::printResultsReport(){
     fillParentTable();
 
     parentTable->render(&painter);
+   // painter.rotate(180.0);
 
-   if (!mySelect){
-
+   if (!mySelect) {
        thePrinterName=aprintName;
-
    }
 }
-
 
 QString HPDVAPrinterDialog::nameOfSavedFile(QString projectName){
     QDir dir(homeDir.absoluteFilePath( projectName ));
@@ -628,35 +611,33 @@ QString HPDVAPrinterDialog::getStatements(QString aProject, QString aRun)
     QString results;
     QString theStatements = tr("\n Input Fortran Statements \n \n");
 
-    if ( zType == "1"){
+    if ( zType == "1" ) {
         theStatements =  tr("\n Input Fortran Statements \n \n");
     }
-    if ( zType == "2"){
+    if ( zType == "2" ) {
         theStatements =  tr("\nInput Fortran Statements \n \n");
     }
-    if ( zType == "3"){
+    if ( zType == "3" ) {
         theStatements = tr("\n Input z Data File \n \n");
     }
 
     results = theStatements;
 
-    if (zNames.exists()){
+    if ( zNames.exists() ){
         // output the names of the z data files
 
-         if (zNames.open(QIODevice::ReadOnly))
-         {
-             QTextStream input(&zNames);
+         if ( zNames.open( QIODevice::ReadOnly ) ) {
+             QTextStream input( &zNames );
              aAll = input.readAll();
              results = results+ aAll;
-
              zNames.close();
          }
          results = results + "\n\n";
-    }else {
+    } else {
 
-    if (SensitStatements.exists()){  // The file with the fortran statements
+    if ( SensitStatements.exists() ) {  // The file with the fortran statements
 
-         if (SensitStatements.open(QIODevice::ReadOnly)){
+         if ( SensitStatements.open( QIODevice::ReadOnly ) ) {
              QTextStream input(&SensitStatements);
 
              while ( !input.atEnd() ){
@@ -675,7 +656,7 @@ QString HPDVAPrinterDialog::getRVs(QString aProject, QString aRun)
     QFile RVs(dir.absoluteFilePath("R000.out.run" + aRun)) ;
     QString aLine;
     QString results;
-
+    QString spaces = "           ";
     results = "";
     if (RVs.exists()){  // The file with the random variables information
 
@@ -684,6 +665,13 @@ QString HPDVAPrinterDialog::getRVs(QString aProject, QString aRun)
 
              while ( !input.atEnd() ){
                aLine = input.readLine();
+               if (aLine.indexOf("=") > 0){
+                   aLine = aLine.replace(0,8,spaces);  // blank out x01 =
+                   aLine = aLine.replace(0,8,"    ");
+               }
+               if (aLine.indexOf("RV   ") > 0) {
+                   aLine = aLine.replace("RV   ", "RV ");
+               }
 
                results = results + aLine + "\n";
              }
@@ -759,7 +747,6 @@ QString HPDVAPrinterDialog::getFuncs(QString aProject, QString aRun){ //type 5 d
            aDensityFunction = aDensityFunction + densities[i] + "\n";
        }
        return aDensityFunction;
-
 }
 
 void HPDVAPrinterDialog::inputResults(QString aProject){
@@ -832,6 +819,7 @@ void HPDVAPrinterDialog::inputResults(QString aProject){
       answerFile.close();
     }
 }
+
 void HPDVAPrinterDialog::createParentTable(){
  // Used to contain 4 tables:
  //   1.  Title Table
@@ -845,10 +833,9 @@ void HPDVAPrinterDialog::createParentTable(){
     parentTable->setShowGrid(true);
     parentTable->setMinimumWidth(1200);
     parentTable->setMinimumHeight(900);
-
 }
 
-void HPDVAPrinterDialog::createImageTable(){
+void HPDVAPrinterDialog::createImageTable() {
     QStringList labels;
     labels << "Density Distribution" << "Cumulative Distribution";
     imageTable = new QTableWidget(1,2);
@@ -861,7 +848,7 @@ void HPDVAPrinterDialog::createImageTable(){
     imageTable->horizontalScrollBar()->setStyleSheet("QScrollBar {height:0px;}");
  }
 
-void HPDVAPrinterDialog::createPrintTable(){
+void HPDVAPrinterDialog::createPrintTable() {
     QStringList labels;
     labels <<  " " << "zMin" << "zMax" << "Spread" << "Mean"
            << "Sigma" << "3rdMoment" << "4thMoment";
@@ -874,7 +861,7 @@ void HPDVAPrinterDialog::createPrintTable(){
     printTable->setMinimumWidth(1000);
 }
 
-void HPDVAPrinterDialog::fillPrintTable(){
+void HPDVAPrinterDialog::fillPrintTable() {
     QTableWidgetItem *aBlank;
     QTableWidgetItem *zMinDataItem;
     QTableWidgetItem *zMaxDataItem;
@@ -914,12 +901,12 @@ void HPDVAPrinterDialog::fillPrintTable(){
     printTable->setFrameShape(QFrame::NoFrame);
 }
 
-void HPDVAPrinterDialog::fillImageTable(){
+void HPDVAPrinterDialog::fillImageTable() {
     imageTable->setCellWidget(0,0,denImage);
     imageTable->setCellWidget(0,1,cumImage);
     imageTable->setRowHeight(0,600);
 }
-void HPDVAPrinterDialog::fillParentTable(){
+void HPDVAPrinterDialog::fillParentTable() {
 
    parentTable->setCellWidget(0,0,titleTable);
    parentTable->setCellWidget(1,0,printTable);
@@ -949,7 +936,7 @@ void HPDVAPrinterDialog::fillParentTable(){
    parentTable->setMinimumHeight(900);
 }
 
-void HPDVAPrinterDialog::createDensityPlotArea(){
+void HPDVAPrinterDialog::createDensityPlotArea() {
     denImage = new QLabel("");
     denImage->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
     denImage->setScaledContents(true);
@@ -962,7 +949,7 @@ void HPDVAPrinterDialog::createCumPlotArea(){
     cumImage->setFixedSize(600,600);
 }
 
-void HPDVAPrinterDialog::displayDensity(QString denPlotLocation){
+void HPDVAPrinterDialog::displayDensity(QString denPlotLocation) {
 
     QFile aFile(denPlotLocation);
     double scaleFactor;
@@ -986,7 +973,7 @@ void HPDVAPrinterDialog::displayDensity(QString denPlotLocation){
    }
 }
 
-void HPDVAPrinterDialog::displayCum(QString cumPlotLocation){
+void HPDVAPrinterDialog::displayCum( QString cumPlotLocation ) {
 
     QFile aFile(cumPlotLocation);
     double scaleFactor;
@@ -1008,7 +995,7 @@ void HPDVAPrinterDialog::displayCum(QString cumPlotLocation){
    }
 }
 
-void HPDVAPrinterDialog::createTAVATitleTable(){
+void HPDVAPrinterDialog::createTAVATitleTable() {
     titleTable = new QTableWidget(2,1);
     titleTable->horizontalHeader()->setDefaultSectionSize(1000);
     titleTable->horizontalHeader()->hide();
@@ -1019,7 +1006,6 @@ void HPDVAPrinterDialog::createTAVATitleTable(){
     titleTable->setRowHeight(0,60);
     titleTable->setRowHeight(1,40);
     titleTable->setFrameShape(QFrame::NoFrame);
-
 }
 
 void HPDVAPrinterDialog::createMMTTitleTable(){
@@ -1109,12 +1095,12 @@ void HPDVAPrinterDialog::fillMMTInfoTable(){
     QStringList aSplit;
     QString firstLine =
             "zMin and zMax are the truncation points where  F(zMin) = 0.00135  &  F(zMax) = 0.99865";
-    line1 = new QTableWidgetItem(firstLine);
-    results = getResults(projectName, theCurrentRun);
-    j1 = results.indexOf("Histogram", 0);
-    j1 = results.indexOf(": ", j1);
-    results = results.remove(0,j1);
-    j1 = results.indexOf("****");
+    line1 = new QTableWidgetItem( firstLine );
+    results = getResults( projectName, theCurrentRun );
+    j1 = results.indexOf( "Histogram", 0 );
+    j1 = results.indexOf( ": ", j1 );
+    results = results.remove( 0,j1 );
+    j1 = results.indexOf( "****" );
     results.chop(results.size() - j1); // extract zmin to spread
     results.remove(',');
     aSplit = results.split(QRegExp("\\s+"),QString::SkipEmptyParts);
@@ -1131,7 +1117,7 @@ void HPDVAPrinterDialog::fillMMTInfoTable(){
     infoTable->setFrameShape(QFrame::NoFrame);
 }
 
-void HPDVAPrinterDialog::fillHCInfoTable(){
+void HPDVAPrinterDialog::fillHCInfoTable() {
     QTableWidgetItem *line1;
     QTableWidgetItem *line3;
     QTableWidgetItem *line5;
@@ -1157,7 +1143,6 @@ void HPDVAPrinterDialog::fillHCInfoTable(){
     infoTable->item(0,0)->setTextAlignment( Qt::AlignHCenter | Qt::AlignTop );
     infoTable->item(1,0)->setTextAlignment( Qt::AlignCenter );
     infoTable->item(2,0)->setTextAlignment( Qt::AlignCenter );
-
 }
 
 void HPDVAPrinterDialog::createTitleTable(){
@@ -1256,8 +1241,7 @@ QString HPDVAPrinterDialog::printCA(){
     aLines = aLines +   "<th width=\"100\"><u>Spread</u></th>";
     aLines = aLines +  "</tr>";
     aLines = aLines +  "<tr>";
-    if (aFile.open(QIODevice::ReadOnly)  )
-    {
+    if ( aFile.open(QIODevice::ReadOnly)  ) {
        QTextStream input(&aFile);
        while ( !input.atEnd() ){
 
@@ -1277,7 +1261,6 @@ QString HPDVAPrinterDialog::printCA(){
                      "<td>" + aSpread + "</td></tr>";
            aLines = aLines + aRow;
         }
-
        aFile.close();
     }
 
@@ -1345,13 +1328,13 @@ QString HPDVAPrinterDialog::printCA(){
     }
 
     if ( projectType == "Sensit" ){
-      thePage = thePage + tr("<p align=\"left\" style=\" font-size:9pt; \"><br> <br><br>The next pages show Results for the Sensit Run with Inputs <u>AS you ENTERED them</u>.</p>");
+      thePage = thePage + tr("<p align=\"left\" style=\" font-size:9pt; \"><br> <br><br>The next page shows Results for the Sensit Run with Inputs <u>AS you ENTERED them</u>.</p>");
     }
     if ( projectType == "TAVA" ){
-      thePage = thePage + tr("<p align=\"left\" style=\" font-size:9pt; \"><br> <br><br>The next pages show Results for the Contribution Analysis part of TAVA with Inputs <u>AS you ENTERED them</u>.</p>");
+      thePage = thePage + tr("<p align=\"left\" style=\" font-size:9pt; \"><br> <br><br>The next page shows Results for the Contribution Analysis part of TAVA with Inputs <u>AS you ENTERED them</u>.</p>");
     }
     if ( projectType == "MMT" ){
-      thePage = thePage + tr("<p align=\"left\" style=\" font-size:9pt; \"><br> <br><br>The next pages show Results for the Contribution Analysis part of MMT with Inputs <u>AS you ENTERED them</u>.</p>");
+      thePage = thePage + tr("<p align=\"left\" style=\" font-size:9pt; \"><br> <br><br>The next page shows Results for the Contribution Analysis part of MMT with Inputs <u>AS you ENTERED them</u>.</p>");
     }
     if ( projectType == "Linz"){
         thePage = thePage + tr("<p align=\"left\" style=\" font-size:9pt; \"><br> <br><br>The bottom part of the next page shows the Contribution Analysis part of Linz with Inputs <u>AS you ENTERED them</u>.</p>");
@@ -1415,7 +1398,7 @@ void HPDVAPrinterDialog::printCAReport(){
    ////   someResultsCA->setDefaultFont(myFont);
       thePrinter->setOrientation(QPrinter::Portrait);
 
-     thePrinter->setPageMargins(QMarginsF(0,0,0,0));
+     thePrinter->setPageMargins(QMarginsF(0.0,0.0,0.0,0.0));
      if (mySelect){
          QString aPath;
          aPath = QDir::homePath() + "/HPDReports/" + fileDir;
@@ -1508,6 +1491,35 @@ QFont HPDVAPrinterDialog::getMonospaceFont(){
     return font;
 }
 
+QString HPDVAPrinterDialog::getConstraints(QString aProject, QString aRun)
+{
+    QDir dir(homeDir.absoluteFilePath(aProject));
+    QFile ConstraintFile(dir.absoluteFilePath("R000.tp3.run" + aRun)) ;
+    QString aAll;
+    QString results;
+    QString theConstraints = tr(" Constraint Conditions ");
+    results = "\n" + theConstraints + "\n \n";
+    if (ConstraintFile.exists()){  // The file with the result
+         if (ConstraintFile.open(QIODevice::ReadOnly)){
+             QTextStream input(&ConstraintFile);
+
+             aAll = input.readAll();
+             if (aAll.contains ("<") ){
+                 aAll.replace ("<", "&lt;");
+             }
+             if (aAll.contains (">") ){
+                 aAll.replace (">", "&gt;");
+             }
+
+             results = results + aAll;
+
+             ConstraintFile.close();
+         }
+    }
+    return results;
+}
+
+
 QString HPDVAPrinterDialog::getResults(QString aProject, QString aRun)
 {
     QDir dir(homeDir.absoluteFilePath(aProject));
@@ -1550,16 +1562,22 @@ QString HPDVAPrinterDialog::getCpkResults(QString aProject, QString aRun)
 }
 
 void  HPDVAPrinterDialog::printResultWithDensityReport(){
+    QString command;
     if (myMode == "High"){
         printHCResultsReport();
     } else {
         printResultsReport();
     }
     printDensity();
-    unixPrint(thePrinterName, "5_Results.pdf");
+    command = "qpdf 5_Results.pdf 5_Rot_Results.pdf --rotate=180";
+    executeCommand(projectName, command);
+    unixPrint(thePrinterName, "5_Rot_Results.pdf");
+
+//    unixPrint(thePrinterName, "5_Results.pdf");
 }
 
 void  HPDVAPrinterDialog::printResultWithPlotsReport(){
+       QString command;
     if (myMode == "High"){
         printHCResultsReport();
     } else {
@@ -1576,7 +1594,11 @@ void  HPDVAPrinterDialog::printResultWithPlotsReport(){
     if (projectType == "TAVA"){
        printBoth();
     }
-    unixPrint(thePrinterName, "5_Results.pdf");
+    command = "qpdf 5_Results.pdf 5_Rot_Results.pdf --rotate=180";
+    executeCommand(projectName, command);
+    unixPrint(thePrinterName, "5_Rot_Results.pdf");
+
+//    unixPrint(thePrinterName, "5_Results.pdf");
 }
 
 void HPDVAPrinterDialog::printBoth(){
@@ -1585,20 +1607,27 @@ void HPDVAPrinterDialog::printBoth(){
 }
 
 void HPDVAPrinterDialog::printDensity(){
-     QString savedFileName, aFileName;
+     QString savedFileName, aFileName, thickSavedFileName, bFileName;
      if(mySelect){
          // copy the jpeg file to HPDReports
          QString aPath, oldPath;
          oldPath = QDir::homePath() + "/" + projectName;
          aPath = QDir::homePath() + "/HPDReports/" + fileDir;
          aFileName = oldPath + "/outden.jpeg.run" + theCurrentRun;
+         bFileName = oldPath + "/outthickden.jpeg.run" + theCurrentRun;
          savedFileName = aPath + "/6_Den.jpeg"; //new name
-
+         thickSavedFileName = aPath + "/8_ThickDen.jpeg"; //new name
          QFile savedJpeg(savedFileName);
+         QFile thickSavedJpeg(thickSavedFileName);
          if (savedJpeg.exists()){
              savedJpeg.remove();
          }
          QFile::copy(aFileName,savedFileName);
+         if (thickSavedJpeg.exists()){
+             thickSavedJpeg.remove();
+         }
+         QFile::copy(bFileName, thickSavedFileName);
+
        } else {
      thePrinterName = aprintName;
      unixPrint(thePrinterName, "outden.ps");
@@ -1667,6 +1696,68 @@ void HPDVAPrinterDialog::printTavaInputs(QString aProject){
  //   someResults->print(thePrinter);
 }
 
+int  HPDVAPrinterDialog::executeCommand (QString project, QString aCommand) {
+
+    QString theScriptName = "tempscript.sh";
+
+    char command[512];
+    int len;
+    QByteArray ba;
+    const char * str;
+
+   QString aName = homeDir.absoluteFilePath(project);
+   QDir::setCurrent(aName);
+   QFile scriptFile(theScriptName);
+   QString aLine;
+   QString theCommand;
+
+   // create a script file to execute the command
+   if (scriptFile.open(QIODevice::WriteOnly))
+   {
+       QTextStream output(&scriptFile);
+
+       theCommand =  "#!/bin/bash ";
+       aLine = theCommand + "\n";
+       output<< aLine;
+       theCommand = "source /opt/intel/bin/compilervars.sh intel64";
+       aLine = theCommand + "\n";
+       output<< aLine;
+       theCommand = "cd  ~/" + project;
+       aLine = theCommand + "\n";
+       output<< aLine;
+
+       aLine = aCommand + "\n";
+       output << aLine;
+       scriptFile.close();
+   }
+
+   // make the file executeable
+   theCommand = "/bin/chmod 777 " + theScriptName;
+
+   ba = theCommand.toLatin1();
+   str = ba.data();
+
+   sprintf(command, "%s", str);
+
+   len = system(command);
+
+   theCommand = aName +"/tempscript.sh";
+
+   ba = theCommand.toLatin1();
+   str = ba.data();
+
+   sprintf(command, "%s", str);
+   len = system(command);
+
+   // does the compilation contain syntax errors?
+  // check that errorfile.txt is empty, if not, there was a syntax error
+
+  QFile theErrors("errorfile.txt");
+  len = len + int(theErrors.size());
+
+  return len;
+}
+
 void HPDVAPrinterDialog::unixPrint(QString aPrinterName, QString aName){
 // print the file named in aName to a printer
 
@@ -1695,14 +1786,43 @@ void HPDVAPrinterDialog::unixPrint(QString aPrinterName, QString aName){
       aLine = cdCmd + "\n";
       output << aLine;
 
- //     if (aName.contains(".pdf")){
-         aLine = "lp -d " + aPrinterName +" " + aName + "\n";
+/*
+      if ( aName == "outden.ps" ){ //landscape
+            aLine = "lp -o fit-to-page -o orientation-requested=4 -d " + aPrinterName +" " + aName + "\n";
+        }
+      if ( aName == "outcum.ps" ){ //landscape
+            aLine = "lp -o fit-to-page -o orientation-requested=4 -d " + aPrinterName +" " + aName + "\n";
+        }
 
+      if ( aName == "1_Cover_Input.pdf" ){ //portrait, no rotation
+            aLine = "lp -o fit-to-page -o orientation-requested=3 -d " + aPrinterName +" " + aName + "\n";
+        }
+
+        if ( aName == "2_CorrectedCA.pdf"  ||  aName == "2_Results.pdf" ){ //portrait, no rotation
+                    aLine = "lp -o fit-to-page -o orientation-requested=3 -d " + aPrinterName +" " + aName + "\n";
+         }
+
+
+       if ( aName == "3_OriginalCA.pdf" ){ //portrait, no rotation
+                            aLine = "lp -o fit-to-page -o orientation-requested=3 -d " + aPrinterName +" " + aName + "\n";
+                 }
+
+       if ( aName == "4_HCInput.pdf" ){ //portrait, no rotation
+            aLine = "lp -o fit-to-page -o orientation-requested=3 -d " + aPrinterName +" " + aName + "\n";
+      }
+
+       if ( aName == "5_Results.pdf" ){
+            aLine = "lp -o fit-to-page -o orientation-requested=4 -d " + aPrinterName +" " + aName + "\n";
+       }
+
+    //     aLine = "lp -o fit-to-page -d " + aPrinterName +" " + aName + "\n";
+ //    }
  //     } else {
  ////         aLine = "lpr -P " + aPrinterName +" " + aName + "\n";
 
    //   }
-
+*/
+      aLine = "lp -o fit-to-page -d " + aPrinterName + " " + aName + "\n";
       output << aLine;
 
       scriptFile.close();
@@ -1809,7 +1929,7 @@ void HPDVAPrinterDialog::printHighCover(){
     QString bFileName = dir.absoluteFilePath("R000.den.run1");
     QString cFileName = dir.absoluteFilePath("R000.DENA.run1");
     QDir dir2(homeString+"DEN/");
-    QString dFileName = dir2.absoluteFilePath(projectName+".den.run1");
+    QString dFileName = dir2.absoluteFilePath(projectName+".run1.den");
     zType = HPDVATAVAResultsPagePtr->getzType();
     QString toolName  = "Sensit, <i><font style=\" font-size:9pt; \">then</font></i> TAVA <font style=\" font-size:9pt; \">with High Contributors next</font>";
     QString projectSlash = "/" + projectName;
@@ -1885,22 +2005,21 @@ void HPDVAPrinterDialog::printHighCover(){
 
     if (savedDenFileName == ""){
 
+        // Also copy the .DENA.run1 file to /DEN/projectName.run1.den, removing the /DEN/projectName.run1.den before.
 
-
-      // Also copy the .DENA.run1 file to /DEN/projectName.den.run1, removing the /DEN/projectName.den.run1 before.
-      QFile savedInDenFile(dFileName);
-      if (savedInDenFile.exists()){
+      QFile savedInDenFile( dFileName );
+      if ( savedInDenFile.exists() ) {
           savedInDenFile.remove();
       }
       QFile::copy(cFileName,dFileName);
 
     p13 = p13 + "<p align=\"left\" style=\" font-size:8pt;\">" + adjustNote ;
 
-    p13 = p13 + "<br>           " + homeString + "DEN/" + projectName + ".den.run1</p>";
+    p13 = p13 + "<br>           " + homeString + "DEN/" + projectName + ".run1.den</p>";
     } else {
         p13 = p13 + "<p align=\"left\" style=\" font-size:8pt;\">" + adjustNote ;
 
-        p13 = p13 + "<br>           " + homeString + "DEN/" + savedDenFileName + ".den.run1</p>";
+        p13 = p13 + "<br>           " + homeString + "DEN/" + savedDenFileName + ".den</p>";
 
 }
         if (contribAns.exists()){
@@ -2087,7 +2206,7 @@ void HPDVAPrinterDialog::printHPDVACover(){
         denLocation     = "Home/" + projectName + "/R000.den.run" + theCurrentRun;
         datLocation     = "Home/" + projectName + "/hist.den.run" + theCurrentRun;
 
-        formulaLocation =  "<br>           " + homeString + "FCN/" + projectName + ".txt.run" + theCurrentRun;
+        formulaLocation =  "<br>           " + homeString + "FCN/" + projectName + ".run" + theCurrentRun + ".txt";
         p13 = p13 + "<p align=\"left\" style=\" font-size:8pt; font-family:'Sans'; \">"  ;
         p13 = p13 + "           " + histNote( normalizedNote) + "</p>";
 
@@ -2097,7 +2216,7 @@ void HPDVAPrinterDialog::printHPDVACover(){
         p13 = p13 +  densityNote( fittedNote ) + "</p>";
 
         p13 = p13 + "<p align=\"left\" style=\" font-size:8pt; font-family:'Sans'; \">" ;
-        p13 = p13 + pearNote( pearsonNote) + "</p>";
+        p13 = p13 + pearNote( pearsonNote ) + "</p>";
 
        }
     }
@@ -2106,7 +2225,7 @@ void HPDVAPrinterDialog::printHPDVACover(){
         ( projectType == "MMT" && theMMTOption == "1" ) ) && contribAns.exists() ){
         // display the note about angles
         QString denLocation;
-        denLocation     = "Home/DEN/" + projectName + ".den.run" + theCurrentRun;
+        denLocation     = "Home/DEN/" + projectName + ".run" + theCurrentRun + ".den";
 
         p13 = p13 + "<p> </p><p align=\"left\" style=\" font-size:8pt; font-family:'Sans'; \">" + anglesNote ;
         p13 = p13 +  "</p>";
@@ -2120,6 +2239,14 @@ void HPDVAPrinterDialog::printHPDVACover(){
 
     // the Fortran statements
     page0 = page0  + getStatements(projectName, theCurrentRun);
+
+    if ((projectType == "FRate" || projectType == "FRate-2")){
+
+        // constraints from R000.tp3
+        page0 = page0 + "\n \n" + getConstraints(projectName, theCurrentRun);
+        // results from R000.ans
+        page0 = page0 + "\n \n" +  getResults(projectName, theCurrentRun);
+    }
 
     page0h = page0.replace("\n", "<br>");
 
@@ -2447,13 +2574,15 @@ QString HPDVAPrinterDialog::densityNote( QString note) {
 
      if ( savedDenFile.size() > 0 ){
 
+
          p13 = p13 + "<br>           " +
-                 homeString + "DEN/" + savedDenFile + ".den.run"
-                 + theCurrentRun + "</p>";
+ //                homeString + "DEN/" + savedDenFile + ".run"
+ //                + theCurrentRun + ".den</p>";
+                 homeString + "DEN/" + savedDenFile + ".den</p>";
      } else {
          p13 = p13 + "<br>           " +
-                 homeString + "DEN/" + projectName + ".den.run"
-                 +  theCurrentRun + "</p>";
+                 homeString + "DEN/" + projectName + ".run"
+                 +  theCurrentRun + ".den</p>";
      }
      return p13;
  }
@@ -2472,12 +2601,14 @@ QString HPDVAPrinterDialog::pearNote(  QString note )
 
      if( savedDenFile.size() > 0 ) {
          p13 = p13 + "<br>           " +
-                 homeString + "FCN/" + savedDenFile + ".txt.run"
-                 + theCurrentRun + "</p>";
+      //           homeString + "FCN/" + savedDenFile + ".run"
+      //           + theCurrentRun + ".den</p>";
+                 homeString + "FCN/" + savedDenFile + ".txt</p>";
+                       //           + theCurrentRun + ".txt</p>";
      } else {
          p13 = p13 + "<br>           " +
-                 homeString + "FCN/" + projectName + ".txt.run"
-                 +  theCurrentRun + "</p>";
+                 homeString + "FCN/" + projectName + ".run"
+                 +  theCurrentRun + ".txt</p>";
      }
      return p13;
  }
@@ -2493,14 +2624,14 @@ QString HPDVAPrinterDialog::histNote( QString note ) {
      p13 =  "<p align=\"left\" style=\" font-size:8pt; font-family:'Sans';\">" + note ;
      savedDenFile = nameOfSavedFile(projectName);
      savedHistFile = savedDenFile;
-     savedHistFile = savedDenFile + "Hist.den";
+     savedHistFile = savedDenFile + "Hist";
 
      if( savedDenFile.size() > 0 ){
          p13 = p13 + "<br>           " +
-                     homeString + "DEN/" + savedHistFile  + ".run" + theCurrentRun + "</p>";
+                     homeString + "DEN/" + savedHistFile  +  ".den</p>";
      } else {
          p13 = p13 + "<br>           " +
-                     homeString + "DEN/" + projectName + "Hist.den.run"  + theCurrentRun + "</p>";
+                     homeString + "DEN/" + projectName + "Hist.run"  + theCurrentRun + ".den</p>";
      }
      return p13;
  }

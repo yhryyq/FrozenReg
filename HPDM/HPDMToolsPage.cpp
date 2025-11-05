@@ -510,7 +510,7 @@ void HPDMToolsPage::projectNameSlot(QTableWidgetItem* theItem){
 void HPDMToolsPage::setzDataSubRadioButtons()
 {
     FullFormatRadioButton  = new QRadioButton(tr("Format 1 (Full Factorial)"));
-    SimpleFormatRadioButton = new QRadioButton(tr("Format 2 (Central Composite)"));
+    SimpleFormatRadioButton = new QRadioButton(tr("Format 2 (Central C)"));
 
     secondGroup = createzDataSubGroup();
 

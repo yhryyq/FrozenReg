@@ -99,7 +99,6 @@ void HPDMzDataSubPage::printReport(){
           printHeader(&thePrinter);
     }
     QDir::setCurrent(thePath);
-
 }
 
 void HPDMzDataSubPage::printHeader(QPrinter * thePrinter){
@@ -188,6 +187,7 @@ QString HPDMzDataSubPage::printToDate(){
 
     return (p1+p2+p3+p4+p5+p6+p10+p11a+p11+p12);
 }
+
 int HPDMzDataSubPage::nextId() const
 {
   return VariabilityWizard::HPD_M_zData_Sub_Page;
@@ -204,11 +204,11 @@ void HPDMzDataSubPage::createProjectInfoTable()
      projectInfoTable->setShowGrid(false);
      projectInfoTable->setMaximumHeight(40);
 
-     for (int j= 0; j < 6; j++){
+     for (int j= 0; j < 6; j++) {
            dummyWidgetItem = new QTableWidgetItem("");
            dummyWidgetItem->setFlags(Qt::NoItemFlags);
            projectInfoTable->setItem(0, j, dummyWidgetItem);
-         }
+     }
  }
 
 void HPDMzDataSubPage::fillProjectInfoTable(){
@@ -321,7 +321,6 @@ void HPDMzDataSubPage::fillVariablesTable(){
     QStringList aSplit;
     QStringList aLines;
 
-
     // display  variables and instructions
     QString Bound2;
     QString Bound1  = tr("ENTER Low Value");
@@ -395,7 +394,6 @@ void HPDMzDataSubPage::fillVariablesTable(){
             // get the name of the file
         if (oldDataFile != "" && aFile.exists()){
 
-      
             // name of the data file in
 
             aSplit = aLines[i+dataStart].split(QRegExp("\\s+"),QString::SkipEmptyParts);
@@ -404,11 +402,11 @@ void HPDMzDataSubPage::fillVariablesTable(){
                 variablesTable->item(i,5)->setText(aSplit[1]);
                 variablesTable->item(i,7)->setText(aSplit[2]);
             }
-             if (aSplit.size()==2){
-                 variablesTable->item(i,3)->setText(aSplit[0]);
-                 variablesTable->item(i,5)->setText(" ");
-                 variablesTable->item(i,7)->setText(aSplit[1]);
-             }
+            if (aSplit.size()==2){
+                variablesTable->item(i,3)->setText(aSplit[0]);
+                variablesTable->item(i,5)->setText(" ");
+                variablesTable->item(i,7)->setText(aSplit[1]);
+            }
         }
         }
         variablesTable->item(i, 3)->setBackgroundColor( Qt::cyan );
@@ -450,19 +448,14 @@ void HPDMzDataSubPage::defineLayout()
     theOpt  = tr("<font color=black>the  Variable Information </font>");
 
     setTitle(theDefine+theOpt);
- //   setMinimumSize(100, 200);
-  //  resize(1000, 800);
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
 }
 
-bool HPDMzDataSubPage::validatePage ()
-{
+bool HPDMzDataSubPage::validatePage () {
     QMessageBox msgBox;
     QString theInformation;
     // write the number of variables in the data file
-//    if (   wizard()->button(QWizard::NextButton)->isChecked())
-//        exit (0);
     resultFile  =   projectsTable->item(1, 4)->text();
 
     if (resultFile == nameEntryText){
@@ -492,11 +485,10 @@ bool HPDMzDataSubPage::validatePage ()
      QString bName = QDir::homePath() + "/"+ projectName +"/"+ resultFile;
      // copy the result file to the MF/zDataFiles directory
      QFile aFile(aName);
-  //   QFile bFile(QDir::homePath() + "/"+ projectName +"/"+ resultFile);
 
      if (aFile.exists()) aFile.remove();
      QFile::copy(bName, aName);
-      theInformation = tr("  The " ) + resultFile +
+     theInformation = tr("  The " ) + resultFile +
                   tr(" is now in your MF/zDataFiles directory.");
            msgBox.setIcon(QMessageBox::Information);
 
@@ -504,14 +496,6 @@ bool HPDMzDataSubPage::validatePage ()
            msgBox.setStandardButtons(QMessageBox::Ok);
            msgBox.setDefaultButton(QMessageBox::Ok);
            msgBox.exec();
-
-         //  exit(0);
-
-      //     setFinalPage(true);
-
-         //  wizard()->button(QWizard::BackButton)->hide();
-         //  wizard()->button(QWizard::CancelButton)->hide();
-         //  wizard()->button(QWizard::NextButton)->hide();
 
      return true;
 }
@@ -923,7 +907,7 @@ QString  HPDMzDataSubPage::getOldDataFileName(){
      return theDataFileName;
 }
 
-void HPDMzDataSubPage::removeFile(QString fileName){
+void HPDMzDataSubPage::removeFile( QString fileName ){
     // remove file in project directory
 
     QDir dir(homeDir.absoluteFilePath(projectName));
@@ -932,7 +916,8 @@ void HPDMzDataSubPage::removeFile(QString fileName){
 
     if (aFile.exists()) aFile.remove();
  }
-int   HPDMzDataSubPage::executeProg(QString theProg) {  // to execute a Fortran program
+
+int   HPDMzDataSubPage::executeProg( QString theProg ) {  // to execute a Fortran program
     QString aCommand;
     int len;
 
@@ -949,8 +934,7 @@ int   HPDMzDataSubPage::executeProg(QString theProg) {  // to execute a Fortran 
     QFile scriptFile("tempscript.sh");
     QString aLine;
 
-    if (scriptFile.open(QIODevice::WriteOnly))
-    {
+    if (scriptFile.open(QIODevice::WriteOnly)) {
       QTextStream output(&scriptFile);
 
       aCommand =  "#! /bin/tcsh ";

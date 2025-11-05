@@ -19,7 +19,7 @@ HPDOptToolsPage::HPDOptToolsPage(QWidget *parent)
     toolImplemented << true << true << false ;
 
     optToolDescriptions << tr("Full Factorial Quasi-Discretized Optimization")
-                        << tr("Central Composite Quasi-Discretized Optimization")
+                        << tr("Central C Quasi-Discretized Optimization")
                         << tr("Mixed CC & FF Quasi-Discretized Optimization");
 
     theTypeDatFile  = "type.dat";

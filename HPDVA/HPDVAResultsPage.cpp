@@ -108,7 +108,6 @@ void HPDVAResultsPage::defineLayout() {
         }
     }
     setTitle( theResults + theScroll + theChoice);
- //   setMinimumSize(1200, 600);
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
 }
@@ -889,7 +888,6 @@ void HPDVAResultsPage::displayResults() {
                }
                 results1 = results1 + statementSeparator;
                 results2 = results2 + statementSeparator;
-
          }
     }
 }
@@ -1299,17 +1297,10 @@ bool HPDVAResultsPage::validatePage() {
             if (HPDVAToolsPagePtr->getProjectState() == HPDVAToolsPagePtr->testOldState() ){
                 return true; // to go to RV page
                              // without going back
-           /* ?     ////return true; // to go to RV page
-                newEdit = true;
-                HPDVAPage2Ptr->setProjectState(HPDVAPage2::ProjectState::rerunProject);
-                HPDVAPage2Ptr->setProjectName(projectName);
-             */
 
                 // change to rerun state??
             } else {
               newEdit = true;
-           // ?   HPDVAPage2Ptr->setProjectState(HPDVAPage2::ProjectState::rerunProject);
-           // ?   HPDVAPage2Ptr->setProjectName(projectName);
 
               return false;  // to go back
             }
@@ -1373,7 +1364,13 @@ bool HPDVAResultsPage::validatePage() {
               fileSelected = true;
               theSelectedFile = buttonOptionsTable->item(FileNameRow,FileNameColumn)->text();
               if ( theSelectedFile != "< ENTER the Folder Name >" ) {
-                  PrintToFileSelected();
+                  // check that the file name does not already exist
+                  // if not existing, create the folder for the new printout
+                  if (!testReportExists()){
+                      return false;
+                  }
+
+
               } else {
                   QMessageBox::warning(this, "", "Please enter a Folder Name !");
                   return false;
@@ -1459,7 +1456,7 @@ bool HPDVAResultsPage::validatePage() {
 }
 
 bool HPDVAResultsPage::deleteOneRun() {
- //   QString  projectRunNumber = theCurrentRun; //readRunNumber();
+
     readRunList();
 
     QDir dir(homeDir.absoluteFilePath(projectName));
@@ -1497,15 +1494,25 @@ bool HPDVAResultsPage::deleteOneRun() {
         } else {
             // delete current run
             QString   nameFilter;
+            QDir DENdir(homeDir.absoluteFilePath("DEN"));
+            QDir FCNdir(homeDir.absoluteFilePath("FCN"));
 
             nameFilter = ".run" + theCurrentRun;
             for (int i=0; i< theFileList.size(); i++){
                 fileInfo = theFileList.at(i);
                 fileName = fileInfo.fileName();
-                if (fileName.contains(nameFilter)){
+                if (fileName.endsWith(nameFilter)){
                      QFile::remove(fileInfo.filePath());
                 }
             }
+            // and then delete from the DEN directory
+            deleteCategory(DENdir, projectName + ".run" + theCurrentRun, ".den");
+            deleteCategory(DENdir, projectName + "Hist.run" + theCurrentRun, ".den");
+            deleteCategory(DENdir, projectName + ".run" + theCurrentRun, ".DENA");
+            // and then delete from the FCN directory
+
+            deleteCategory(FCNdir, projectName + ".run" + theCurrentRun, ".txt");
+
             // delete the run from the run list
             int anIndex = theRunList.indexOf(theCurrentRun);
             theRunList.removeAt(anIndex);
@@ -1551,23 +1558,6 @@ bool HPDVAResultsPage::deleteOneRun() {
       return true;
 }
 
-// Deletes a project -- the directory and all files in the directory
-void HPDVAResultsPage::deleteAllFiles() {
-
-    QDir dir(homeDir.absoluteFilePath(projectName));
-    QFileInfoList list = dir.entryInfoList();
-    QFileInfo fileInfo;
-    QString fileName;
-    for (int i = 0; i < list.size(); ++i) {
-         fileInfo = list.at(i);
-         fileName = fileInfo.fileName();
-         QFile::remove(fileInfo.filePath());
-    }
-    dir.rmdir(dir.absolutePath());
-
-    // otherwise message to user that no project selected?
-    // update the project display
-}
 
 QString HPDVAResultsPage::readRunNumber() {
 
@@ -2312,19 +2302,16 @@ QString HPDVAResultsPage::getResults(QString aProject, QString aRun) {
 void HPDVAResultsPage::PrintToFileSelected() {
     fileSelected = true;
     theSelectedFile = buttonOptionsTable->item(FileNameRow,FileNameColumn)->text();
-    int len;
-    len = 0;
-    len++;
+
     QPrinterInfo myPrinterInfo = QPrinterInfo::defaultPrinter();
     thePrinter = new QPrinter(myPrinterInfo);
     // make a folder for the report files in HPDReports
-    // if directory does not exist, it will be created
     QString myPath = QDir::homePath() + "/HPDReports/" + theSelectedFile;
     QString userPath = "Home/HPDReports" ;
     // make a folder for the report files in HPDReports
     QString aPath = "HPDReports/" + theSelectedFile;
     QDir myDir = homeDir;
-    myDir.QDir::mkdir(aPath);
+    myDir.QDir::mkdir(aPath);  // creates the folder
     // sends Results.pdf to HPDReports
     thePrinter->setOutputFormat(QPrinter::PdfFormat);
     thePrinter->setOutputFileName(myPath + "/5_Results.pdf");
@@ -2354,7 +2341,6 @@ void HPDVAResultsPage::printFRate() {
     QString pend =
         "</body></html>";
     QTextEdit *theHeader;
-
     QString Total =
             p14+
             pend;
@@ -2366,17 +2352,28 @@ void HPDVAResultsPage::printFRate() {
     if (fileSelected){
         QString aPath;
         aPath = QDir::homePath() + "/HPDReports/";
-        QDir aDir (aPath);
-        // if directory does not exist, it will be created
-        aDir.mkdir(theSelectedFile);
+    //    QDir aDir (aPath);
+        // if directory does not exist, it will be created in  printToFile()
+   //     aDir.mkdir(theSelectedFile);
         aPath = QDir::homePath() + "/HPDReports/" + theSelectedFile;
 
         // sends Cover.pdf to HPDReports
         thePrinter->setOutputFormat(QPrinter::PdfFormat);
         thePrinter->setOutputFileName(aPath + "/1_Cover_Input.pdf");
+        theHeader->print(thePrinter);
+    }else{
+        QString aPrinter = thePrinter->printerName();
+            QString thePath = QDir::homePath() + "/" + projectName + "/";
+   //     aPath = QDir::homePath() + projectName;
+
+        thePrinter->setOutputFormat(QPrinter::PdfFormat);
+        thePrinter->setOutputFileName(thePath + "1_Cover_Input.pdf");
+        theHeader->print(thePrinter);
+        unixPrint(aPrinter, "1_Cover_Input.pdf");
+
     }
 
-    theHeader->print(thePrinter);
+    //theHeader->print(thePrinter);
 }
 
 void HPDVAResultsPage::printSensit() {
@@ -2415,6 +2412,13 @@ void HPDVAResultsPage::printLinz() {
     myPrinterDialog->printCAReport();
     myPrinterDialog->printLinzResultsReport();
 }
+/*
+void HPDVAResultsPage::printFRate() {
+    HPDVAPrinterDialog *myPrinterDialog;
+    myPrinterDialog = new HPDVAPrinterDialog(this,"Low",fileSelected,thePrinter);
+    myPrinterDialog->printCoverReport();
+}
+*/
 
 void HPDVAResultsPage::printLinear() {
     HPDVAPrinterDialog *myPrinterDialog;
@@ -2478,7 +2482,6 @@ void  HPDVAResultsPage::setRunNumber() {
 
          int aNum = theRunList.last().toInt();
          aNum++;  // the next number
- //        theRunNumber = QString::number(aNum);
          thePreviousRun = theCurrentRun;
          theCurrentRun = QString::number(aNum);
          aLine = aLine + " " + theCurrentRun;
@@ -2486,7 +2489,6 @@ void  HPDVAResultsPage::setRunNumber() {
         }
     } else{
         aLine = "1" ;
-//        theRunNumber = "1";
         theCurrentRun = "1";
         thePreviousRun = "1";
         theCount = 1;
@@ -2502,13 +2504,134 @@ void  HPDVAResultsPage::setRunNumber() {
 
 void HPDVAResultsPage::writeSingleLineFile( QString fileName, QString theData, QString project ) {
     bool opensOK;
-    // write to the file in the project
-    QDir dir(homeDir.absoluteFilePath( project ));
+    // write to the file in the project, storing theData in the file
+    QDir dir( homeDir.absoluteFilePath( project ));
     QFile aFile( dir.absoluteFilePath( fileName ));
     opensOK = aFile.open( QIODevice::WriteOnly );
-    if ( opensOK ){
+    if ( opensOK ) {
        QTextStream output( &aFile );
        output << theData;
      }
      aFile.close();
+}
+
+bool HPDVAResultsPage::testReportExists(){
+    // check if folder for the report files in HPDReports
+    // if directory exists, return false
+    // if directory does not exist create it and return true
+    QString myPath = QDir::homePath() + "/HPDReports/" + theSelectedFile;
+    QString errorText = " Name exists already \n Must give another name.";
+    QString userPath = "Home/HPDReports" ;
+    QFile testFile(myPath);
+    bool returnValue = false;
+    if (testFile.exists()){
+        // do not create folder, send message to user
+        QMessageBox msgBox;
+
+       msgBox.setText(errorText);
+       msgBox.setStandardButtons( QMessageBox::Ok );
+
+       msgBox.exec();
+       returnValue = false;
+    } else {
+       // make a folder for the report files in HPDReports and generate the report
+       returnValue = true;
+       PrintToFileSelected();
+    }
+    return returnValue;
+}
+
+void HPDVAResultsPage::unixPrint(QString aPrinterName, QString aName){
+// print the file named in aName to  printer named in aPrinterName
+
+    QString aCommand;
+    char command[256];
+
+    QByteArray ba;
+    const char * str;
+
+    QString theName = homeDir.absoluteFilePath(projectName);
+    QDir::setCurrent(theName);
+    QString cdCmd = "cd " + theName;
+    QString theScriptName = "tempscript.sh";
+
+    QFile scriptFile(theScriptName);
+    QString aLine;
+    QString theCommand;
+
+    if (scriptFile.open(QIODevice::WriteOnly)) {
+      QTextStream output(&scriptFile);
+
+      theCommand =  "#! /bin/tcsh ";
+      aLine = theCommand + "\n";
+      output<< aLine;
+
+      aLine = cdCmd + "\n";
+
+      output << aLine;
+
+      aLine = "lp -o fit-to-page -d " +aPrinterName + " " + aName + "\n";
+      output << aLine;
+
+      scriptFile.close();
+    }
+
+    aCommand = "/bin/chmod 777 " + theScriptName;
+    ba = aCommand.toLatin1();
+    str = ba.data();
+
+    sprintf(command, "%s", str);
+
+    system(command);
+    aCommand = theName +"/tempscript.sh";
+    ba = aCommand.toLatin1();
+    str = ba.data();
+
+    sprintf(command, "%s", str);
+    system(command);
+}
+
+// Deletes a project -- the directory and all files in the directory
+void HPDVAResultsPage::deleteAllFiles() {
+    if (projectName != nullptr){
+        QDir dir(homeDir.absoluteFilePath(projectName));
+        QDir DENdir(homeDir.absoluteFilePath("DEN"));
+        QDir FCNdir(homeDir.absoluteFilePath("FCN"));
+
+        // files in DEN directory with the currentProjectName.run or currentProjectNameHist.run
+        // ending in .den or .DENA
+        deleteCategory(DENdir, projectName +  ".run", ".den");
+        deleteCategory(DENdir, projectName +  ".run", ".DENA");
+        deleteCategory(DENdir, projectName +  "Hist.run", ".den");
+       // files in FCN directory with the currentProjectName.run  at the start and
+       // ending in .txt
+       deleteCategory(FCNdir, projectName + ".run",".txt" );
+
+        // Delete files in project, then project directory
+
+        deleteCategory(dir,"","");
+
+        dir.rmdir(dir.absolutePath());
+    }
+    // otherwise message to user that no project selected?
+    // update the project display
+}
+
+// Deletes project files in specified directory with names beginning with
+// the string in aStart and ending with the string in anEnd
+void HPDVAResultsPage::deleteCategory(QDir aDir, QString aStart, QString anEnd) {
+
+        QFileInfoList list = aDir.entryInfoList();
+        QFileInfo fileInfo;
+        QString fileName;
+        for (int i = 0; i < list.size(); ++i) {
+             fileInfo = list.at(i);
+             fileName = fileInfo.fileName();
+             if (aStart == ""  && anEnd == ""){
+                 QFile::remove(fileInfo.filePath());
+             } else if (fileName.startsWith(aStart) && fileName.endsWith(anEnd)){
+                 QFile::remove(fileInfo.filePath());
+             }
+
+        }
 }

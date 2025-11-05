@@ -93,7 +93,7 @@ void HPDVAToolsPage::initializePage(){
     buttonlayout << QWizard::Stretch  << QWizard::NextButton
                  << QWizard::CancelButton ;
     wizard()->setButtonLayout(buttonlayout);
-        defineLayout();
+    defineLayout();
 }
 
 void HPDVAToolsPage::defineLayout(){
@@ -105,12 +105,10 @@ void HPDVAToolsPage::defineLayout(){
     int aHeight;
     int aWidth;
 
-    aHeight = (80*theDisplayHeight)/100; //int(0.80*theDisplayHeight);
-    aWidth  = (85*theDisplayWidth)/100; //int(0.85*theDisplayWidth);
+    aHeight = (80*theDisplayHeight)/100;
+    aWidth  = (85*theDisplayWidth)/100;
 
-
-    if (layout == nullptr){
-        layout = new QVBoxLayout;
+    layout = new QVBoxLayout;
     layout->addWidget(titleTable, 1);
     layout->addWidget(toolsTable,5);
     layout->addWidget(projectsTable,2);
@@ -120,9 +118,6 @@ void HPDVAToolsPage::defineLayout(){
 
     setMinimumSize(aWidth,aHeight);
     resize(aWidth,aHeight);
-
- //   setMinimumSize(1200, 600);
-    }
 }
 
 int HPDVAToolsPage::nextId() const

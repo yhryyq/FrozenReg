@@ -361,7 +361,6 @@ int  HPDVADensityVariablePage::compileFden() {
     aCommand = "/bin/chmod 777 " + theScriptName;
     ba = aCommand.toLatin1();
     str = ba.data();
- //   len = strlen(str);
     sprintf(command, "%s", str);
 
     len = system(command);
@@ -370,7 +369,7 @@ int  HPDVADensityVariablePage::compileFden() {
     aCommand = aName +"/tempscript.sh";
     ba = aCommand.toLatin1();
     str = ba.data();
- //   len = strlen(str);
+
     // does the compile of the density function to check syntax errors
     sprintf(command, "%s", str);
     // check that errorfile.txt is empty, if not, there was a syntax error

@@ -1,4 +1,4 @@
-// copyright 2019 Variability Associates
+// copyright 2020 Variability Associates
 
 #include "VariabilityWizard.h"
 #include "HPDVA/HPDVAToolsPage.h"
@@ -30,8 +30,10 @@ HPDVAPlotsPage::HPDVAPlotsPage(QWidget *parent)
     theVariablesFile  = "R000.var";   // names of random variables
     theRunFile        = "R000.run";
     theSavedFile      = "SavedName.txt";
-    theAdustedDenFile = "R000.DENA";
+    theAdjustedDenFile = "R000.DENA";
     theHighContribFile = "highContrib.txt";
+    thePearsonFile     = "pearsonformula.txt";
+    theHistogramFile   = "Hist.den";
 
     createProjectInfoTable();
     createPlotsArea();
@@ -197,10 +199,10 @@ void HPDVAPlotsPage::initializePage() {
 
     projectInfoTable->resizeColumnsToContents();
     QList<QWizard::WizardButton> buttonlayout;
-    buttonlayout << QWizard::Stretch  << QWizard::NextButton ;
-   //        << QWizard::CancelButton ;
+    buttonlayout << QWizard::Stretch  << QWizard::NextButton
+          << QWizard::CancelButton ;
     wizard()->setButtonLayout(buttonlayout);
-  //  setButtonText(QWizard::CancelButton, "Exit");
+    setButtonText(QWizard::CancelButton, "Exit");
     displayPlots();
 }
 
@@ -332,8 +334,8 @@ void HPDVAPlotsPage::displayPlots() {
         anotherImage->resize(scaleFactor * anotherImage->pixmap()->size());
         anotherImage->adjustSize();
 
-       plotsTable->resizeColumnsToContents();
-       plotsTable->resizeRowsToContents();
+        plotsTable->resizeColumnsToContents();
+        plotsTable->resizeRowsToContents();
      }
   }
 
@@ -342,9 +344,69 @@ bool HPDVAPlotsPage::validatePage() {
     QString nameToTest = projectInfoTable->item(1,6)->text();
     // test for entry in name field for density file save
     // and if MMT also save the histogram and the pearson fit
-    if (nameToTest == " " || nameToTest == ""){ return true; }
+    if (nameToTest == " " || nameToTest == "" ) {
+        return true;
+    }
     return saveFile( nameToTest );
 }
+
+bool HPDVAPlotsPage::testAndSave(QString nameToTest, QString aDir, QString projectFile, QString nameToSave, QString warnMsg){
+    QString theFile;
+    QString fileToCopy= QDir::homePath() + "/" + projectName + "/" + projectFile;
+    // first test for an entry
+    if ((nameToTest == "") || (nameToTest == " ") || (nameToTest == tr("ENTER Optional New Name Here"))) {
+        // when any of these cases, use the project name for the DEN directory
+        if (aDir == "DEN"){
+            nameToTest = projectName;
+            if (nameToSave.endsWith(".DENA")){
+                nameToSave = QDir::homePath() + "/" + aDir + "/" + projectName + ".run" + theRunNumber + ".DENA" ;
+            }
+            if (nameToSave.endsWith(".den") ){
+                if (nameToSave.endsWith("Hist.den")){
+                    nameToSave = QDir::homePath() + "/" + aDir + "/" + projectName + "Hist.run" + theRunNumber + ".den" ;
+                } else {
+                    nameToSave = QDir::homePath() + "/" + aDir + "/" + projectName + ".run" + theRunNumber + ".den" ;
+                }
+            }
+
+         }
+        if (aDir == "FCN"){
+            nameToTest = projectName;
+            nameToSave = QDir::homePath() + "/" + aDir + "/" + projectName + ".run" + theRunNumber + ".txt" ;
+        }
+
+        theFile = nameToSave;
+        QFile savedFile(theFile);
+        // if these files exist, remove to update
+        {
+            QFile aFile(theFile);
+
+            if (aFile.exists()){
+                aFile.remove();  // to update the file
+            }
+
+        }
+
+    } else {
+        theFile = QDir::homePath()  + "/" + aDir + "/"  + nameToSave;
+
+        // in this case, if the files exist, warn to chose another name
+        QFile savedFile(theFile);
+        if (savedFile.exists()){
+            // error out to stay on page
+            //user needs to enter a different name
+            QMessageBox::warning(this, "", warnMsg);
+            return false;
+        }
+        nameToSave = theFile;
+    }
+    // write the file
+    QFile copyOK(fileToCopy + ".run" + theRunNumber);
+    copyOK.copy(nameToSave);  // write if test ok
+
+    return true;
+}
+
 
 // saves the density file in the DEN directory with a new name
 // normally it is R000.den that is saved, but in the case of a
@@ -352,59 +414,107 @@ bool HPDVAPlotsPage::validatePage() {
 bool HPDVAPlotsPage::saveFile( const QString &fileName ) {
     QDir  projectDir( homeDir.absoluteFilePath( projectName ));
     QFile denFile(projectDir.absoluteFilePath(theDenFile +  ".run" + theRunNumber));
-    QFile adjustedDenFile(projectDir.absoluteFilePath(theAdustedDenFile +  ".run" + theRunNumber));
+
+    QFile adjustedDenFile(projectDir.absoluteFilePath(theAdjustedDenFile +  ".run" + theRunNumber));
 
     QString theFile = QDir::homePath() + "/DEN/" + fileName;
+    QString thePrunedFile = projectName + ".den";
+ //   QString theHisogramFile =
+ //   QString theFormulaFile =       newName  = QDir::homePath() + "/FCN/" + nameToTest + ".txt.run" + theRunNumber;
+
     QString theAdjustedFile = QDir::homePath() + "/DEN/" + fileName;
 
     QString nameToTest = fileName;
- //   QFile savedFile(theFile);
-    bool result;
+    QString warnForDen = tr("There is already a saved density file with this name. \nPlease enter another name !");
+    QString warnForFormula = tr("There is already a saved formula file with this name. \nPlease enter another name !");
+    //
+    if (projectType != "MMT"){
+         QString nameToSave = nameToTest  + ".den" ;
+    //    QString nameToSave = nameToTest  + ".run" + theRunNumber + ".den" ;
+     //    theFile = QDir::homePath() + "/" + aDir + "/" + nameToTest + ".run" + theRunNumber + ".den" ;
+        if (!testAndSave(nameToTest, "DEN", theDenFile, nameToSave, warnForDen)) return false; // error out if duplicate name
+        // now for the adjusted density
+        nameToSave = nameToTest + ".DENA";
+        if (adjustedDenFile.exists()){
+            if (!testAndSave(nameToTest, "DEN", theAdjustedDenFile, nameToSave, warnForDen)) return false;
+        }
+
+    } else {
+       // MMT uses pruned file, a pearson fit file, a histogram file
+       QString newName;
+       QString anotherNewName;
+       QFile formulaFile(projectDir.absoluteFilePath( "pearsonformula.txt.run" + theRunNumber));
+       QFile newHistFile(projectDir.absoluteFilePath( "Hist.den.run" + theRunNumber));
+       QFile prunedFile(projectDir.absoluteFilePath( projectName + ".den.run" + theRunNumber));
+       // DEN
+       newName = nameToTest + ".den";
+       if (!testAndSave(nameToTest, "DEN", thePrunedFile, newName, warnForDen)) return false;
+       // now for the histogram
+       newName = nameToTest + "Hist.den";
+       if (!testAndSave(nameToTest, "DEN", theHistogramFile, newName, warnForDen)) return false;
+       // FCN
+       newName = nameToTest + ".txt";
+       if (!testAndSave(nameToTest, "FCN" , thePearsonFile, newName,  warnForFormula)) return false;
+    }
+   /*
     // first test for an entry
     if ((nameToTest == "") || (nameToTest == " ") || (nameToTest == tr("ENTER Optional New Name Here"))) {
         // when any of these cases, use the project name
         nameToTest = projectName;
-        theFile = QDir::homePath() + "/DEN/" + nameToTest + ".den.run" + theRunNumber ;
+        theFile = QDir::homePath() + "/DEN/" + nameToTest + ".run" + theRunNumber + ".den" ;
+        theAdjustedFile = QDir::homePath() + "/DEN/" + nameToTest + ".run" + theRunNumber  + ".DENA";
+        QFile savedFile(theFile);
+        // if these files exist, remove to update
+        {
+            QFile aFile(theFile);
+            QFile bFile(theAdjustedFile);
+            if (aFile.exists()){
+                aFile.remove();  // to update the file
+            }
+            if (bFile.exists()){
+                bFile.remove();  // to update the file
+            }
 
-        theAdjustedFile = QDir::homePath() + "/DEN/" + nameToTest + ".DENA.run" + theRunNumber ;
-
+        }
 
     } else {
         theFile = QDir::homePath() + "/DEN/" + nameToTest + ".den";
-
         theAdjustedFile = QDir::homePath() + "/DEN/" + nameToTest + ".DENA"  ;
+        // in this case, if the files exist, warn to chose another name
+        QFile savedFile(theFile);
+        if (savedFile.exists()){
+            // error out to stay on page
+            //user needs to enter a different name
+            QMessageBox::warning(this, "", "There is already a saved density file with this name. \nPlease enter another name !");
+            return false;
+        }
 
     }
 
     QFile savedFile(theFile);
     // test that a file does not exist with that name
-    result = savedFile.exists();
-    if (savedFile.exists() && nameToTest != projectName){
-        // error out to stay on page
+
+////    if (savedFile.exists()){
+////        // error out to stay on page
         //user needs to enter a different name
-        QMessageBox::warning(this, "", "There is already a saved density file with this name. Please enter another name !");
-        return false;
-    }
+////        QMessageBox::warning(this, "", "There is already a saved density file with this name. \nPlease enter another name !");
+////        return false;
+///    }
     // save file or files in DEN directory
-    {
-        QFile aFile(theFile);
-        if (aFile.exists()){
-            aFile.remove();  // to update the file
-        }
-    }
+
 
     if ( projectType != "MMT" ) {
-         result =  denFile.copy(theFile);  // MMT uses pruned file
+         denFile.copy(theFile);  // MMT uses pruned file
     }
 
     if (adjustedDenFile.exists()){
-        {
+
             QFile aFile(theAdjustedFile);
-            if (aFile.exists()){
-                aFile.remove();  // to update the file
-            }
-        }
-        result = adjustedDenFile.copy(theAdjustedFile);
+      //      if (aFile.exists()){
+     //           aFile.remove();  // to update the file
+    //        }
+
+        adjustedDenFile.copy(theAdjustedFile);
     }
 
     // save the Histogram and the Pearson System fit when MMT
@@ -417,49 +527,70 @@ bool HPDVAPlotsPage::saveFile( const QString &fileName ) {
         QFile prunedFile(projectDir.absoluteFilePath( projectName + ".den.run" + theRunNumber));
         newName  = QDir::homePath() + "/FCN/" + nameToTest + ".txt.run" + theRunNumber;
         anotherNewName = QDir::homePath() + "/DEN/" + nameToTest + ".den.run" + theRunNumber;
+        // test if the project has a formula file to copy to the FCN directory
         if (formulaFile.exists()){
-             formulaFile.copy( newName);
-        }
+            if ( nameToTest == projectName ) {
+                newName = QDir::homePath() + "/FCN/" + nameToTest + ".run" + theRunNumber + ".txt";
+                // if that name exists in the FCN directory, remove before copy
+                {
+                   QFile testCopy(newName);
+                   if (testCopy.exists()) testCopy.remove();  // to update
+                   formulaFile.copy( newName );
+                }
+            } else {
+                // but if the file exists when the user supplies a name, error out
+                newName = QDir::homePath() + "/FCN/" + nameToTest  + ".txt";
+                 QFile testCopy(newName);
+                 if (testCopy.exists()) {
+                     // error out to stay on page
+                        //user needs to enter a different name
+                       QMessageBox::warning(this, "", "There is already a saved formula file with this name. \nPlease enter another name !");
+                      return false;
+                 } else {
+                     formulaFile.copy( newName );
+                 }
 
-        if ( nameToTest == projectName ) {
-            newName  = QDir::homePath() + "/DEN/" + nameToTest + "Hist.den.run" + theRunNumber;
+            }
 
-        } else {
 
-            newName = QDir::homePath() + "/DEN/" + nameToTest + "Hist.den" ;
+        if (newHistFile.exists()){
+           if ( nameToTest == projectName ) {
+               newName  = QDir::homePath() + "/DEN/" + nameToTest + "Hist.run" + theRunNumber + ".den";
+           } else {
+               newName = QDir::homePath() + "/DEN/" + nameToTest + "Hist.den" ;
+            }
+
+           // if that name exists in the FCN directory, remove before copy
+           {
+              QFile testCopy(newName);
+              if (testCopy.exists()) testCopy.remove();
+           }
+            newHistFile.copy( newName );
        }
 
-       if (newHistFile.exists()){
-           // removing any file with the newHist name in the DEN directory
-           QFile aFile(newName);
-           if (aFile.exists()){
-               aFile.remove();  // to be able to update the file
+        // test if the project has a pruned density file to copy to the DEN directory
+       if (prunedFile.exists()){
+           if ( nameToTest == projectName ) {
+               newName  = QDir::homePath() + "/DEN/" + nameToTest + ".run" + theRunNumber + ".den";
+
+           } else {
+               newName = QDir::homePath() + "/DEN/" + nameToTest + ".den" ;
+            }
+
+           // if that name exists in the FCN directory, remove before copy
+           {
+              QFile testCopy(newName);
+              if (testCopy.exists()) testCopy.remove();
            }
-          result =  newHistFile.copy( newName );
-        }
-
-        if ( prunedFile.exists() ) {
-            // need to remove any file with that name in the DEN directory
-            if ( nameToTest == projectName ) {
-                anotherNewName = QDir::homePath() + "/DEN/" + nameToTest + ".den.run" + theRunNumber;
-
-            } else {
-                anotherNewName = QDir::homePath() + "/DEN/" + nameToTest + ".den" ;
-
-            }
-            QFile aFile(anotherNewName);
-            if (aFile.exists()){
-                aFile.remove();  // to update the file
-            }
-            // then copy a pruned file to the DEN directory
-            result = prunedFile.copy(anotherNewName);
-        }
-
+            prunedFile.copy( newName );
+       }
+}
+*/
+    // also write the filename to SavedFile.txt when the nameToTest != projectName
+    if ( nameToTest != projectName && nameToTest != tr("ENTER Optional New Name Here")) {
+        writeSavedFile( nameToTest );
     }
-
-    // also write the filename to SavedFile.txt
-    writeSavedFile( nameToTest );
-    return result;
+    return true;
 }
 
 QString HPDVAPlotsPage::getVariableNames() {
@@ -469,12 +600,10 @@ QString HPDVAPlotsPage::getVariableNames() {
 
     QString theNames = "";
     // display names of random variables
-    if (variables.exists()){
-        if (variables.open(QIODevice::ReadOnly))
-        {
+    if (variables.exists()) {
+        if (variables.open(QIODevice::ReadOnly)) {
             QTextStream input(&variables);
-            while ( !input.atEnd() )
-            {
+            while ( !input.atEnd() ) {
                QString line = input.readLine();
 
                theNames = theNames + line;
@@ -488,7 +617,7 @@ QString HPDVAPlotsPage::getVariableNames() {
 void HPDVAPlotsPage::writeSavedFile( QString fileName ) {
     // write to the file in the project
     QDir dir(homeDir.absoluteFilePath( projectName ));
-    QFile aFile(dir.absoluteFilePath( theSavedFile + ".run" + theRunNumber ));
+    QFile aFile(dir.absoluteFilePath( theSavedFile ));
 
     aFile.open(QIODevice::WriteOnly);
     QTextStream output( &aFile );

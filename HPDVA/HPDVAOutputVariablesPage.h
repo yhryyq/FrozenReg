@@ -98,6 +98,7 @@ private:
     void copyInternalZData();
     void fillSensitOptions();
     void correctParmsForScale(QString project, QString denFile);
+//    void correctParmsForThickness(QString project);
     double  getFZMax(QString project);
     QString getZMax(QString project, QString denFile);
 
@@ -123,9 +124,11 @@ private:
     void fixDenFile(QString project);
     void createCumParameters(QString theTail, QString project);
     void createDenParameters(QString project);
+    void createThickDenParameters(QString project);
     void createDensity(QString project);
     void generateCumPlot(QString project);
     void generateDenPlot(QString project);
+    void generateThickDenPlot(QString project);
 
     void createPearsonParameters(QString project);
 
@@ -221,6 +224,7 @@ private:
 
     QString theCumParmFile;
     QString theDenParmFile;
+    QString theThickDenParmFile;  // for line thickness of 6 and font bold (font 2)
 
     QString theMainFile;
     // Fortran compiled file name for Sensitivity redefinition

@@ -3254,10 +3254,6 @@ float xm[10],xs[10],xu[10],xv[10],ym[10],ys[10],yu[10],
 
 FILE *fp,*fp1,*fp2;
 
-//option=atoi(argv[1]);
-//a=atof(argv[2]);
-//b=atof(argv[3]);
-
 fp = fopen("Addpt.in","r");
 for (j=0; j<=4; j++)
    {for (i=0; i<=4; i++)
@@ -4086,7 +4082,7 @@ void HPDOWModifyWeights::fixForGrace( QString plotName, int numb ){
 void HPDOWModifyWeights::generateDisplayPlot(){
     // copy parameter file to myoptplot.dat
     QString  projectDirName;
-    int len;  // for result of execution
+
     projectDirName = homeDir.absoluteFilePath(OWProjectName);
     homeDir.cd(projectDirName);
     QDir::setCurrent(projectDirName);
@@ -4100,10 +4096,10 @@ void HPDOWModifyWeights::generateDisplayPlot(){
 
     // use xmgrace to generate print and image
     QString plotCmd = "xmgrace -hardcopy -hdevice JPEG -autoscale xy -printfile myoptplot.jpeg myoptplot.dat";
-    len = HPDVAOutputVariablesPagePtr->executeCommand(plotCmd, OWProjectName);
+    HPDVAOutputVariablesPagePtr->executeCommand(plotCmd, OWProjectName);
     plotCmd = "xmgrace -hardcopy -hdevice PostScript -autoscale xy -printfile myoptplot.ps myoptplot.dat";
-    len = HPDVAOutputVariablesPagePtr->executeCommand(plotCmd, OWProjectName);
+    HPDVAOutputVariablesPagePtr->executeCommand(plotCmd, OWProjectName);
 
-    len++;  // to avoid compiler warning, but need to add error check
+//   need to add error check
 }
 

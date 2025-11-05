@@ -659,8 +659,15 @@ int  HPDVAVariableDialog::executeCommand (QString aCommand, QString project) {
    {
        QTextStream output(&scriptFile);
 
-       theCommand =  "#! /bin/tcsh ";
-       aLine =  theCommand + "\n";
+  //     theCommand =  "#! /bin/tcsh ";
+   //    aLine =  theCommand + "\n";
+   //    output<< aLine;
+
+       theCommand =  "#!/bin/bash ";
+       aLine = theCommand + "\n";
+       output<< aLine;
+       theCommand = "source /opt/intel/bin/compilervars.sh intel64";
+       aLine = theCommand + "\n";
        output<< aLine;
 
        aLine = aCommand + "\n";

@@ -107,6 +107,7 @@ HPDVAOutputVariablesPage::HPDVAOutputVariablesPage(QWidget *parent)
     theCumPsFile      = "outcum.ps";
 
     theDenParmFile    = "den.par";    // parameter file for density plot
+    theThickDenParmFile = "denThick.par"; // parameter file for density plot with bold font and thick lines
     theCumParmFile    = "cum.par";    // parameter file for cumulative plot
 
     theMaxFile        = "R000.max";
@@ -164,7 +165,7 @@ HPDVAOutputVariablesPage::HPDVAOutputVariablesPage(QWidget *parent)
     FilesToCopy << theTopFile << theOutFile << theAnsFile << theRawCodeFile << theMaxFile <<
                    theMuxFile << theNumFile << theContribFile << theFortranFile <<
                    theDenFile << theCumFile << theDenPlotFile << theCumPlotFile <<
-                   theDenParmFile << theCumParmFile << MMTNumfile << PearsonParmFile  << PearsonDenFile <<
+                   theDenParmFile << theThickDenParmFile <<theCumParmFile << MMTNumfile << PearsonParmFile  << PearsonDenFile <<
                    thePlotFile << theHistFile << theNewHistFile << theConstraintFile << theVarFile << theZDataName <<
                    theDenJpegFile << theCumJpegFile  << theCAAnsFile <<
                    theTextFile << theSpreadsFile << theSimpleSpreadsFile << theSimpleAnsFile <<
@@ -659,7 +660,7 @@ bool HPDVAOutputVariablesPage::validatePage() {
        copyOutputs(projectName, theRunNumber);
        saveSuprogramInfo();
        saveZDataInfo();
-       copyMMTFiles();
+     //  copyMMTFiles();
 
     if ( len == 0) {
         // if R000.exit exists, the Fortran program returned an error,
@@ -881,7 +882,7 @@ void  HPDVAOutputVariablesPage::copyOutputs(QString project, QString aRunNumber)
                    "R000.den" << "R000.cum" << "out.den" << "out.cum" <<
                    "den.par" << "cum.par" << "simul.num" << "pearson.par"  << "ff.den" <<
                    "R000.plt" << "Hist.den" << "hist.den" << "R000.tp3" << "R000.var" << "R000.zfile" <<
-                   "outden.jpeg" << "outcum.jpeg" <<
+                   "outden.jpeg" << "outcum.jpeg" << "outthickden.jpeg" <<
                    "outden.ps" << "outcum.ps" << "R000.DENA" << "z.tmp" <<
                    "za.tmp" << "zb.tmp" << "zc.tmp"  << "zd.tmp" << "ze.tmp" <<
                    "zf.tmp" << "zg.tmp" << "zh.tmp" << "zi.tmp" << "zj.tmp" <<
@@ -911,10 +912,11 @@ void HPDVAOutputVariablesPage::copyFile(QString fileName, QString project, QStri
     }
 }
 
-// place MMT files in DAT, DEN, FCN
+// place MMT file in FCN
 void HPDVAOutputVariablesPage::copyMMTFiles() {
     if (projectType == "MMT"){
-        // the hist.den to DAT with the project name.dat.run
+
+        // the hist.den to DAT with the project name.run#.dat
         QString newName;
 
         QDir dir(homeDir.absoluteFilePath(projectName));
@@ -936,7 +938,7 @@ void HPDVAOutputVariablesPage::copyMMTFiles() {
 
         }
         */
-        newName  = QDir::homePath() + "/FCN/" + projectName + ".txt.run" + theRunNumber;
+        newName  = QDir::homePath() + "/FCN/" + projectName + ".run" + theRunNumber + ".txt";
         if (formulaFile.exists()){
             formulaFile.copy( newName);
 
@@ -968,6 +970,7 @@ void HPDVAOutputVariablesPage::copyDenFiles(QString project){
     QFile a2File(dir.absoluteFilePath(theDenPlotFile));
     QFile bFile(dir.absoluteFilePath(PearsonParmFile));
     QFile b2File(dir.absoluteFilePath(theDenParmFile));
+    QFile cFile(dir.absoluteFilePath(theThickDenParmFile));
 
     if (aFile.exists()){
         a2File.remove();
@@ -976,6 +979,10 @@ void HPDVAOutputVariablesPage::copyDenFiles(QString project){
     if (bFile.exists()){
         b2File.remove();
         bFile.copy(theDenParmFile);
+    }
+    if (cFile.exists()){
+        cFile.remove();
+        cFile.copy(theThickDenParmFile);
     }
  }
 
@@ -1294,7 +1301,7 @@ int HPDVAOutputVariablesPage::compileFortranDensityFiles(QString theVariableName
     aCommand = "/bin/chmod 777 " + theScriptName;
     ba = aCommand.toLatin1();
     str = ba.data();
-//    len = strlen(str);
+
     sprintf(command, "%s", str);
 
     len = system(command);
@@ -1794,8 +1801,6 @@ int HPDVAOutputVariablesPage::checkFortranCode(QString project){
     return len;
  }
 
-
-
 int   HPDVAOutputVariablesPage::compileLinkFortanCode(){
 
     int len = 0;
@@ -1805,12 +1810,6 @@ int   HPDVAOutputVariablesPage::compileLinkFortanCode(){
     QString theExeName = theExeFile;
     QString iFort   = "ifort -shared-intel -mcmodel=medium -diag-file=errorfile.txt  -O -o ";
     QString linkErr = " >& linkErrfile.txt";
-
-//shared   QString iFort = "ifort -shared-intel -mcmodel=medium -diag-file=errorfile.txt  -O -o ";
-// for debug
- //   QString iFort = "ifort -debug all -check all -shared-intel -mcmodel=medium -diag-file=errorfile.txt  -O0 -o ";
-    // using gfortran
-//    QString iFort = "gfortran  -o ";
 
     QString prog;  // compile and link command
 
@@ -1831,10 +1830,9 @@ int   HPDVAOutputVariablesPage::compileLinkFortanCode(){
             SensitName = theSensitFile;
             zfuncName = "";
         }else {  // assumes typeNumber 3, z data file
- //           if ( fullSensitRadioButton->isChecked())
               if (theSensitDataState == "full")
               SensitName = theZSensitFile;
- //           if ( partialSensitRadioButton->isChecked())
+
               if (theSensitDataState == "partial")
               SensitName = thePartialZSensit;
             zfuncName = theCompiledTools + "zfnc" + numberVariablesString + ".o";
@@ -2036,21 +2034,7 @@ int   HPDVAOutputVariablesPage::compileLinkFortanCode(){
 
          // 3 major cases; 2 minor cases
          //  FRate-2 always has two constraints
-         /*
-         if ( projectType == "FRate-2" && numberVariables == 1 && NumberConstraints == 1) {
-         // 1 constraint and 1 random variable
-             // for typeNumber 1 and 2
-              // for typeNumber 3
-             prog = iFort + theExeName +  " " + aFRateRVFile +  " " + anotherObjectName + " " + fzfuncName;
-             // using gfortran
-  //           prog = "gfortran  -o "  + theExeName +  " " + aFRateRVFile +  " " + anotherObjectName + " " + fzfuncName + " >& errorfile.txt";
 
-             len = executeCommand(prog, projectName);
-             if (len != 0){
-              // display error, and return to page
-             }
-         }
-         */
          if (projectType == "FRate" && numberVariables > 1 && NumberConstraints == 1) {
          // 1 constraint and more than 1 random variable, only for FRate
              sprogFile = theCompiledTools + "sprog" + numberVariablesString + ".o";
@@ -2119,8 +2103,8 @@ int   HPDVAOutputVariablesPage::compileLinkFortanCode(){
      //            prog = "gfortran  -o " + theExeName +  " " + aFRateRVFile   +  " " + anObjectFile
       //                   +  " " + sminFile +  " " + anotherObjectName + " " + fzfuncName + " >& errorfile.txt";
 
-                 len = executeCommand(prog, projectName);
-                 if (len != 0) return len;
+                len = executeCommand(prog, projectName);
+                if (len != 0) return len;
          }
 
          // more than 1 constraint and more than 1 random variable for FRate
@@ -2140,7 +2124,6 @@ int   HPDVAOutputVariablesPage::compileLinkFortanCode(){
         }
    }
      return len;
-
  }
 
 
@@ -2296,7 +2279,7 @@ int  HPDVAOutputVariablesPage::executeCommand (QString aCommand, QString project
 
    len = system(command);
 
-   theCommand =  aName +"/tempscript.sh";
+   theCommand = aName +"/tempscript.sh";
 
    ba = theCommand.toLatin1();
    str = ba.data();
@@ -2320,9 +2303,12 @@ void  HPDVAOutputVariablesPage::preparePlots(QString projectType, QString projec
        fixDenFile(project);
        createCumParameters("cumtail.par",project);
        createDenParameters(project);
+       createThickDenParameters(project);
        correctParmsForScale(project, denFile);
+    //   correctParmsForThickness(project);
        generateCumPlot(project);
        generateDenPlot(project);
+       generateThickDenPlot(project);
     }
 
     if (projectType == "MMT") {
@@ -2712,6 +2698,42 @@ void  HPDVAOutputVariablesPage::createDenParameters(QString project){
      }  //end if
 }
 
+void  HPDVAOutputVariablesPage::createThickDenParameters(QString project){
+    QString theHome = QDir::homePath() + "/" + project + "/";
+    QString theThickDenParmFileName = theHome + theThickDenParmFile;
+
+    // create subtitle
+    QDateTime today = QDateTime::currentDateTime();
+
+    QString aLine = tr("   subtitle ") + '"' + tr("Project Name:  ")  + project + " -  Run " + theRunNumber
+                            + today.toString("  (MM/dd/yy)")  + '"';
+    QString thePlotParameters = QCoreApplication::applicationDirPath() + "/PlotParms/";
+
+    QString plotThickHeadParamFile =  thePlotParameters + "denthickhead.par";
+    QString plotThickTailParamFile =  thePlotParameters + "denthicktail.par";
+    QString aLines;
+
+    QFile headFile(plotThickHeadParamFile);
+    QFile tailFile(plotThickTailParamFile);
+    QFile denParmFile(theThickDenParmFileName);  //denThick.par
+
+    if (headFile.exists()  &&  tailFile.exists() && denParmFile.open(QIODevice::WriteOnly) &&
+        headFile.open(QIODevice::ReadOnly) && tailFile.open(QIODevice::ReadOnly)) {
+        QTextStream inputHead(&headFile);
+        QTextStream inputTail(&tailFile);
+        QTextStream output(&denParmFile);
+        // read the head file and write to den.par  along with the subtitle
+        aLines = inputHead.readAll();
+        output << aLines + aLine + "\n";
+        aLines = inputTail.readAll();
+        output << aLines;
+
+        headFile.close();
+        tailFile.close();
+        denParmFile.close();
+     }  //end if
+}
+
 // use xmgrace to generate a jpeg  and a ps file of the cumulative density plot
 void  HPDVAOutputVariablesPage::generateCumPlot(QString project){
     QString plotCumCmd = "xmgrace -hardcopy -hdevice JPEG -autoscale xy -printfile outcum.jpeg -p cum.par out.cum";
@@ -2726,7 +2748,19 @@ void  HPDVAOutputVariablesPage::generateDenPlot(QString project){
     executeCommand(plotCmd, project);
     plotCmd = "xmgrace -hardcopy -hdevice PostScript -autoscale xy -printfile outden.ps -p den.par out.den";
     executeCommand(plotCmd,project);
+    // and generate with thick lines and bold font
+    plotCmd = "xmgrace -hardcopy -hdevice JPEG -autoscale xy -printfile outthickden.jpeg -p denThick.par out.den";
+    executeCommand(plotCmd, project);
  }
+
+// use xmgrace to generate a jpeg file  and a ps file of the density plot
+void  HPDVAOutputVariablesPage::generateThickDenPlot(QString project){
+    QString plotCmd = "xmgrace -hardcopy -hdevice JPEG -autoscale xy -printfile thickeroutden.jpeg -p thickDen.par out.den";
+    executeCommand(plotCmd, project);
+    plotCmd = "xmgrace -hardcopy -hdevice PostScript -autoscale xy -printfile thickeroutden.ps -p thickDen.par out.den";
+    executeCommand(plotCmd,project);
+ }
+
 
 void HPDVAOutputVariablesPage::samplesChanged(QTableWidgetItem* theItem){
     int theRow, theCol;
@@ -2807,7 +2841,7 @@ void  HPDVAOutputVariablesPage::createDensity(QString project){
 // Modify a density file
 // for input to another level
 // based on the histogram data in R000.plt
-// the result will be stored in the newHist.den and newHIst.den.run#
+// the result will be stored in the newHist.den and newHIst.run#.den
 // The first line has 6.0 followed by the first non zero value
 // in the file (the minimum), followed by the last value
 // in the file (the maximum), followed by the number of
@@ -2917,7 +2951,8 @@ void  HPDVAOutputVariablesPage::createDensity(QString project){
    } // end if open
    // reduce the number of points in R000.den by half
    thePrunedFileName = project + ".den";
-   thePrunedRunFileName = thePrunedFileName + ".run" + theRunNumber;
+
+   thePrunedRunFileName = project + ".den.run" + theRunNumber;
    pruneFile (theDenFile, thePrunedFileName);
    // copy file to one with run number
    copyData(thePrunedFileName, thePrunedRunFileName );
@@ -3286,8 +3321,6 @@ void  HPDVAOutputVariablesPage::updateName(){
     }
     }
     if(typeNumber == "3"){
-       
-
         dataFileName = dataFiles[0];
    }
     if ( subProgramName != ""){
@@ -3666,6 +3699,45 @@ void  HPDVAOutputVariablesPage::displayMasterCode(){
      }
 }
 
+// xaxis and y axis format for density plot
+/*
+void  HPDVAOutputVariablesPage::correctParmsForThickness(QString project){
+
+    QString theHome = QDir::homePath() + "/" + project + "/";
+
+    QString thickDenParmFileName = theHome + "thickDen.par";
+    QString denParmFileName = theHome + "den.par";
+    QFile thickDenParmFile(thickDenParmFileName);  // thickDen.par
+    QFile denParmFile(denParmFileName);
+
+    QString newXAxisFormat, newXAxisFont;
+    QString newYAxisFormat, newYAxisFont;
+    QString newXAxisTickLabelFormat, newYAxisTickLabelFormat;
+
+    QString newS0Format;
+    QString newS1Format;
+
+    copyData("den.par", "thickDen.par");
+
+    thickDenParmFile.open(QIODevice::Append);
+    QTextStream output(&thickDenParmFile);
+
+
+    newXAxisFormat = "    xaxis  bar linewidth 6.0 ";
+    output <<  newXAxisFormat + "\n";  //adding the new Format to the parameter file
+    newYAxisFormat = "    yaxis  bar linewidth 6.0 ";
+    output <<  newYAxisFormat + "\n";  //adding the new Format to the parameter file
+
+    newS0Format = "    S0  line linewidth 6.0 ";
+    newS1Format = "    S1  line linewidth 6.0 ";
+
+    newXAxisTickLabelFormat = "     xaxis  ticklabel font 2 ";
+    newYAxisTickLabelFormat = "     yaxis  ticklabel font 2 ";
+
+    thickDenParmFile.close();
+
+}
+*/
 // xaxis and y axis format and precision for density plot
 void  HPDVAOutputVariablesPage::correctParmsForScale(QString project, QString denFile){
 

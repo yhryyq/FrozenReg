@@ -28,6 +28,7 @@ private:
      QString theVariablesFile;
      QString theRunFile;
      QString theSavedFile;
+     QString thePearsonFile;
 
      QString VAtoolsName;
      QString projectName;
@@ -47,13 +48,15 @@ private:
      void displayPlots();
      void copyFile(QString fileName);
      bool saveFile(const QString &fileName);
+     bool testAndSave(QString nameToTest, QString aDir, QString projectFile, QString nameToSave, QString warnMsg);
      void readRunNumber();
      void writeSavedFile(QString fileName);
      void defineLayout();
 
      QString theCumPlotFile;
      QString theDenPlotFile;
-     QString theAdustedDenFile;
+     QString theAdjustedDenFile;
+     QString theHistogramFile;
      QString theDenFile;
 
      QLabel *anImage;

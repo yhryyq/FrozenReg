@@ -1,3 +1,3 @@
 #!/bin/bash 
-~/FrozenReg/FrozenReg
-
+#~/FrozenReg/FrozenReg
+~/FrozenReg/VariabilityWizard

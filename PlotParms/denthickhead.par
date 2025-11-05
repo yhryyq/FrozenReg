@@ -1,0 +1,65 @@
+# Grace project file
+#
+version 50100
+page size 792, 612
+page scroll 5%
+page inout 5%
+link page off
+map font 0 to "Times-Roman", "Times-Roman"
+map font 2 to "Times-Italic", "Times-Italic"
+map font 1 to "Times-Bold", "Times-Bold"
+map font 3 to "Times-BoldItalic", "Times-BoldItalic"
+map font 4 to "Helvetica", "Helvetica"
+map font 6 to "Helvetica-Oblique", "Helvetica-Oblique"
+map font 5 to "Helvetica-Bold", "Helvetica-Bold"
+map font 7 to "Helvetica-BoldOblique", "Helvetica-BoldOblique"
+map font 8 to "Symbol", "Symbol"
+map font 9 to "ZapfDingbats", "ZapfDingbats"
+map color 0 to (255, 255, 255), "white"
+map color 1 to (0, 0, 0), "black"
+map color 2 to (255, 0, 0), "red"
+map color 3 to (0, 255, 0), "green"
+map color 4 to (0, 0, 255), "blue"
+map color 5 to (255, 255, 0), "yellow"
+map color 6 to (188, 143, 143), "brown"
+map color 7 to (220, 220, 220), "grey"
+map color 8 to (148, 0, 211), "violet"
+map color 9 to (0, 255, 255), "cyan"
+map color 10 to (255, 0, 255), "magenta"
+map color 11 to (255, 165, 0), "orange"
+map color 12 to (114, 33, 188), "indigo"
+map color 13 to (103, 7, 72), "maroon"
+map color 14 to (64, 224, 208), "turquoise"
+map color 15 to (0, 139, 0), "green4"
+reference date 0
+with g0
+g0 on
+g0 label off
+g0 hidden false
+g0 type xy
+g0 autoscale type AUTO
+g0 fixedpoint off
+g0 fixedpoint type 0
+g0 fixedpoint xy 0.000000, 0.000000
+g0 fixedpoint format general general
+g0 fixedpoint prec 6, 6
+   default linestyle 1
+   default linewidth 1
+   default color 1
+   default char size 1.000000
+   default font 5
+   default font source 0
+   default symbol size 1.000000
+   world xmin 5
+   world xmax 7
+   world ymin 0
+   world ymax 3
+   view xmin 0.350000
+   view xmax 0.950000
+   view ymin 0.200000
+   view ymax 0.800000
+  title "Density distribution of z"
+  title font 5
+  title size 1.000000
+  title color 1
+  title linewidth 1

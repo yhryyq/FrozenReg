@@ -1350,12 +1350,15 @@ void  HPDVASensitCheckPage::generateFortranCodeFile() {
         for (int i = 0; i < theSubLines.size(); i++){
                   QString aLine;
                   aLine = theSubLines[i];
-                  if (aLine.contains("function")  ){
+                  if (aLine.contains("function")  && aLine.contains(theSubProgramName)){
 
                       theHeader = aLine.split(QRegExp("\\W+"), QString::SkipEmptyParts);  // split on separators
+                      numberSubParams = theHeader.size() - 2;
                       theSubProgramName = theHeader[1];  // name is after function
 
-                      theSubLines[i] = "       function " + theSubProgramName + "(omeg) \n       dimension omeg(1) \n";
+                      theSubLines[i] = "       function " + theSubProgramName + "(omeg) \n       dimension omeg(" +  QString::number(numberSubParams) + ") \n";
+
+
                       // search for the subprogram name in the split header
                       for (int j = 0; j < theHeader.size(); j++){
                           aLine = theHeader[j];

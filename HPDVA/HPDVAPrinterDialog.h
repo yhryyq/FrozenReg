@@ -86,13 +86,15 @@ private:
      QLabel *cumImage;
 
      QString getLinearResultLines(); // take results at start of R000.ans
-
+     QString getConstraints(QString aProject, QString aRun); // string from R000.tp3.run#
      QString getLinzResultLines(); // take results at start of R000.ans
      QString getResults(QString aProject, QString aRun);  // string from R000.ans.run#
      QString getCpkResults(QString aProject, QString aRun);  // string from LinCpk.res.run#
      void unixPrint( QString aPrinterName, QString aFileName ); // for lp of a pdf file
      QString printCA();     // generates print string for contribution anal.
                             // when there are non-unique distributions
+     int  executeCommand (QString aCommand, QString project);
+
 
      QString printSensit();   // generates print string from sensit results
  //    void printTavaInputs();  // prints the RV's and statements

@@ -1581,7 +1581,11 @@ QString  HPDOptCases::formSubTitle() {
 
     return subTitle;
 }
-
+QString HPDOptCases::nullableGetCasesText(int i, int j){
+    QTableWidgetItem* item = caseSummaryResults->item(i,j);
+    if(item) return item->text();
+    return "";
+}
 QString HPDOptCases::getCasesText() {
     QString result;
     result = "      " + caseSummaryResults->horizontalHeaderItem(1)->text() +
@@ -1590,9 +1594,9 @@ QString HPDOptCases::getCasesText() {
     // subheader
     result = result + caseSummaryResults->item(0,1)->text()+
          "                      " + caseSummaryResults->item(0,3)->text() + "\n";
-    for (int i = 1; i < imax + 1; i++){
-        result = result + caseSummaryResults->item(i,1)->text()+
-             "                    " + caseSummaryResults->item(i,3)->text() + "\n";
+    for (int i = 1; caseSummaryResults->item(i,1); i++){
+        result = result + nullableGetCasesText(i,1)+
+             "                    " + nullableGetCasesText(i,3) + "\n";
     }
     return result;
 }

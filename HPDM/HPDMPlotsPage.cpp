@@ -862,7 +862,7 @@ void HPDMPlotsPage::unixPrint(QString aPrinterName, QString aName){
       aLine = cdCmd + "\n";
       output << aLine;
 
-      aLine = "lp -d" + aPrinterName +" " + aName + "\n";
+      aLine = "lp -o fit-to-page -d" + aPrinterName +" " + aName + "\n";
       output << aLine;
 
       scriptFile.close();
