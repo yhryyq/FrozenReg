@@ -14,35 +14,34 @@ All usage instructions are in the book.
 
 ## 1. System requirements
 
-HPD is distributed as a Debian package (`.deb`) for **Ubuntu 22.04 LTS (64-bit)**.
-The configuration that has been tested so far is listed in Section 1.4.
-<TBD: decide the release platform: Ubuntu version (22.04 or 24.04) and Qt
-build. The current HPD binary was built on Ubuntu 24.04 against Qt 5.12 from
-qt.io; the tested build in Section 1.4 uses the distribution's own Qt 5.15.>
+HPD runs on 64-bit Linux. You build it from the source in this repository
+on your own computer (Section 2). The exact versions it has been built and
+tested with are listed in Section 1.4.
 
 Before installing HPD, please install the following two groups of software.
 
-### 1.1 Packages from Ubuntu
+### 1.1 Packages from your Linux distribution
 
 | Component | Apt package | Purpose |
 |---|---|---|
-| Qt 5 runtime | `libqt5widgets5`, `libqt5printsupport5`, `libqt5gui5` | GUI framework |
+| Git | `git` | Downloads the HPD source |
+| C++ compiler | `build-essential` | Builds the HPD program |
+| Qt 5 | `qtbase5-dev` | GUI framework (also installs the Qt 5 run-time libraries) |
 | Grace | `grace` (provides the `xmgrace` command) | Plotting back-end used by HPD |
 | Ghostscript | `ghostscript` | Used when generating printable reports |
 | tcsh | `tcsh` | Shell used by some of HPD's internal scripts |
 
 ```bash
 sudo apt update
-sudo apt install libqt5widgets5 libqt5printsupport5 libqt5gui5 \
-                 grace ghostscript tcsh
+sudo apt install git build-essential qtbase5-dev grace ghostscript tcsh
 ```
 
 ### 1.2 Intel Fortran Compiler Classic (`ifort`) 2024.2
 
-HPD **requires** Intel's Fortran compiler on your computer. Whenever you
-enter a formula (for example `z = x*x + y*y + w`), HPD turns it into a small
-Fortran program and compiles it with `ifort`. Without the compiler, HPD can
-display earlier results but cannot compute new ones.
+HPD **requires** Intel's Fortran compiler on your computer. It is used to
+build HPD's numerical tools (Section 2.2), and whenever you enter a formula
+(for example `z = x*x + y*y + w`), HPD turns it into a small Fortran program
+and compiles it with `ifort`.
 
 Intel stopped including `ifort` in its compiler releases after version
 **2024.2**, so please install exactly that version. It is free to download
@@ -65,8 +64,6 @@ message from the compiler as an error, including the notice that `ifort` is
 deprecated. The commands below create a small settings file in the location
 HPD expects and turn off that one notice. Real errors in your formulas are
 still reported.
-<TBD: move this step into the `.deb` post-install script so that readers do
-not have to run it by hand.>
 
 ```bash
 sudo mkdir -p /opt/intel/bin
@@ -89,80 +86,90 @@ It should print a line beginning with `ifort (IFORT) 2021.13`, with no
 
 ### 1.4 Tested configuration
 
-HPD has been tested with the following versions:
+HPD has been built and run successfully with the following versions:
 
 | Component | Version tested |
 |---|---|
 | Operating system | Debian GNU/Linux 13 (trixie), 64-bit |
-| HPD | Rebuilt from the source in this repository with `qmake` and GCC 14.2 |
+| C++ compiler | GCC 14.2 |
 | Qt 5 | 5.15.15 (the distribution's own packages) |
 | Intel Fortran | `ifort` 2021.13.3, from oneAPI 2024.2 (Sections 1.2 and 1.3) |
 | Grace | 5.1.25 |
 | Ghostscript | 10.05.1 |
 | tcsh | 6.24.13 |
 
-What was checked: in **HPD_VA → TAVA**, the bundled Old Project `tavasimp`
-was opened, its results and plots were displayed, the project was edited
-and run again. The new results were identical to those of the original
-2019 run. The other tools have not yet been re-tested on this configuration.
+What was checked: this repository was downloaded fresh and built exactly as
+described in Section 2. Then, in **HPD_VA → TAVA**, the example project
+`tavasimp` was opened, its results and plots were displayed, the project was
+edited and run again. The new numerical results were identical to those of
+the original 2019 run. The other tools have not yet been re-tested on this
+configuration. Other Linux distributions that provide the packages above,
+such as Ubuntu, are expected to work in the same way but have not been
+tested yet.
 
 ---
 
 ## 2. Installation
 
-### 2.1 Obtain the package
+The commands below install HPD in the folder `~/HPD`. Run them one block at
+a time in a terminal.
 
-Download the latest `.deb` from the
-[Releases page](../../releases) of this repository:
-
-```
-hpd_1.0_amd64.deb
-```
-
-### 2.2 Install the package
-
-Open a terminal in the directory where you saved the `.deb` file and run:
+### 2.1 Download the source
 
 ```bash
-sudo apt install ./hpd_1.0_amd64.deb
+git clone https://github.com/yhryyq/FrozenReg.git ~/HPD
 ```
 
-This will:
+### 2.2 Build HPD's numerical tools
 
-- copy the HPD binary and its supporting files into `/usr/local/bin/`
-  (<TBD: confirm final install prefix after the package is rebuilt for Ubuntu 22>);
-- place an **HPD_Reg** icon on each user's desktop;
-- copy the bundled example projects to `~/ProjectMasterFiles/` in your home
-  directory.
+This compiles the Fortran tools used by HPD_VA and HPD_M. It takes a few
+minutes.
 
-If `apt` reports missing dependencies, install them and re-run the command
-above; `apt` will then complete the installation automatically.
+```bash
+cd ~/HPD
+source /opt/intel/bin/compilervars.sh
+for tool in HPDVA HPDM; do
+  (cd $tool/Fortran/CompiledTools && mkdir -p Objects && tcsh ./Compile.sh)
+done
+```
 
-### 2.3 Verify the installation
+### 2.3 Build the HPD program
 
-After the command finishes, you should see:
+```bash
+cd ~/HPD
+qmake VariabilityWizard.pro
+make -j"$(nproc)"
+```
 
-- a new icon labelled **HPD_Reg** on your desktop;
-- a new directory `~/ProjectMasterFiles/` containing the bundled example
-  projects (e.g. `cantbeam`, `clutch`, and a `MasterFiles/` directory of
-  pre-defined project files).
+This creates the program `~/HPD/VariabilityWizard`. Compiler warnings are
+normal; the build has succeeded if the file exists at the end.
+
+### 2.4 Copy the example projects
+
+HPD looks for projects in your home folder. The commands below copy the
+example projects used in the book, and the folders they need, into it.
+
+```bash
+cd ~/HPD/ProjectMasterFiles
+cp -r MF DEN DAT FCN ~/
+cp -r MF/TAVAProjects/* ~/
+mkdir -p ~/HPDReports
+```
 
 ---
 
 ## 3. Launching HPD
 
-There are two equivalent ways to launch HPD:
+Open a terminal and run:
 
-1. **Desktop icon (recommended)**: double-click the **HPD_Reg** icon on
-   your desktop.
-2. **Command line**: open a terminal and run
-   ```bash
-   source /opt/intel/bin/compilervars.sh
-   /usr/local/bin/<TBD: final install dir>/VariabilityWizard
-   ```
-   The first line loads the Intel compiler settings from Section 1.3. HPD
-   needs them to compute; the desktop icon loads them automatically
-   <TBD: the `.deb` must install a launcher script that does this>.
+```bash
+cd ~/HPD
+source /opt/intel/bin/compilervars.sh
+./VariabilityWizard
+```
+
+The second line loads the Intel compiler settings from Section 1.3. HPD
+needs them to compute, so please run it every time before starting HPD.
 
 The first screen offers a choice of HPD's tool suites:
 
@@ -174,9 +181,10 @@ The first screen offers a choice of HPD's tool suites:
 Select the suite you need; please consult the book for what each tool does
 and how to interpret its outputs.
 
-The bundled **Old Projects** (in `~/ProjectMasterFiles/MasterFiles/`) are
-the example cases referenced throughout the book; they will appear in the
-"Old Project" lists inside each HPD tool.
+The example projects copied in Section 2.4 appear in the "Old Project"
+lists inside each HPD tool. For example, **HPD_VA → TAVA → Old Project**
+lists `tavasimp`, `test5_3mean`, `test5_3sigma`, `Li_test4`, `Li_Test5` and
+`Li_Test5_Blue`.
 
 ---
 
@@ -201,13 +209,3 @@ although the GUI is so user-friendly that you may not need it, and the book
 gives a great deal of information on using the software.
 
 For installation problems, please open an issue on this repository.
-
----
-
-## 6. For developers
-
-If you want to rebuild HPD from source rather than use the `.deb`,
-please see [`docs/BUILDING.md`](docs/BUILDING.md) <TBD: this developer
-document does not yet exist; it will be added once Alex confirms the build
-toolchain (compiler versions, Qt version, gnu-Fortran availability for
-all modules).>
