@@ -15,8 +15,10 @@ All usage instructions are in the book.
 ## 1. System requirements
 
 HPD is distributed as a Debian package (`.deb`) for **Ubuntu 22.04 LTS (64-bit)**.
-<TBD: confirm the supported Ubuntu version. The current HPD binary was built
-on Ubuntu 24.04; HPD rebuilt from source has been tested on Debian 13.>
+The configuration that has been tested so far is listed in Section 1.4.
+<TBD: decide the release platform: Ubuntu version (22.04 or 24.04) and Qt
+build. The current HPD binary was built on Ubuntu 24.04 against Qt 5.12 from
+qt.io; the tested build in Section 1.4 uses the distribution's own Qt 5.15.>
 
 Before installing HPD, please install the following two groups of software.
 
@@ -24,7 +26,7 @@ Before installing HPD, please install the following two groups of software.
 
 | Component | Apt package | Purpose |
 |---|---|---|
-| Qt 5 runtime | `libqt5widgets5`, `libqt5printsupport5`, `libqt5gui5` | GUI framework <TBD: the current binary was built against Qt 5.12 from qt.io; confirm whether the release binary will use Ubuntu's own Qt 5> |
+| Qt 5 runtime | `libqt5widgets5`, `libqt5printsupport5`, `libqt5gui5` | GUI framework |
 | Grace | `grace` (provides the `xmgrace` command) | Plotting back-end used by HPD |
 | Ghostscript | `ghostscript` | Used when generating printable reports |
 | tcsh | `tcsh` | Shell used by some of HPD's internal scripts |
@@ -84,6 +86,25 @@ bash -c 'source /opt/intel/bin/compilervars.sh && ifort --version'
 
 It should print a line beginning with `ifort (IFORT) 2021.13`, with no
 "deprecated" notice.
+
+### 1.4 Tested configuration
+
+HPD has been tested with the following versions:
+
+| Component | Version tested |
+|---|---|
+| Operating system | Debian GNU/Linux 13 (trixie), 64-bit |
+| HPD | Rebuilt from the source in this repository with `qmake` and GCC 14.2 |
+| Qt 5 | 5.15.15 (the distribution's own packages) |
+| Intel Fortran | `ifort` 2021.13.3, from oneAPI 2024.2 (Sections 1.2 and 1.3) |
+| Grace | 5.1.25 |
+| Ghostscript | 10.05.1 |
+| tcsh | 6.24.13 |
+
+What was checked: in **HPD_VA → TAVA**, the bundled Old Project `tavasimp`
+was opened, its results and plots were displayed, the project was edited
+and run again. The new results were identical to those of the original
+2019 run. The other tools have not yet been re-tested on this configuration.
 
 ---
 
