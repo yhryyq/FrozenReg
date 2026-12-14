@@ -14,9 +14,10 @@ All usage instructions are in the book.
 
 ## 1. System requirements
 
-HPD runs on 64-bit Linux. You build it from the source in this repository
-on your own computer (Section 2). The exact versions it has been built and
-tested with are listed in Section 1.4.
+HPD runs on 64-bit Linux and has been tested on **Ubuntu 24.04 LTS** and
+Debian 13. You build it from the source in this repository on your own
+computer (Section 2). The exact versions it has been built and tested with
+are listed in Section 1.4.
 
 Before installing HPD, please install the following two groups of software.
 
@@ -88,24 +89,27 @@ It should print a line beginning with `ifort (IFORT) 2021.13`, with no
 
 HPD has been built and run successfully with the following versions:
 
-| Component | Version tested |
-|---|---|
-| Operating system | Debian GNU/Linux 13 (trixie), 64-bit |
-| C++ compiler | GCC 14.2 |
-| Qt 5 | 5.15.15 (the distribution's own packages) |
-| Intel Fortran | `ifort` 2021.13.3, from oneAPI 2024.2 (Sections 1.2 and 1.3) |
-| Grace | 5.1.25 |
-| Ghostscript | 10.05.1 |
-| tcsh | 6.24.13 |
+| Component | Ubuntu 24.04 LTS | Debian 13 |
+|---|---|---|
+| Operating system | Ubuntu 24.04.5 LTS, 64-bit | Debian GNU/Linux 13 (trixie), 64-bit |
+| C++ compiler | GCC 13.3 | GCC 14.2 |
+| Qt 5 | 5.15.13 | 5.15.15 |
+| Intel Fortran | `ifort` 2021.13.3, from oneAPI 2024.2 | `ifort` 2021.13.3, from oneAPI 2024.2 |
+| Grace | 5.1.25 | 5.1.25 |
+| Ghostscript | 10.02.1 | 10.05.1 |
+| tcsh | 6.24.10 | 6.24.13 |
 
-What was checked: this repository was downloaded fresh and built exactly as
-described in Section 2. Then, in **HPD_VA → TAVA**, the example project
-`tavasimp` was opened, its results and plots were displayed, the project was
-edited and run again. The new numerical results were identical to those of
-the original 2019 run. The other tools have not yet been re-tested on this
-configuration. Other Linux distributions that provide the packages above,
-such as Ubuntu, are expected to work in the same way but have not been
-tested yet.
+All packages came from the distribution's own repositories, except Intel
+Fortran (Sections 1.2 and 1.3).
+
+What was checked: on a fresh Ubuntu 24.04 system, Sections 1 and 2 were
+followed exactly as written; on Debian 13, Section 2 was. Both started from
+a fresh download of this repository. Then, on both systems, in
+**HPD_VA → TAVA**, the example project `tavasimp` was opened, its results
+and plots were displayed, the project was edited and run again. The new
+numerical results were identical to those of the original 2019 run. The
+other tools have not yet been re-tested on these systems. Ubuntu 22.04 has
+not been tested.
 
 ---
 
