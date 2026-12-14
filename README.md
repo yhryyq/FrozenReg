@@ -3,7 +3,7 @@
 HPD is the software that accompanies the book
 **_Stochastics and Computational Techniques: Exact Variability Propagation,
 Liberated Distributions, Total Models, GUI-Based Tools_**
-by Jean Parks and Mohammad Noori (De Gruyter Brill).
+by Jean Parks and Mohammad Noori.
 For background, theory, and worked examples, please refer to the book.
 
 This README covers only what readers need in order to **install** HPD
