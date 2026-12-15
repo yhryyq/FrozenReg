@@ -156,6 +156,7 @@ example projects used in the book, and the folders they need, into it.
 ```bash
 cd ~/HPD/ProjectMasterFiles
 cp -r MF DEN DAT FCN ~/
+cp -r Pearson_Files ~/MF/
 cp -r MF/TAVAProjects/* ~/
 mkdir -p ~/HPDReports
 ```
